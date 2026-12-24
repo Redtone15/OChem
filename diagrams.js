@@ -67,7 +67,7 @@
 
   function R(x, y, w, h, o) {
     o = o || {};
-    var out = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (o.rx || 10) + '"';
+    var out = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (o.rx || 4) + '"';
     out += ' fill="' + (o.f || 'none') + '"';
     if (o.s !== null) out += ' stroke="' + (o.s || INK) + '" stroke-width="' + (o.w || 1.5) + '"';
     if (o.so) out += ' stroke-opacity="' + o.so + '"';
@@ -587,11 +587,11 @@
     b += R(18, 64, 684, 120, { so: 0.28 });
     b += T(34, 88, 'The group that must be present', { s: 13.5, w: '700', f: ACC });
     b += T(66, 140, 'CH₃–CO–R', { s: 20, w: '600' });
-    b += '<ellipse cx="118" cy="133" rx="82" ry="28" fill="none" stroke="' + ACC + '" stroke-width="1.8" stroke-dasharray="5 4"/>';
+    b += '<ellipse cx="118" cy="133" rx="4" ry="28" fill="none" stroke="' + ACC + '" stroke-width="1.8" stroke-dasharray="5 4"/>';
     b += T(118, 180, 'methyl ketone', { a: 'middle', s: 12, f: MUTE });
     b += T(240, 140, 'or', { a: 'middle', s: 15, f: MUTE, i: 'italic' });
     b += T(302, 140, 'CH₃–CH(OH)–R', { s: 20, w: '600' });
-    b += '<ellipse cx="375" cy="133" rx="82" ry="28" fill="none" stroke="' + ACC + '" stroke-width="1.8" stroke-dasharray="5 4"/>';
+    b += '<ellipse cx="375" cy="133" rx="4" ry="28" fill="none" stroke="' + ACC + '" stroke-width="1.8" stroke-dasharray="5 4"/>';
     b += T(375, 180, 'secondary alcohol with CH₃ next to CH(OH)', { a: 'middle', s: 12, f: MUTE });
     b += T(640, 140, 'CH₃CO–', { a: 'middle', s: 16, w: '600', f: ACC });
     b += T(640, 162, 'highlighted part', { a: 'middle', s: 11.5, f: MUTE });
@@ -1094,10 +1094,10 @@
     b += T(384, 330, 'σ', { a: 'end', s: 12, w: '700' });
     b += T(248, 252, 'σ', { a: 'middle', s: 12, w: '700' });
     /* p orbitals above and below */
-    b += '<ellipse cx="210" cy="110" rx="28" ry="44" fill="' + ACC + '" fill-opacity="0.18" stroke="' + ACC + '" stroke-width="1.6"/>';
-    b += '<ellipse cx="370" cy="110" rx="28" ry="44" fill="' + ACC + '" fill-opacity="0.18" stroke="' + ACC + '" stroke-width="1.6"/>';
-    b += '<ellipse cx="210" cy="410" rx="28" ry="44" fill="' + ACC + '" fill-opacity="0.18" stroke="' + ACC + '" stroke-width="1.6"/>';
-    b += '<ellipse cx="370" cy="410" rx="28" ry="44" fill="' + ACC + '" fill-opacity="0.18" stroke="' + ACC + '" stroke-width="1.6"/>';
+    b += '<ellipse cx="210" cy="110" rx="4" ry="44" fill="' + ACC + '" fill-opacity="0.18" stroke="' + ACC + '" stroke-width="1.6"/>';
+    b += '<ellipse cx="370" cy="110" rx="4" ry="44" fill="' + ACC + '" fill-opacity="0.18" stroke="' + ACC + '" stroke-width="1.6"/>';
+    b += '<ellipse cx="210" cy="410" rx="4" ry="44" fill="' + ACC + '" fill-opacity="0.18" stroke="' + ACC + '" stroke-width="1.6"/>';
+    b += '<ellipse cx="370" cy="410" rx="4" ry="44" fill="' + ACC + '" fill-opacity="0.18" stroke="' + ACC + '" stroke-width="1.6"/>';
     b += T(24, 92, 'unhybridised p orbitals', { s: 11.5, f: ACC, w: '700' });
     b += T(24, 110, 'one on each carbon', { s: 11, f: MUTE });
     b += T(424, 96, 'sideways overlap → π bond', { s: 12, f: ACC, w: '700' });
