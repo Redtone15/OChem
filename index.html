@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Clear, exam-focused revision notes for CIE 9701 AS-Level Organic Chemistry: mechanisms, reactions, diagrams and common mistakes.">
+  <meta name="theme-color" id="meta-theme-color" content="#ffffff">
+  <title>CIE 9701 · AS Organic Chemistry</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* Choose the saved (or OS) theme before first paint, to avoid a flash. */
+    (function () {
+      var theme = null;
+      try { theme = window.localStorage.getItem('ochem-theme'); } catch (error) { /* storage may be unavailable on file:// */ }
+      if (theme !== 'dark' && theme !== 'light') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open contents" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+      <h1 class="site-title"><a href="#top">CIE 9701 · AS Organic Chemistry</a></h1>
+      <button class="sidebar-reopen" id="sidebar-reopen" type="button" aria-label="Show contents" title="Show contents" aria-controls="sidebar" aria-expanded="false" hidden>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Black theme" title="Switch to black theme">
+        <span class="theme-icon" aria-hidden="true">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M20.2 14.2A8.4 8.4 0 0 1 9.8 3.8a8.4 8.4 0 1 0 10.4 10.4Z"/>
+          </svg>
+        </span>
+        <span class="theme-label" aria-hidden="true"><span class="theme-label-light">WHITE</span><span class="theme-label-dark">BLACK</span></span>
+      </button>
+    </div>
+  </header>
+
+  <aside class="sidebar" id="sidebar" aria-label="Study contents">
+    <div class="sidebar-inner">
+      <div class="sidebar-head">
+        <div class="sidebar-heading">
+          <p class="sidebar-eyebrow">Revision notes</p>
+          <p class="sidebar-title">Contents</p>
+        </div>
+        <button class="sidebar-collapse" id="sidebar-collapse" type="button" aria-label="Hide contents" title="Hide contents" aria-controls="sidebar" aria-expanded="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6"/></svg>
+        </button>
+        <button class="drawer-close" id="drawer-close" type="button" aria-label="Close contents">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+      <nav class="toc-nav" id="sidebar-nav" aria-label="Chapters and sections">
+        <ol class="toc" id="toc"></ol>
+      </nav>
+      <p class="sidebar-foot">CIE 9701 · AS Organic Chemistry<br>Revision notes for the AS Level syllabus.</p>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+  <main class="main" id="main" tabindex="-1">
+    <div class="content-wrap">
+      <noscript>
+        <div class="noscript-banner" role="alert">This revision site needs JavaScript to display its chapters. Please enable JavaScript and reload the page.</div>
+      </noscript>
+      <section class="landing" id="landing" aria-labelledby="landing-title">
+        <p class="landing-eyebrow">CIE 9701 · AS Level · Organic chemistry</p>
+        <h2 class="landing-title" id="landing-title">Organic chemistry, one page, start to finish.</h2>
+        <p class="landing-lead">Every chapter in your notes, rewritten for revision: each mechanism drawn out step by step, reagents and conditions for every reaction, and the mistakes that quietly cost marks. Scroll straight through — nothing is hidden behind a click.</p>
+        <ul class="landing-stats" id="landing-stats" aria-label="Site contents at a glance"></ul>
+        <p class="landing-index-head" id="landing-index-head">Start with a chapter</p>
+        <nav class="landing-index" id="landing-index" aria-labelledby="landing-index-head"></nav>
+        <p class="landing-note">Runs entirely offline: no accounts, no network requests, no fonts to download.</p>
+      </section>
+      <div class="chapters" id="chapters"></div>
+      <footer class="site-footer">
+        <p>CIE 9701 · AS Organic Chemistry</p>
+        <p class="site-footer-note">Revision notes for the Cambridge International AS Level syllabus.</p>
+      </footer>
+    </div>
+  </main>
+
+  <script src="diagrams.js"></script>
+  <script src="chapter-01-intro.js"></script>
+  <script src="chapter-02-alkanes.js"></script>
+  <script src="chapter-03-alkenes.js"></script>
+  <script src="chapter-04-polymerisation.js"></script>
+  <script src="chapter-05-halogenoalkanes.js"></script>
+  <script src="chapter-06-alcohols.js"></script>
+  <script src="chapter-07-carboxylic-acids.js"></script>
+  <script src="chapter-08-carbonyls.js"></script>
+  <script src="chapter-09-nitriles.js"></script>
+  <script src="chapter-10-ir-ms.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

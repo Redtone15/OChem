@@ -1,0 +1,17 @@
+# Helper / scratch artefacts — never part of the site
+_*.py
+_*.js
+_*.txt
+*.log
+.tmp/
+node_modules/
+__pycache__/
+
+# Source export dumps
+source-notes*.md
+docx-dump*.txt
+pdf-dump*.txt
+
+# Diagram linter + rendered check images (scratch)
+_*.html
+_*.png
