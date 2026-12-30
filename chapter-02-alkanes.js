@@ -1,7 +1,6 @@
 /* ==========================================================================
    CIE 9701 · AS Organic Chemistry — Chapter 2: Alkanes
    Plain script: pushes one chapter object onto window.OCHEM.chapters.
-   Covers syllabus Topics 13 (alkane terminology) and 14.1.
    ========================================================================== */
 (function () {
   'use strict';
@@ -10,20 +9,24 @@
   window.OCHEM.chapters = window.OCHEM.chapters || [];
 
   window.OCHEM.chapters.push({
-    id: 'alkanes',
+    id: "alkanes",
     number: 2,
-    title: 'Alkanes',
+    title: "Alkanes",
     sections: [
-      /* ---------------------------------------------------------------- 2.1 */
       {
-        id: 'structure-properties',
-        title: 'Structure and properties of alkanes',
+        id: "alkane-structure",
+        title: "Structure and bonding of alkanes",
         html: `
 <p><span class="term">Alkanes</span> are saturated hydrocarbons with the general formula <strong>C<sub>n</sub>H<sub>2n+2</sub></strong>. Every carbon–carbon bond is a single bond, so alkanes contain the maximum possible number of hydrogen atoms for a given carbon skeleton. They have no functional group.</p>
 
 <p>The first four members are methane, CH<sub>4</sub>; ethane, C<sub>2</sub>H<sub>6</sub>; propane, C<sub>3</sub>H<sub>8</sub>; and butane, C<sub>4</sub>H<sub>10</sub>. All carbon atoms in an alkane are <strong>sp<sup>3</sup> hybridised</strong>: each carbon is bonded to four other atoms in a <strong>tetrahedral</strong> arrangement with bond angles of about <strong>109.5°</strong>.</p>
+`
+      },
 
-<h4>Physical properties</h4>
+      {
+        id: "alkane-properties",
+        title: "Physical properties of alkanes",
+        html: `
 <ul>
 <li><strong>Physical state:</strong> methane to butane are gases at room temperature; pentane to roughly heptadecane are liquids; longer-chain alkanes are solids (waxes).</li>
 <li><strong>Boiling point:</strong> increases with chain length. Longer chains have more electrons and a larger surface area, so London dispersion forces between molecules are stronger and more energy is needed to separate them.</li>
@@ -31,8 +34,13 @@
 <li><strong>Solubility:</strong> alkanes are non-polar and insoluble in water; they dissolve in non-polar organic solvents such as tetrachloromethane.</li>
 <li><strong>Density:</strong> liquid alkanes are less dense than water, so they float on it.</li>
 </ul>
+`
+      },
 
-<h4>Why alkanes are generally unreactive</h4>
+      {
+        id: "alkane-reactivity",
+        title: "Why alkanes are unreactive",
+        html: `
 <p>Alkanes are sometimes called paraffins ("little affinity") because they react only under fairly forcing conditions. The reasons are:</p>
 <ul>
 <li>The <strong>C–C and C–H bonds are strong</strong>, so a large activation energy is needed to break them.</li>
@@ -47,16 +55,19 @@
 `
       },
 
-      /* ---------------------------------------------------------------- 2.2 */
       {
-        id: 'sources-preparation',
-        title: 'Sources and preparation of alkanes',
+        id: "fractional-distillation",
+        title: "Fractional distillation of crude oil",
         html: `
-<h4>Crude oil and fractional distillation</h4>
 <p><strong>Crude oil</strong> is a mixture of hydrocarbons. It is separated into fractions by <strong>fractional distillation</strong>, which separates them by boiling point (and therefore by chain length). Shorter-chain fractions rise to the top of the column where the temperature is lower; longer-chain fractions leave at the bottom. Typical fractions include refinery gas, petrol, naphtha, kerosene, diesel, fuel oil, lubricating oil and bitumen.</p>
 <p>The lighter fractions are in high demand as fuels but their supply is limited. Heavier fractions are less useful, so they are converted into shorter chains by <strong>cracking</strong>.</p>
+`
+      },
 
-<h4>Cracking</h4>
+      {
+        id: "cracking",
+        title: "Cracking",
+        html: `
 <p><span class="term">Cracking</span> is the breaking of long-chain alkane molecules into shorter, more useful molecules. The products are a shorter alkane plus an alkene (or sometimes hydrogen).</p>
 
 <div class="eq">C<sub>16</sub>H<sub>34</sub> → C<sub>8</sub>H<sub>18</sub> + C<sub>8</sub>H<sub>16</sub></div>
@@ -67,8 +78,13 @@
 <strong>Observation:</strong> the long-chain liquid vaporises and a mixture of gaseous and liquid products is collected. The gas decolourises bromine water, showing that an alkene has formed.</p>
 
 <p>In general: <strong>C<sub>n</sub>H<sub>2n+2</sub> → C<sub>x</sub>H<sub>2x+2</sub> + C<sub>n−x</sub>H<sub>2(n−x)</sub></strong>. The alkane produced is used as fuel; the alkene is a feedstock for addition polymerisation (for example poly(ethene) and poly(propene)). This is how cracking matches the supply of fractions to demand.</p>
+`
+      },
 
-<h4>Hydrogenation of an alkene</h4>
+      {
+        id: "hydrogenation",
+        title: "Hydrogenation of an alkene",
+        html: `
 <p>An alkane can be made by adding hydrogen across the C=C bond of an alkene.</p>
 
 <div class="eq">CH<sub>2</sub>=CH<sub>2</sub> + H<sub>2</sub> → CH<sub>3</sub>CH<sub>3</sub></div>
@@ -90,11 +106,11 @@
 `
       },
 
-      /* ---------------------------------------------------------------- 2.3 */
       {
-        id: 'combustion',
-        title: 'Combustion of alkanes',
+        id: "combustion",
+        title: "Combustion of alkanes",
         html: `
+
 <p>Alkanes burn in oxygen to release a large amount of heat energy (an exothermic reaction), which is why they are used as fuels. The products depend on how much oxygen is available.</p>
 
 <h4>Complete combustion</h4>
@@ -133,14 +149,15 @@
 </table>
 
 <div class="note"><p><strong>Balance the equation by inspection.</strong> In the incomplete combustion equation for methane with CO, put 2 in front of CH<sub>4</sub> and 2 in front of CO, then balance H and finally O: 2CH<sub>4</sub> + 3O<sub>2</sub> → 2CO + 4H<sub>2</sub>O.</p></div>
+
 `
       },
 
-      /* ---------------------------------------------------------------- 2.4 */
       {
-        id: 'environment',
-        title: 'Emissions and catalytic converters',
+        id: "environment",
+        title: "Emissions and catalytic converters",
         html: `
+
 <p>The combustion of alkanes in the internal combustion engine of a car produces several pollutants, not only carbon dioxide.</p>
 
 <h4>The pollutants and their effects</h4>
@@ -173,14 +190,15 @@
 <strong>Observation:</strong> the exhaust gases are converted into CO<sub>2</sub>, N<sub>2</sub> and H<sub>2</sub>O; the amount of CO, NO<sub>x</sub> and hydrocarbons in the exhaust is greatly reduced.</p>
 
 <div class="warn"><p><strong>Limitations.</strong> A catalytic converter does not remove CO<sub>2</sub>, which is still a greenhouse gas. It must use unleaded petrol because lead poisons the catalyst. It works best when hot, so most emissions occur during the first few minutes after a cold start.</p></div>
+
 `
       },
 
-      /* ---------------------------------------------------------------- 2.5 */
       {
-        id: 'free-radical-substitution',
-        title: 'Free-radical substitution of alkanes',
+        id: "free-radical-substitution",
+        title: "Free-radical substitution of alkanes",
         html: `
+
 <p>Alkanes react with halogens in a <strong>substitution</strong> reaction driven by ultraviolet light. One hydrogen atom is replaced by a halogen atom, and hydrogen halide is released. The reaction is called <strong>free-radical substitution</strong>.</p>
 
 <div class="eq">CH<sub>4</sub> + Cl<sub>2</sub> → CH<sub>3</sub>Cl + HCl</div>
@@ -190,7 +208,7 @@
 <p style="text-align:center"><em>ethane + chlorine → chloroethane + hydrogen chloride</em></p>
 
 <p><strong>Reagents:</strong> chlorine, Cl<sub>2</sub>, or bromine, Br<sub>2</sub>, and an alkane.<br>
-<strong>Conditions:</strong> ultraviolet light at room temperature; or heating to about 520–670 K in the dark.<br>
+<strong>Conditions:</strong> ultraviolet light at room temperature.<br>
 <strong>Observation:</strong> the greenish-yellow colour of chlorine (or the orange-brown colour of bromine) fades. Steamy white fumes of HCl form with moist air. Colourless oily droplets of the halogenoalkane condense. In strong sunlight the mixture may react explosively.</p>
 
 <h4>Further substitution</h4>
@@ -214,19 +232,20 @@
 <tbody>
 <tr><th scope="row">Reaction type</th><td>Substitution (a hydrogen atom is replaced, not added)</td></tr>
 <tr><th scope="row">Reagents</th><td>Cl<sub>2</sub> or Br<sub>2</sub>, with an alkane such as methane or ethane</td></tr>
-<tr><th scope="row">Conditions</th><td>UV light at room temperature; or heat at 520–670 K in the dark</td></tr>
+<tr><th scope="row">Conditions</th><td>UV light at room temperature</td></tr>
 <tr><th scope="row">Mechanism</th><td>Free-radical: initiation → propagation → termination</td></tr>
 <tr><th scope="row">Observation</th><td>Halogen colour fades; white mist of HCl; oily product droplets</td></tr>
 </tbody>
 </table>
+
 `
       },
 
-      /* ---------------------------------------------------------------- 2.6 */
       {
-        id: 'mechanism',
-        title: 'The free-radical mechanism',
+        id: "mechanism",
+        title: "The free-radical mechanism",
         html: `
+
 <p>The reaction between methane and chlorine is used to show the three stages of a free-radical substitution mechanism: <strong>initiation</strong>, <strong>propagation</strong> and <strong>termination</strong>. A <span class="term">free radical</span> is a species with an unpaired electron, shown by a dot: Cl•, •CH<sub>3</sub>, Br•. Radicals are very reactive.</p>
 
 <h4>Step 1 — Initiation</h4>
@@ -279,21 +298,22 @@
 </table>
 
 <div class="tip"><p><strong>Exam technique.</strong> When writing a radical mechanism: show the dot on every radical, use one-headed (fishhook) arrows for homolytic fission, and make sure every propagation step has a radical on both sides of the equation. Do not use full curly arrows for radical steps.</p></div>
+
 `
       },
 
-      /* ---------------------------------------------------------------- 2.7 */
       {
-        id: 'summary',
-        title: 'Alkanes: reaction summary',
+        id: "summary",
+        title: "Alkanes: reaction summary",
         html: `
+
 <table class="data">
 <caption>All the alkane reactions you need for 9701</caption>
 <thead><tr><th>Reaction</th><th>Reagents</th><th>Conditions</th><th>Observation</th></tr></thead>
 <tbody>
 <tr><th scope="row">Complete combustion</th><td>O<sub>2</sub> in excess</td><td>Ignition</td><td>Clean blue flame; CO<sub>2</sub> turns limewater milky; water condenses</td></tr>
 <tr><th scope="row">Incomplete combustion</th><td>O<sub>2</sub> in limited supply</td><td>Ignition, restricted air</td><td>Yellow smoky flame; soot; CO (colourless, odourless, toxic)</td></tr>
-<tr><th scope="row">Free-radical substitution (e.g. ethane)</th><td>Cl<sub>2</sub> or Br<sub>2</sub></td><td>UV light at room temperature; or 520–670 K in the dark</td><td>Halogen colour fades; white mist of HCl; oily halogenoalkane droplets</td></tr>
+<tr><th scope="row">Free-radical substitution (e.g. ethane)</th><td>Cl<sub>2</sub> or Br<sub>2</sub></td><td>UV light at room temperature</td><td>Halogen colour fades; white mist of HCl; oily halogenoalkane droplets</td></tr>
 <tr><th scope="row">Cracking</th><td>Longer-chain alkane (heat with Al<sub>2</sub>O<sub>3</sub>)</td><td>Heat with Al<sub>2</sub>O<sub>3</sub> catalyst; or high temperature and pressure</td><td>Gas evolved that decolourises bromine water (alkene)</td></tr>
 <tr><th scope="row">Hydrogenation of an alkene</th><td>Alkene + H<sub>2</sub>(g)</td><td>Pt or Ni catalyst, heat</td><td>No visible change; exothermic; alkane formed</td></tr>
 </tbody>
@@ -309,6 +329,39 @@
 </ol>
 
 <div class="note"><p><strong>Answers.</strong> 1. C<sub>3</sub>H<sub>8</sub> + 5O<sub>2</sub> → 3CO<sub>2</sub> + 4H<sub>2</sub>O. 2. It is more compact, so molecules have less surface contact and weaker London dispersion forces. 3. Br• + C<sub>2</sub>H<sub>6</sub> → HBr + C<sub>2</sub>H<sub>5</sub>•; C<sub>2</sub>H<sub>5</sub>• + Br<sub>2</sub> → C<sub>2</sub>H<sub>5</sub>Br + Br•; (the Br• is regenerated). 4. Hydrogen atoms in two different environments (on C1 and C2) can be substituted, giving 1-chloropropane and 2-chloropropane; further substitution also occurs. 5. Platinum, palladium or rhodium; 2CO + O<sub>2</sub> → 2CO<sub>2</sub> and 2NO + 2CO → N<sub>2</sub> + 2CO<sub>2</sub>.</p></div>
+
+`
+      },
+
+      {
+        id: "alkane-tests",
+        title: "Bromine water and Baeyer tests",
+        html: `
+<p>Alkanes have no functional group, so there is no single positive test for an alkane. Identification is by <strong>negative evidence</strong>: an alkane does not decolourise bromine water or acidified KMnO<sub>4</sub>, and it gives none of the tests for alkenes, alcohols, carbonyls or carboxylic acids.</p>
+
+<h4>Distinguishing an alkane from an alkene</h4>
+<table class="data">
+<caption>Bromine water and Baeyer tests: alkane versus alkene</caption>
+<thead><tr><th scope="col">Test</th><th scope="col">Alkane</th><th scope="col">Alkene</th></tr></thead>
+<tbody>
+<tr><th scope="row">Bromine water, room temperature, dark</th><td>No reaction in the dark; the orange-brown colour remains</td><td>Rapid electrophilic addition; the orange-brown colour is discharged</td></tr>
+<tr><th scope="row">Cold, dilute, acidified KMnO<sub>4</sub> (Baeyer test)</th><td>No reaction; the purple colour remains</td><td>Purple colour is discharged; a colourless diol is formed</td></tr>
+</tbody>
+</table>
+`
+      },
+
+      {
+        id: "alkane-identification",
+        title: "Physical clues and exam wording",
+        html: `
+<ul>
+  <li><strong>Solubility:</strong> alkanes are non-polar and insoluble in water; they float on water and dissolve in non-polar organic solvents.</li>
+  <li><strong>Combustion:</strong> complete combustion gives a clean blue flame, CO<sub>2</sub> (turns limewater milky) and H<sub>2</sub>O; incomplete combustion gives a yellow smoky flame and soot.</li>
+  <li><strong>Infrared spectrum:</strong> no broad O&ndash;H, no C=O and no C&equiv;N absorption; only C&ndash;H and C&ndash;C absorptions are present.</li>
+</ul>
+
+<div class="tip"><p><strong>Exam wording.</strong> &ldquo;No visible change&rdquo; is an observation. For an alkane, say that bromine water remains orange-brown in the dark and acidified KMnO<sub>4</sub> remains purple &mdash; then conclude that the alkane is saturated and has no C=C bond.</p></div>
 `
       }
     ]

@@ -5,8 +5,10 @@
 (function () {
   'use strict';
 
-  var THEME_KEY = 'ochem-theme';
   var SPY_RATIO = 0.75;
+  /* A chapter becomes active only once its title/header has climbed into the
+     top 15% of the viewport, so the new chapter covers 85% of the page. */
+  var CHAPTER_COVER_RATIO = 0.85;
   var MOBILE_QUERY = '(max-width: 860px)';
 
   var root = document.documentElement;
@@ -19,10 +21,8 @@
   var menuToggle = document.getElementById('menu-toggle');
   var drawerClose = document.getElementById('drawer-close');
   var backdropEl = document.getElementById('sidebar-backdrop');
-  var themeToggle = document.getElementById('theme-toggle');
   var metaThemeColor = document.getElementById('meta-theme-color');
 
-  var themeQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   var motionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   var mobileQuery = window.matchMedia ? window.matchMedia(MOBILE_QUERY) : null;
 
@@ -51,98 +51,18 @@
       .replace(/'/g, '&#39;');
   }
 
-  /* ------------------------------------------------------------------------
-     Theme: white / black. The early inline script has already set data-theme
-     before first paint; here we keep the button and localStorage in sync.
-     ------------------------------------------------------------------------ */
-
-  var currentTheme = 'light';
-  var themeIsExplicit = false;
-
-  function readStoredTheme() {
-    try {
-      var value = window.localStorage.getItem(THEME_KEY);
-      return value === 'dark' || value === 'light' ? value : null;
-    } catch (error) {
-      return null;
-    }
-  }
-
-  function systemTheme() {
-    return themeQuery && themeQuery.matches ? 'dark' : 'light';
-  }
-
-  function setTheme(theme, animate) {
-    if (theme !== 'dark' && theme !== 'light') theme = 'light';
-    /* Theme changes are applied instantly: no colour transition is run. */
-    root.classList.add('theme-switching');
-    root.setAttribute('data-theme', theme);
-    window.requestAnimationFrame(function () {
-      window.requestAnimationFrame(function () {
-        root.classList.remove('theme-switching');
-      });
-    });
-    currentTheme = theme;
-    if (themeToggle) {
-      var dark = theme === 'dark';
-      themeToggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
-      themeToggle.setAttribute('title', dark ? 'Switch to white theme' : 'Switch to black theme');
-    }
-    if (metaThemeColor) {
-    metaThemeColor.setAttribute('content', theme === 'dark' ? '#06090f' : '#ffffff');
-    }
-  }
-
-  function initTheme() {
-    var stored = readStoredTheme();
-    themeIsExplicit = stored !== null;
-    var theme = stored;
-    if (!theme) {
-      var attr = root.getAttribute('data-theme');
-      theme = attr === 'dark' || attr === 'light' ? attr : systemTheme();
-    }
-    setTheme(theme, false);
-  }
-
-  initTheme();
-
-  if (themeToggle) {
-    themeToggle.addEventListener('click', function () {
-      var next = currentTheme === 'dark' ? 'light' : 'dark';
-      themeIsExplicit = true;
-      setTheme(next, true);
-      try { window.localStorage.setItem(THEME_KEY, next); } catch (error) { /* storage unavailable */ }
-    });
-  }
-
-  function onSystemThemeChange(event) {
-    if (themeIsExplicit) return;
-    setTheme(event.matches ? 'dark' : 'light', true);
-  }
-
-  if (themeQuery) {
-    if (typeof themeQuery.addEventListener === 'function') {
-      themeQuery.addEventListener('change', onSystemThemeChange);
-    } else if (typeof themeQuery.addListener === 'function') {
-      themeQuery.addListener(onSystemThemeChange);
-    }
-  }
-
-  /* Keep tabs in step when another tab changes the saved preference. */
-  window.addEventListener('storage', function (event) {
-    if (event.key !== THEME_KEY) return;
-    if (event.newValue === 'dark' || event.newValue === 'light') {
-      themeIsExplicit = true;
-      setTheme(event.newValue, true);
-    } else if (event.newValue === null) {
-      themeIsExplicit = false;
-      setTheme(systemTheme(), true);
-    }
-  });
+  /* The pure black neon theme is the only theme. The inline script in
+     index.html sets data-theme="dark" before first paint. */
+  root.setAttribute('data-theme', 'dark');
+  if (metaThemeColor) metaThemeColor.setAttribute('content', '#000000');
 
   /* ------------------------------------------------------------------------
      Chapters: normalise the data contract and render the page.
      Contract: window.OCHEM.chapters = [{ id, number, title, sections: [...] }]
+
+     Substance chapters are plotted as:
+       chapter -> Properties / Production / Reaction / Determination -> topics
+     Foundations (intro) and IR & MS keep a direct topic list.
      ------------------------------------------------------------------------ */
 
   var ochem = window.OCHEM && typeof window.OCHEM === 'object' ? window.OCHEM : {};
@@ -163,30 +83,177 @@
     });
   }
 
+  var GROUP_DEFS = [
+    { id: 'properties', title: 'Properties', blurb: 'Structure, naming and physical properties' },
+    { id: 'production', title: 'Production', blurb: 'How the substance is made' },
+    { id: 'reaction', title: 'Reaction', blurb: 'Reactions, mechanisms and conditions' },
+    { id: 'determination', title: 'Determination', blurb: 'Tests and identification' }
+  ];
+
+  /* Which topics belong to each of the four subchapters, in display order.
+     A chapter with direct: true keeps its topics at the top level. */
+  var CHAPTER_GROUPS = {
+    intro: { direct: true },
+
+    alkanes: {
+      properties: ['alkane-structure', 'alkane-properties', 'alkane-reactivity'],
+      production: ['fractional-distillation', 'cracking', 'hydrogenation'],
+      reaction: ['combustion', 'environment', 'free-radical-substitution', 'mechanism', 'summary'],
+      determination: ['alkane-tests', 'alkane-identification']
+    },
+
+    alkenes: {
+      properties: ['alkene-structure', 'alkene-reactivity', 'alkene-properties', 'alkene-structural-isomerism', 'alkene-geometric-isomerism'],
+      production: ['alkene-elimination', 'alkene-dehydration', 'alkene-cracking'],
+      reaction: ['alkene-addition-hydrogen', 'alkene-addition-steam', 'alkene-addition-hx', 'alkene-addition-halogens', 'alkene-mechanism-hbr', 'alkene-mechanism-br2', 'markovnikov', 'oxidation', 'polymerisation', 'summary'],
+      determination: ['bromine-test']
+    },
+
+    polymerisation: {
+      properties: ['polyethene', 'pvc', 'other-polymers', 'disposal'],
+      production: ['what-is-polymerisation'],
+      reaction: ['summary'],
+      determination: ['repeat-units-from-monomer', 'repeat-units-from-polymer']
+    },
+
+    halogenoalkanes: {
+      properties: ['halogenoalkane-group', 'halogenoalkane-classification', 'halogenoalkane-properties'],
+      production: ['halogenoalkane-from-alkane', 'halogenoalkane-from-alkene', 'halogenoalkane-from-alcohol'],
+      reaction: ['halogenoalkane-hydrolysis', 'halogenoalkane-cyanide', 'halogenoalkane-ammonia', 'halogenoalkane-halide-test', 'sn2-mechanism', 'sn1-mechanism', 'sn1-sn2-comparison', 'elimination', 'halogenoalkane-summary'],
+      determination: ['halogenoalkane-reactivity', 'halogenoalkane-testing']
+    },
+
+    alcohols: {
+      properties: ['alcohol-group', 'alcohol-properties', 'alcohol-acidity'],
+      production: ['alcohol-from-alkene-hydration', 'alcohol-from-alkene-diol', 'alcohol-from-halogenoalkane', 'alcohol-from-carbonyl', 'alcohol-from-carboxylic-acid', 'alcohol-from-ester'],
+      reaction: ['oxidation-of-alcohols', 'alcohol-reaction-hx', 'alcohol-reaction-pcl3', 'alcohol-reaction-pcl5', 'alcohol-reaction-socl2', 'alcohol-reaction-sodium', 'alcohol-dehydration', 'alcohol-combustion', 'esterification-of-alcohols', 'alcohols-summary'],
+      determination: ['iodoform-test']
+    },
+
+    'carboxylic-acids': {
+      properties: ['carboxyl-group', 'carboxyl-properties', 'carboxyl-acidity'],
+      production: ['acid-from-oxidation', 'acid-from-nitrile', 'acid-from-ester'],
+      reaction: ['acid-with-metals', 'acid-with-alkali', 'acid-with-carbonates', 'acid-with-ammonia', 'acid-alcohol-carbonyl-comparison', 'esterification', 'ester-hydrolysis', 'acid-reduction-lialh4', 'acid-interconversions', 'acids-and-esters-summary'],
+      determination: ['acid-tests', 'acid-test-interpretation']
+    },
+
+    carbonyls: {
+      properties: ['carbonyl-group', 'carbonyl-properties'],
+      production: ['carbonyl-from-primary-alcohol', 'carbonyl-from-secondary-alcohol', 'carbonyl-from-alkene'],
+      reaction: ['carbonyl-reduction-nabh4', 'carbonyl-reduction-lialh4', 'nucleophilic-addition-hcn'],
+      determination: ['test-24-dnph', 'test-fehling-tollens', 'test-iodoform-carbonyl', 'identifying-an-unknown']
+    },
+
+    nitriles: {
+      properties: ['nitrile-group', 'nitrile-properties'],
+      production: ['making-nitriles', 'hydroxynitriles', 'amines-from-halogenoalkanes'],
+      reaction: ['nitrile-acid-hydrolysis', 'nitrile-alkaline-hydrolysis', 'nitrogen-compound-summary'],
+      determination: ['nitrile-determination']
+    },
+
+    'ir-ms': { direct: true }
+  };
+
+  var NEON_CYCLE = ['red', 'blue'];
+
   function normalizeChapters(raw) {
     var list = [];
     if (!Array.isArray(raw)) return list;
+
     for (var i = 0; i < raw.length; i++) {
       var chapter = raw[i];
       if (!chapter || typeof chapter !== 'object') continue;
+
       var number = chapter.number == null || chapter.number === '' ? String(i + 1) : String(chapter.number);
       var title = textOf(chapter.title).trim() || ('Chapter ' + number);
       var rawSections = Array.isArray(chapter.sections) ? chapter.sections : [];
       var sections = [];
+      var rawOverviews = Array.isArray(chapter.overviews) ? chapter.overviews : [];
+      var overviews = [];
+      for (var oi = 0; oi < rawOverviews.length; oi++) {
+        var ovHtml = resolveDiagrams(textOf(rawOverviews[oi]));
+        if (ovHtml.replace(/<[^>]+>/g, '').trim()) overviews.push(ovHtml);
+      }
+
       for (var j = 0; j < rawSections.length; j++) {
         var section = rawSections[j];
         if (!section || typeof section !== 'object') continue;
         sections.push({
           id: textOf(section.id) || ('section-' + (j + 1)),
           title: textOf(section.title).trim() || ('Section ' + (j + 1)),
-          html: resolveDiagrams(section.html)
+          html: resolveDiagrams(section.html),
+          groupId: 'topics',
+          groupTitle: '',
+          groupIndex: -1
         });
       }
+
+      var chapterId = textOf(chapter.id) || ('chapter-' + (i + 1));
+      var plan = Object.prototype.hasOwnProperty.call(CHAPTER_GROUPS, chapterId) ? CHAPTER_GROUPS[chapterId] : null;
+      var direct = !plan || plan.direct === true;
+      var groups = [];
+      var ordered = [];
+
+      if (direct) {
+        for (var d = 0; d < sections.length; d++) {
+          sections[d].groupId = 'topics';
+          sections[d].groupTitle = '';
+          sections[d].groupIndex = -1;
+          ordered.push(sections[d]);
+        }
+        groups.push({ id: 'topics', title: '', blurb: '', sections: ordered });
+      } else {
+        var byId = {};
+        var used = {};
+        for (var k = 0; k < sections.length; k++) byId[sections[k].id] = sections[k];
+
+        for (var g = 0; g < GROUP_DEFS.length; g++) {
+          var def = GROUP_DEFS[g];
+          var ids = Array.isArray(plan[def.id]) ? plan[def.id] : [];
+          var members = [];
+          for (var m = 0; m < ids.length; m++) {
+            var id = ids[m];
+            if (!byId[id] || used[id]) continue;
+            used[id] = true;
+            var member = byId[id];
+            member.groupId = def.id;
+            member.groupTitle = def.title;
+            member.groupIndex = groups.length;
+            members.push(member);
+            ordered.push(member);
+          }
+          if (members.length) {
+            groups.push({ id: def.id, title: def.title, blurb: def.blurb, sections: members });
+          }
+        }
+
+        /* Never lose a topic: anything not listed in the plan goes into a
+           final "Further topics" group rather than disappearing. */
+        var leftovers = [];
+        for (var l = 0; l < sections.length; l++) {
+          if (used[sections[l].id]) continue;
+          var extra = sections[l];
+          extra.groupId = 'more';
+          extra.groupTitle = 'Further topics';
+          extra.groupIndex = groups.length;
+          leftovers.push(extra);
+          ordered.push(extra);
+        }
+        if (leftovers.length) {
+          groups.push({ id: 'more', title: 'Further topics', blurb: 'Additional notes for this chapter', sections: leftovers });
+        }
+      }
+
       list.push({
-        id: textOf(chapter.id) || ('chapter-' + (i + 1)),
+        id: chapterId,
         number: number,
+        supplement: chapter.supplement === true,
         title: title,
-        sections: sections
+        sections: ordered,
+        overviews: overviews,
+        groups: groups,
+        direct: direct,
+        neon: NEON_CYCLE[list.length % NEON_CYCLE.length]
       });
     }
     return list;
@@ -202,46 +269,110 @@
 
   var CHEVRON_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>';
 
+  function renderSection(chapterIndex, sectionIndex, section, headingTag) {
+    var out = '';
+    var isTopic = headingTag === 'h4';
+    out += '<section class="section' + (isTopic ? ' topic' : '') + '" id="chapter-' + chapterIndex + '-section-' + sectionIndex + '" data-section-index="' + sectionIndex + '" data-section-id="' + escapeHtml(section.id) + '">';
+    out += '<' + headingTag + ' class="section-title">' + escapeHtml(section.title) + '</' + headingTag + '>';
+    out += '<div class="section-body">' + section.html + '</div>';
+    out += '</section>';
+    return out;
+  }
+
   function buildContent() {
     var out = '';
     for (var i = 0; i < chapters.length; i++) {
       var chapter = chapters[i];
-      out += '<section class="chapter" id="chapter-' + i + '" data-chapter-index="' + i + '" data-chapter-id="' + escapeHtml(chapter.id) + '" aria-labelledby="chapter-' + i + '-title">';
+      out += '<section class="chapter' + (chapter.direct ? ' chapter-direct' : '') + '" id="chapter-' + i + '" data-chapter-index="' + i + '" data-chapter-id="' + escapeHtml(chapter.id) + '" data-neon="' + escapeHtml(chapter.neon) + '" aria-labelledby="chapter-' + i + '-title">';
       out += '<header class="chapter-head">';
-      out += '<p class="chapter-number">Chapter ' + escapeHtml(displayNumber(chapter)) + '</p>';
+      out += '<p class="chapter-number">' + (chapter.supplement ? 'Supplement' : 'Chapter ' + escapeHtml(displayNumber(chapter))) + '</p>';
       out += '<h2 id="chapter-' + i + '-title">' + escapeHtml(chapter.title) + '</h2>';
       out += '</header>';
-      for (var j = 0; j < chapter.sections.length; j++) {
-        var section = chapter.sections[j];
-        out += '<section class="section" id="chapter-' + i + '-section-' + j + '" data-section-index="' + j + '" data-section-id="' + escapeHtml(section.id) + '">';
-        out += '<h3 class="section-title">' + escapeHtml(section.title) + '</h3>';
-        out += '<div class="section-body">' + section.html + '</div>';
-        out += '</section>';
+
+      if (chapter.overviews.length) {
+        out += '<div class="chapter-overview">';
+        for (var ov = 0; ov < chapter.overviews.length; ov++) {
+          out += '<div class="overview-block">' + chapter.overviews[ov] + '</div>';
+        }
+        out += '</div>';
+      }
+
+      if (chapter.direct) {
+        for (var s = 0; s < chapter.sections.length; s++) {
+          out += renderSection(i, s, chapter.sections[s], 'h3');
+        }
+      } else {
+        for (var g = 0; g < chapter.groups.length; g++) {
+          var group = chapter.groups[g];
+          out += '<section class="group" id="chapter-' + i + '-group-' + g + '" data-group-index="' + g + '" data-group-id="' + escapeHtml(group.id) + '">';
+          out += '<header class="group-head">';
+          out += '<p class="group-index">' + escapeHtml(('0' + (g + 1)).slice(-2)) + ' / ' + escapeHtml(('0' + chapter.groups.length).slice(-2)) + '</p>';
+          out += '<h3 class="group-title">' + escapeHtml(group.title) + '</h3>';
+          out += '<p class="group-blurb">' + escapeHtml(group.blurb) + '</p>';
+          out += '</header>';
+          for (var t = 0; t < group.sections.length; t++) {
+            var topic = group.sections[t];
+            var topicIndex = chapter.sections.indexOf(topic);
+            out += renderSection(i, topicIndex, topic, 'h4');
+          }
+          out += '</section>';
+        }
       }
       out += '</section>';
     }
     return out;
   }
 
+  /* ------------------------------------------------------------------------
+     Sidebar table of contents
+       chapter -> (category -> topics)   for substance chapters
+       chapter -> topics                 for direct chapters
+     ------------------------------------------------------------------------ */
+
+  function buildTopicList(chapterIndex, sectionList, direct) {
+    var chapter = chapters[chapterIndex];
+    var out = '<ol class="toc-topics' + (direct ? ' toc-topics-direct' : '') + '">';
+    for (var i = 0; i < sectionList.length; i++) {
+      var section = sectionList[i];
+      var sectionIndex = chapter.sections.indexOf(section);
+      out += '<li><button class="toc-topic" type="button" data-chapter-index="' + chapterIndex + '" data-section-index="' + sectionIndex + '">' +
+        escapeHtml(section.title) +
+        '</button></li>';
+    }
+    out += '</ol>';
+    return out;
+  }
+
   function buildToc() {
     var out = '';
-    for (var i = 0; i < chapters.length; i++) {
-      var chapter = chapters[i];
-      out += '<li class="toc-item">';
-      out += '<button class="toc-chapter" type="button" data-chapter-index="' + i + '" aria-expanded="false" aria-controls="toc-panel-' + i + '">';
+    for (var c = 0; c < chapters.length; c++) {
+      var chapter = chapters[c];
+      out += '<li class="toc-chapter-item" data-chapter-index="' + c + '">';
+      out += '<button class="toc-chapter" type="button" data-chapter-index="' + c + '" aria-expanded="false" aria-controls="toc-chapter-panel-' + c + '">';
       out += '<span class="toc-num" aria-hidden="true">' + escapeHtml(displayNumber(chapter)) + '</span>';
       out += '<span class="toc-chapter-title">' + escapeHtml(chapter.title) + '</span>';
       out += '<span class="toc-chevron" aria-hidden="true">' + CHEVRON_SVG + '</span>';
       out += '</button>';
-      out += '<div class="toc-panel" id="toc-panel-' + i + '" aria-hidden="true" inert>';
-      out += '<div class="toc-panel-inner">';
-      if (chapter.sections.length) {
-        out += '<ol class="toc-sections">';
-        for (var j = 0; j < chapter.sections.length; j++) {
-          out += '<li><button class="toc-section" type="button" data-chapter-index="' + i + '" data-section-index="' + j + '">' + escapeHtml(chapter.sections[j].title) + '</button></li>';
+      out += '<div class="toc-chapter-panel" id="toc-chapter-panel-' + c + '" data-chapter-index="' + c + '" aria-hidden="true" inert>';
+      out += '<div class="toc-chapter-inner">';
+
+      if (chapter.direct) {
+        out += buildTopicList(c, chapter.sections, true);
+      } else {
+        for (var g = 0; g < chapter.groups.length; g++) {
+          var group = chapter.groups[g];
+          out += '<div class="toc-group" data-group-index="' + g + '">';
+          out += '<button class="toc-group-toggle" type="button" data-chapter-index="' + c + '" data-group-index="' + g + '" aria-expanded="false" aria-controls="toc-group-panel-' + c + '-' + g + '">';
+          out += '<span class="toc-group-name">' + escapeHtml(group.title) + '</span>';
+          out += '<span class="toc-chevron" aria-hidden="true">' + CHEVRON_SVG + '</span>';
+          out += '</button>';
+          out += '<div class="toc-group-panel" id="toc-group-panel-' + c + '-' + g + '" data-chapter-index="' + c + '" data-group-index="' + g + '" aria-hidden="true" inert>';
+          out += '<div class="toc-group-inner">';
+          out += buildTopicList(c, group.sections, false);
+          out += '</div></div></div>';
         }
-        out += '</ol>';
       }
+
       out += '</div></div></li>';
     }
     return out;
@@ -292,6 +423,12 @@
     if (tocEl) tocEl.innerHTML = '<li class="toc-empty">No chapters loaded yet.</li>';
   }
 
+  var tocChapterButtons = tocEl ? Array.prototype.slice.call(tocEl.querySelectorAll('.toc-chapter')) : [];
+  var tocChapterPanels = tocEl ? Array.prototype.slice.call(tocEl.querySelectorAll('.toc-chapter-panel')) : [];
+  var tocGroupToggles = tocEl ? Array.prototype.slice.call(tocEl.querySelectorAll('.toc-group-toggle')) : [];
+  var tocGroupPanels = tocEl ? Array.prototype.slice.call(tocEl.querySelectorAll('.toc-group-panel')) : [];
+  var tocTopicButtons = tocEl ? Array.prototype.slice.call(tocEl.querySelectorAll('.toc-topic')) : [];
+
   /* ------------------------------------------------------------------------
      Landing page (before chapter 1): stats and chapter jump cards are built
      from the loaded data, so the numbers can never drift from the content.
@@ -311,11 +448,16 @@
         diagrams += (html.match(/<svg\b/g) || []).length;
         tables += (html.match(/<table\b/g) || []).length;
       }
+      for (var oi = 0; oi < chapters[i].overviews.length; oi++) {
+        var overviewHtml = chapters[i].overviews[oi];
+        diagrams += (overviewHtml.match(/<svg\b/g) || []).length;
+        tables += (overviewHtml.match(/<table\b/g) || []).length;
+      }
     }
     if (statsEl) {
       var stats = [
         [chapters.length, 'chapters'],
-        [sections, 'sections'],
+        [sections, 'topics'],
         [diagrams, 'mechanism diagrams'],
         [tables, 'tables']
       ];
@@ -332,7 +474,7 @@
         cards += '<button class="landing-card" type="button" data-chapter-index="' + c + '">' +
           '<span class="landing-card-num" aria-hidden="true">' + escapeHtml(displayNumber(chapters[c])) + '</span>' +
           '<span class="landing-card-title">' + escapeHtml(chapters[c].title) + '</span>' +
-          '<span class="landing-card-count" aria-hidden="true">' + chapters[c].sections.length + ' sections</span>' +
+          '<span class="landing-card-count" aria-hidden="true">' + chapters[c].sections.length + ' topics</span>' +
           '</button>';
       }
       indexEl.innerHTML = cards;
@@ -353,10 +495,6 @@
     });
   }
 
-  var chapterButtons = tocEl ? Array.prototype.slice.call(tocEl.querySelectorAll('.toc-chapter')) : [];
-  var tocItems = tocEl ? Array.prototype.slice.call(tocEl.querySelectorAll('.toc-item')) : [];
-  var panels = tocEl ? Array.prototype.slice.call(tocEl.querySelectorAll('.toc-panel')) : [];
-
   /* ------------------------------------------------------------------------
      Mobile drawer (<= 860px): off-canvas sidebar, backdrop, scroll lock.
      ------------------------------------------------------------------------ */
@@ -366,6 +504,7 @@
   /* ------------------------------------------------------------------------
      Desktop sidebar collapse (>= 861px). The sidebar slides out on its own
      and the reading column takes the width. The choice is remembered.
+     The expand button sits in the top-left corner and fades out on click.
      ------------------------------------------------------------------------ */
 
   var SIDEBAR_KEY = 'ochem-sidebar-collapsed';
@@ -386,8 +525,9 @@
     root.classList.toggle('sidebar-collapsed', sidebarCollapsed);
     if (sidebarCollapse) sidebarCollapse.setAttribute('aria-expanded', sidebarCollapsed ? 'false' : 'true');
     if (sidebarReopen) {
-      sidebarReopen.hidden = !sidebarCollapsed;
       sidebarReopen.setAttribute('aria-expanded', sidebarCollapsed ? 'true' : 'false');
+      sidebarReopen.setAttribute('aria-hidden', sidebarCollapsed ? 'false' : 'true');
+      sidebarReopen.tabIndex = sidebarCollapsed ? 0 : -1;
     }
     if (persist) {
       try { window.localStorage.setItem(SIDEBAR_KEY, sidebarCollapsed ? '1' : '0'); } catch (error) { /* storage unavailable */ }
@@ -523,73 +663,226 @@
   });
 
   /* ------------------------------------------------------------------------
+     Sidebar accordion: one chapter open at a time, one category open at a
+     time inside it. Direct chapters (intro, IR & MS) show topics immediately.
+     ------------------------------------------------------------------------ */
+
+  var expandedChapter = -2;
+  var expandedGroup = -2;
+
+  function chapterButtonAt(chapterIndex) {
+    for (var i = 0; i < tocChapterButtons.length; i++) {
+      if (Number(tocChapterButtons[i].getAttribute('data-chapter-index')) === chapterIndex) return tocChapterButtons[i];
+    }
+    return null;
+  }
+
+  function groupToggleAt(chapterIndex, groupIndex) {
+    for (var i = 0; i < tocGroupToggles.length; i++) {
+      var el = tocGroupToggles[i];
+      if (Number(el.getAttribute('data-chapter-index')) === chapterIndex &&
+          Number(el.getAttribute('data-group-index')) === groupIndex) return el;
+    }
+    return null;
+  }
+
+  function groupPanelAt(chapterIndex, groupIndex) {
+    for (var i = 0; i < tocGroupPanels.length; i++) {
+      var el = tocGroupPanels[i];
+      if (Number(el.getAttribute('data-chapter-index')) === chapterIndex &&
+          Number(el.getAttribute('data-group-index')) === groupIndex) return el;
+    }
+    return null;
+  }
+
+  function setPanelOpen(panel, toggle, open) {
+    if (!panel) return;
+    panel.classList.toggle('is-open', open);
+    if (open) {
+      panel.removeAttribute('inert');
+      panel.removeAttribute('aria-hidden');
+    } else {
+      panel.setAttribute('inert', '');
+      panel.setAttribute('aria-hidden', 'true');
+    }
+    if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function setGroupOpen(chapterIndex, groupIndex) {
+    var chapter = chapters[chapterIndex];
+    if (!chapter || chapter.direct) {
+      expandedGroup = -1;
+      return;
+    }
+    for (var i = 0; i < tocGroupToggles.length; i++) {
+      var toggle = tocGroupToggles[i];
+      if (Number(toggle.getAttribute('data-chapter-index')) !== chapterIndex) continue;
+      var gi = Number(toggle.getAttribute('data-group-index'));
+      var open = gi === groupIndex;
+      setPanelOpen(groupPanelAt(chapterIndex, gi), toggle, open);
+    }
+    expandedGroup = groupIndex;
+  }
+
+  function setChapterOpen(chapterIndex, groupIndex) {
+    for (var i = 0; i < tocChapterPanels.length; i++) {
+      var panel = tocChapterPanels[i];
+      var ci = Number(panel.getAttribute('data-chapter-index'));
+      var open = ci === chapterIndex;
+      setPanelOpen(panel, chapterButtonAt(ci), open);
+      var item = panel.parentNode;
+      if (item && item.classList) item.classList.toggle('is-open', open);
+    }
+    /* Collapse categories in every chapter that is not being opened, so no
+       stale group panel stays expanded in the background. */
+    for (var t = 0; t < tocGroupToggles.length; t++) {
+      var toggle = tocGroupToggles[t];
+      var tc = Number(toggle.getAttribute('data-chapter-index'));
+      if (tc === chapterIndex) continue;
+      var tg = Number(toggle.getAttribute('data-group-index'));
+      setPanelOpen(groupPanelAt(tc, tg), toggle, false);
+    }
+    expandedChapter = chapterIndex;
+    if (chapterIndex < 0) {
+      expandedGroup = -1;
+      return;
+    }
+    var chapter = chapters[chapterIndex];
+    if (!chapter || chapter.direct) {
+      expandedGroup = -1;
+      return;
+    }
+    var g = typeof groupIndex === 'number' ? groupIndex : 0;
+    if (g >= chapter.groups.length) g = chapter.groups.length - 1;
+    setGroupOpen(chapterIndex, g);
+  }
+
+  /* ------------------------------------------------------------------------
      Scroll spy. Chapter offsets are measured only on load / resize / content
      changes; the passive scroll listener only reads scrollY inside a rAF.
-     activeChapter = last chapter whose heading top < 0.75 * viewport height.
+     A chapter takes over only when its header covers 85% of the page, and
+     clicking the last sub-sub chapter (topic) of a chapter never auto-skips
+     to the next chapter.
      ------------------------------------------------------------------------ */
 
   var tops = [];
   var viewportHeight = window.innerHeight || 0;
   var activeIndex = -2;
-  var expandedIndex = -2;
+  var activeSectionIndex = -2;
   var measureFrame = 0;
   var scrollFrame = 0;
   var resizeTimer = 0;
   var spySuspended = false;
   var spyUnlockTimer = 0;
+  var lastTopicPinnedChapter = -1;
+  var lastTopicPinnedScrollY = 0;
+
+  function scrollPaddingTop() {
+    if (!window.getComputedStyle) return 0;
+    var value = parseFloat(window.getComputedStyle(root).scrollPaddingTop);
+    return isNaN(value) ? 0 : value;
+  }
+
+  function chapterSwitchLine() {
+    var vh = viewportHeight || window.innerHeight || document.documentElement.clientHeight || 0;
+    /* Keep the sticky header's scroll padding as a floor so an explicit
+       chapter jump still activates that chapter on short viewports. */
+    return Math.max(vh * (1 - CHAPTER_COVER_RATIO), scrollPaddingTop() + 8);
+  }
 
   function measure() {
     var y = window.scrollY || window.pageYOffset || 0;
     viewportHeight = window.innerHeight || document.documentElement.clientHeight || 0;
     tops = [];
-    for (var i = 0; i < headingEls.length; i++) {
-      var heading = headingEls[i];
-      tops.push(heading ? heading.getBoundingClientRect().top + y : Infinity);
+    for (var i = 0; i < chapterEls.length; i++) {
+      var chapter = chapterEls[i];
+      tops.push(chapter ? chapter.getBoundingClientRect().top + y : Infinity);
     }
   }
 
   function computeActiveIndex() {
-    var line = (window.scrollY || window.pageYOffset || 0) + viewportHeight * SPY_RATIO;
+    var y = window.scrollY || window.pageYOffset || 0;
+    var line = y + chapterSwitchLine();
     var index = -1;
     for (var i = 0; i < tops.length; i++) {
       if (tops[i] < line) index = i;
     }
+    /* Exception for the last sub-sub chapter: clicking it keeps the current
+       chapter active. Only a deliberate further downward scroll releases it. */
+    if (lastTopicPinnedChapter >= 0 && index > lastTopicPinnedChapter) {
+      if (y <= lastTopicPinnedScrollY + 24) {
+        index = lastTopicPinnedChapter;
+      } else {
+        lastTopicPinnedChapter = -1;
+      }
+    }
     return index;
   }
 
-  function applyExpanded(index) {
-    if (index === expandedIndex) return;
-    for (var i = 0; i < panels.length; i++) {
-      var open = i === index;
-      panels[i].classList.toggle('is-open', open);
-      if (open) {
-        panels[i].removeAttribute('inert');
-        panels[i].removeAttribute('aria-hidden');
-      } else {
-        panels[i].setAttribute('inert', '');
-        panels[i].setAttribute('aria-hidden', 'true');
-      }
-      if (chapterButtons[i]) chapterButtons[i].setAttribute('aria-expanded', open ? 'true' : 'false');
+  function computeActiveSectionIndex(chapterIndex) {
+    if (chapterIndex < 0) return -1;
+    var line = (window.scrollY || window.pageYOffset || 0) + viewportHeight * SPY_RATIO;
+    var secs = sectionEls[chapterIndex] || [];
+    var found = -1;
+    for (var s = 0; s < secs.length; s++) {
+      if (!secs[s]) continue;
+      var top = secs[s].getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
+      if (top < line) found = s;
     }
-    expandedIndex = index;
+    return found;
+  }
+
+  function highlightActive(chapterIndex, sectionIndex) {
+    for (var i = 0; i < tocChapterButtons.length; i++) {
+      var btn = tocChapterButtons[i];
+      var ci = Number(btn.getAttribute('data-chapter-index'));
+      var active = ci === chapterIndex;
+      var item = btn.parentNode;
+      if (item && item.classList) item.classList.toggle('is-active', active);
+      if (active) btn.setAttribute('aria-current', 'true');
+      else btn.removeAttribute('aria-current');
+    }
+    for (var t = 0; t < tocTopicButtons.length; t++) {
+      var topic = tocTopicButtons[t];
+      var tc = Number(topic.getAttribute('data-chapter-index'));
+      var ts = Number(topic.getAttribute('data-section-index'));
+      var isActive = tc === chapterIndex && ts === sectionIndex;
+      topic.classList.toggle('is-active', isActive);
+      if (isActive) topic.setAttribute('aria-current', 'true');
+      else topic.removeAttribute('aria-current');
+    }
   }
 
   function applyActive(index) {
     activeIndex = index;
-    for (var i = 0; i < tocItems.length; i++) {
-      var isActive = i === index;
-      tocItems[i].classList.toggle('is-active', isActive);
-      if (chapterButtons[i]) {
-        if (isActive) chapterButtons[i].setAttribute('aria-current', 'true');
-        else chapterButtons[i].removeAttribute('aria-current');
-      }
+    var secIndex = computeActiveSectionIndex(index);
+    activeSectionIndex = secIndex;
+    highlightActive(index, secIndex);
+
+    if (index < 0) {
+      if (expandedChapter !== -1) setChapterOpen(-1);
+      return;
     }
-    applyExpanded(index);
+    var chapter = chapters[index];
+    if (!chapter) return;
+
+    var groupIndex = -1;
+    if (!chapter.direct) {
+      var ref = secIndex >= 0 ? chapter.sections[secIndex] : chapter.sections[0];
+      groupIndex = ref && typeof ref.groupIndex === 'number' ? ref.groupIndex : 0;
+    }
+
+    if (expandedChapter !== index) {
+      setChapterOpen(index, groupIndex);
+    } else if (!chapter.direct && groupIndex >= 0 && expandedGroup !== groupIndex) {
+      setGroupOpen(index, groupIndex);
+    }
   }
 
   function syncActiveFromScroll() {
     var next = computeActiveIndex();
-    if (next !== activeIndex) applyActive(next);
+    var sec = computeActiveSectionIndex(next);
+    if (next !== activeIndex || sec !== activeSectionIndex) applyActive(next);
   }
 
   function scheduleMeasure() {
@@ -617,7 +910,7 @@
   function handleScroll() {
     if (spySuspended) {
       /* A programmatic smooth scroll is in flight: keep the clicked chapter
-         expanded, and resume once scrolling has settled. */
+         and category open, and resume once scrolling has settled. */
       suspendSpy(180);
       return;
     }
@@ -634,18 +927,91 @@
      Sidebar navigation
      ------------------------------------------------------------------------ */
 
-  function scrollToElement(el) {
-    if (!el || typeof el.scrollIntoView !== 'function') return;
-    try {
-      el.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
-    } catch (error) {
-      el.scrollIntoView();
+  var scrollAnimFrame = 0;
+
+  function cancelScrollAnim() {
+    if (scrollAnimFrame) {
+      window.cancelAnimationFrame(scrollAnimFrame);
+      scrollAnimFrame = 0;
     }
+  }
+
+  function stopScrollAnimOnUserInput() {
+    if (!scrollAnimFrame) return;
+    cancelScrollAnim();
+    spySuspended = false;
+    window.clearTimeout(spyUnlockTimer);
+    spyUnlockTimer = 0;
+    syncActiveFromScroll();
+  }
+
+  window.addEventListener('wheel', stopScrollAnimOnUserInput, { passive: true });
+  window.addEventListener('touchstart', stopScrollAnimOnUserInput, { passive: true });
+  window.addEventListener('keydown', function (event) {
+    if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(event.key)) {
+      stopScrollAnimOnUserInput();
+    }
+  });
+
+  function scrollToElement(el, block) {
+    if (!el || typeof el.getBoundingClientRect !== 'function') return;
+    cancelScrollAnim();
+    var y = window.scrollY || window.pageYOffset || 0;
+    var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    var maxY = Math.max(0, Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - vh);
+    var rect = el.getBoundingClientRect();
+    var offset = block === 'center' ? (vh - rect.height) / 2 : scrollPaddingTop();
+    var target = Math.max(0, Math.min(maxY, y + rect.top - offset));
+    var distance = Math.abs(target - y);
+    if (distance < 2 || reduceMotion()) {
+      window.scrollTo({ top: target, behavior: 'instant' });
+      return;
+    }
+    /* Distance-scaled rAF motion: further targets travel at a higher average
+       speed (sub-linear duration). Velocity ramps up and down with smoothstep
+       curves (zero acceleration at both ends of each ramp), and the braking
+       ramp is generous enough to glide to a stop instead of snapping. The
+       per-frame cap prevents a dropped frame from catching up in one jump. */
+    var duration = Math.min(1700, Math.max(260, Math.pow(distance, 0.55) * 7));
+    var far = Math.min(1, Math.max(0, (distance - 400) / 8000));
+    var rampIn = 0.28 - 0.10 * far;   // 28% -> 18%
+    var rampOut = 0.42 - 0.08 * far;  // 42% -> 34%
+    var peakSpeed = 1 / (1 - (rampIn + rampOut) / 2);
+    suspendSpy(duration + 400);
+    var start = 0;
+    var lastProgress = 0;
+    function smoothstepIntegral(u) {
+      return u * u * u - 0.5 * u * u * u * u;
+    }
+    function step(now) {
+      if (!start) start = now;
+      var t = Math.min(1, (now - start) / duration);
+      var progress;
+      if (t < rampIn) {
+        progress = peakSpeed * rampIn * smoothstepIntegral(t / rampIn);
+      } else if (t <= 1 - rampOut) {
+        progress = peakSpeed * (rampIn / 2 + (t - rampIn));
+      } else {
+        var remaining = (1 - t) / rampOut;
+        progress = 1 - peakSpeed * rampOut * smoothstepIntegral(remaining);
+      }
+      if (t < 1 && progress - lastProgress > 0.08) progress = lastProgress + 0.08;
+      lastProgress = progress;
+      /* "instant" overrides the html scroll-behavior: smooth rule. */
+      window.scrollTo({ top: y + (target - y) * progress, behavior: 'instant' });
+      if (t < 1) {
+        scrollAnimFrame = window.requestAnimationFrame(step);
+      } else {
+        scrollAnimFrame = 0;
+      }
+    }
+    scrollAnimFrame = window.requestAnimationFrame(step);
   }
 
   function goToChapter(index) {
     if (index < 0 || index >= chapters.length) return;
     if (drawerOpen) closeDrawer();
+    lastTopicPinnedChapter = -1;
     applyActive(index);
     suspendSpy(700);
     scrollToElement(chapterEls[index] || headingEls[index]);
@@ -654,7 +1020,25 @@
   function goToSection(chapterIndex, sectionIndex) {
     if (chapterIndex < 0 || chapterIndex >= chapters.length) return;
     if (drawerOpen) closeDrawer();
+    var chapter = chapters[chapterIndex];
     var target = sectionEls[chapterIndex] && sectionEls[chapterIndex][sectionIndex];
+    var isLastTopic = !!(chapter && chapter.sections.length &&
+      sectionIndex === chapter.sections.length - 1 && chapterIndex < chapters.length - 1);
+    lastTopicPinnedChapter = isLastTopic ? chapterIndex : -1;
+    lastTopicPinnedScrollY = 0;
+    if (isLastTopic) {
+      var y = window.scrollY || window.pageYOffset || 0;
+      var targetTop = target ? target.getBoundingClientRect().top + y : 0;
+      lastTopicPinnedScrollY = Math.max(0, targetTop - scrollPaddingTop());
+    }
+    if (chapter) {
+      var groupIndex = (!chapter.direct && chapter.sections[sectionIndex]) ? chapter.sections[sectionIndex].groupIndex : -1;
+      activeIndex = chapterIndex;
+      activeSectionIndex = sectionIndex;
+      highlightActive(chapterIndex, sectionIndex);
+      setChapterOpen(chapterIndex, groupIndex);
+    }
+    suspendSpy(700);
     if (target) scrollToElement(target);
     else scrollToElement(chapterEls[chapterIndex] || headingEls[chapterIndex]);
   }
@@ -664,21 +1048,314 @@
       var target = event.target;
       if (!target || typeof target.closest !== 'function') return;
 
-      var sectionButton = target.closest('.toc-section');
-      if (sectionButton && tocEl.contains(sectionButton)) {
-        var sc = Number(sectionButton.getAttribute('data-chapter-index'));
-        var ss = Number(sectionButton.getAttribute('data-section-index'));
-        if (!isNaN(sc) && !isNaN(ss)) goToSection(sc, ss);
+      var chapterBtn = target.closest('.toc-chapter');
+      if (chapterBtn && tocEl.contains(chapterBtn)) {
+        var chapterIndex = Number(chapterBtn.getAttribute('data-chapter-index'));
+        if (!isNaN(chapterIndex)) {
+          if (expandedChapter === chapterIndex) setChapterOpen(-1);
+          else setChapterOpen(chapterIndex, 0);
+        }
         return;
       }
 
-      var chapterButton = target.closest('.toc-chapter');
-      if (chapterButton && tocEl.contains(chapterButton)) {
-        var cc = Number(chapterButton.getAttribute('data-chapter-index'));
-        if (!isNaN(cc)) goToChapter(cc);
+      var groupBtn = target.closest('.toc-group-toggle');
+      if (groupBtn && tocEl.contains(groupBtn)) {
+        var gc = Number(groupBtn.getAttribute('data-chapter-index'));
+        var gg = Number(groupBtn.getAttribute('data-group-index'));
+        if (!isNaN(gc) && !isNaN(gg)) {
+          if (expandedChapter !== gc) setChapterOpen(gc, gg);
+          else if (expandedGroup === gg) setGroupOpen(gc, -1);
+          else setGroupOpen(gc, gg);
+        }
+        return;
+      }
+
+      var topicBtn = target.closest('.toc-topic');
+      if (topicBtn && tocEl.contains(topicBtn)) {
+        var tc = Number(topicBtn.getAttribute('data-chapter-index'));
+        var ts = Number(topicBtn.getAttribute('data-section-index'));
+        if (!isNaN(tc) && !isNaN(ts)) goToSection(tc, ts);
+        return;
       }
     });
   }
+
+  /* ------------------------------------------------------------------------
+     Search (/): finds chapters, sections and paragraphs. Matches inside the
+     rendered text are wrapped in <mark class="search-hit"> and the first one
+     is scrolled to, then briefly highlighted.
+     ------------------------------------------------------------------------ */
+
+  var searchTrigger = document.getElementById('search-trigger');
+  var searchOverlay = document.getElementById('search-overlay');
+  var searchInput = document.getElementById('search-input');
+  var searchClose = document.getElementById('search-close');
+  var searchResults = document.getElementById('search-results');
+  var searchHint = document.getElementById('search-hint');
+  var searchOpen = false;
+  var searchIndex = [];
+  var searchActive = -1;
+  var searchReturnFocus = null;
+
+  function buildSearchIndex() {
+    searchIndex = [];
+    for (var c = 0; c < chapters.length; c++) {
+      var chapter = chapters[c];
+      for (var s = 0; s < chapter.sections.length; s++) {
+        var section = chapter.sections[s];
+        var sectionEl = sectionEls[c] && sectionEls[c][s];
+        if (!sectionEl) continue;
+        var body = sectionEl.querySelector('.section-body');
+        searchIndex.push({
+          kind: 'section',
+          chapterIndex: c,
+          sectionIndex: s,
+          title: section.title,
+          groupTitle: chapter.direct ? '' : section.groupTitle,
+          text: (section.title + ' ' + (body ? body.textContent : '')).replace(/\s+/g, ' ').trim(),
+          el: sectionEl
+        });
+        if (body) {
+          var blocks = body.querySelectorAll('p, li, h4, h5, td, th, caption, figcaption, div.eq');
+          for (var b = 0; b < blocks.length; b++) {
+            var text = blocks[b].textContent.replace(/\s+/g, ' ').trim();
+            if (text.length < 25) continue;
+            searchIndex.push({
+              kind: 'block',
+              chapterIndex: c,
+              sectionIndex: s,
+              title: section.title,
+              groupTitle: chapter.direct ? '' : section.groupTitle,
+              text: text,
+              el: blocks[b]
+            });
+          }
+        }
+      }
+
+      /* Chapter-overview blocks are outside the section list, so index them
+         separately; otherwise definitions and summary tables would be
+         unsearchable after being moved out of the subchapters. */
+      var overviewBlocks = chapterEls[c] ? chapterEls[c].querySelectorAll('.chapter-overview .overview-block') : [];
+      for (var ob = 0; ob < overviewBlocks.length; ob++) {
+        var obEl = overviewBlocks[ob];
+        var obText = obEl.textContent.replace(/\s+/g, ' ').trim();
+        searchIndex.push({
+          kind: 'overview',
+          chapterIndex: c,
+          sectionIndex: -1,
+          title: 'Chapter overview',
+          groupTitle: '',
+          text: 'Chapter overview ' + obText,
+          el: obEl
+        });
+        var obParts = obEl.querySelectorAll('p, li, h4, h5, td, th, caption, figcaption, div.eq');
+        for (var op = 0; op < obParts.length; op++) {
+          var opText = obParts[op].textContent.replace(/\s+/g, ' ').trim();
+          if (opText.length < 25) continue;
+          searchIndex.push({
+            kind: 'overview-block',
+            chapterIndex: c,
+            sectionIndex: -1,
+            title: 'Chapter overview',
+            groupTitle: '',
+            text: opText,
+            el: obParts[op]
+          });
+        }
+      }
+    }
+  }
+
+  function escapeRegExp(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function searchQuery() {
+    return searchInput ? searchInput.value.replace(/\s+/g, ' ').trim() : '';
+  }
+
+  function runSearch(query) {
+    if (!searchResults) return;
+    searchActive = -1;
+    var q = query.toLowerCase();
+    if (q.length < 2) {
+      searchResults.innerHTML = '';
+      if (searchHint) searchHint.textContent = 'Type at least 2 characters. Use the up and down keys to pick a result, Enter to jump.';
+      return;
+    }
+    var hits = [];
+    var seen = {};
+    for (var i = 0; i < searchIndex.length; i++) {
+      var item = searchIndex[i];
+      var pos = item.text.toLowerCase().indexOf(q);
+      if (pos < 0) continue;
+      var key = item.kind + ':' + item.chapterIndex + ':' + item.sectionIndex + ':' + (item.el ? item.el.textContent.slice(0, 60) : '');
+      if (seen[key]) continue;
+      seen[key] = true;
+      hits.push({ item: item, pos: pos });
+      if (hits.length >= 40) break;
+    }
+    if (!hits.length) {
+      searchResults.innerHTML = '<li class="search-empty">No match for this word. Try a shorter word, or a term such as ester, alkene or iodoform.</li>';
+      if (searchHint) searchHint.textContent = '0 results';
+      return;
+    }
+    if (searchHint) searchHint.textContent = hits.length + ' result' + (hits.length === 1 ? '' : 's') + ' — use the up and down keys and Enter.';
+    var out = '';
+    for (var h = 0; h < hits.length; h++) {
+      var it = hits[h].item;
+      var start = Math.max(0, hits[h].pos - 36);
+      var end = Math.min(it.text.length, hits[h].pos + query.length + 60);
+      var pre = (start > 0 ? '…' : '') + escapeHtml(it.text.slice(start, hits[h].pos));
+      var mid = '<mark>' + escapeHtml(it.text.slice(hits[h].pos, hits[h].pos + query.length)) + '</mark>';
+      var post = escapeHtml(it.text.slice(hits[h].pos + query.length, end)) + (end < it.text.length ? '…' : '');
+      var where = chapters[it.chapterIndex].title + (it.groupTitle ? ' · ' + it.groupTitle : '') + ' · ' + it.title;
+      out += '<li><button class="search-result" type="button" role="option" aria-selected="false" data-hit="' + h + '">' +
+        '<span class="search-result-where">' + escapeHtml(where) + '</span>' +
+        '<span class="search-result-snippet">' + pre + mid + post + '</span>' +
+        '</button></li>';
+    }
+    searchResults.innerHTML = out;
+    searchResults._hits = hits;
+    setSearchActive(0);
+  }
+
+  function setSearchActive(n) {
+    if (!searchResults) return;
+    var buttons = searchResults.querySelectorAll('.search-result');
+    if (!buttons.length) { searchActive = -1; return; }
+    if (n < 0) n = buttons.length - 1;
+    if (n >= buttons.length) n = 0;
+    searchActive = n;
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute('aria-selected', i === n ? 'true' : 'false');
+      if (i === n && typeof buttons[i].scrollIntoView === 'function') {
+        try { buttons[i].scrollIntoView({ block: 'nearest' }); } catch (error) { /* ignore */ }
+      }
+    }
+  }
+
+  function activateSearchHit(hitIndex) {
+    var hits = searchResults && searchResults._hits;
+    if (!hits || !hits[hitIndex]) return;
+    var hit = hits[hitIndex];
+    var item = hit.item;
+    var q = searchQuery();
+    closeSearch(false);
+    var targetEl = item.el;
+    if (!targetEl) return;
+
+    var old = document.querySelectorAll('mark.search-hit');
+    for (var o = 0; o < old.length; o++) {
+      var parent = old[o].parentNode;
+      while (old[o].firstChild) parent.insertBefore(old[o].firstChild, old[o]);
+      parent.removeChild(old[o]);
+      parent.normalize();
+    }
+
+    var regex = new RegExp(escapeRegExp(q), 'i');
+    var walker = document.createTreeWalker(targetEl, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    var marked = null;
+    while ((node = walker.nextNode())) {
+      if (!node.nodeValue || !regex.test(node.nodeValue)) continue;
+      var m = regex.exec(node.nodeValue);
+      var span = document.createElement('mark');
+      span.className = 'search-hit';
+      span.textContent = node.nodeValue.slice(m.index, m.index + m[0].length);
+      var rest = node.splitText(m.index);
+      rest.nodeValue = rest.nodeValue.slice(m[0].length);
+      rest.parentNode.insertBefore(span, rest);
+      marked = span;
+      break;
+    }
+
+    /* Open the chapter and category that contain the hit. */
+    lastTopicPinnedChapter = -1;
+    var chapter = chapters[item.chapterIndex];
+    if (chapter) {
+      var g = (!chapter.direct && chapter.sections[item.sectionIndex]) ? chapter.sections[item.sectionIndex].groupIndex : -1;
+      activeIndex = item.chapterIndex;
+      activeSectionIndex = item.sectionIndex;
+      highlightActive(item.chapterIndex, item.sectionIndex);
+      setChapterOpen(item.chapterIndex, g >= 0 ? g : 0);
+    }
+
+    var anchorEl = marked ? marked.closest('p, li, h4, h5, td, th, figcaption, div.eq') : targetEl;
+    if (anchorEl) {
+      suspendSpy(700);
+      scrollToElement(anchorEl, 'center');
+    }
+    if (marked) {
+      window.setTimeout(function () { marked.classList.remove('search-hit'); }, 2600);
+    }
+  }
+
+  function openSearch() {
+    if (!searchOverlay) return;
+    searchReturnFocus = document.activeElement;
+    searchOverlay.hidden = false;
+    searchOpen = true;
+    root.classList.add('search-open');
+    if (searchInput) {
+      searchInput.value = '';
+      focusWithoutScroll(searchInput);
+    }
+    if (searchResults) searchResults.innerHTML = '';
+    if (searchHint) searchHint.textContent = 'Type at least 2 characters. Use the up and down keys to pick a result, Enter to jump.';
+  }
+
+  function closeSearch(restoreFocus) {
+    if (!searchOverlay || !searchOpen) return;
+    searchOverlay.hidden = true;
+    searchOpen = false;
+    root.classList.remove('search-open');
+    if (restoreFocus !== false && searchReturnFocus && typeof searchReturnFocus.focus === 'function') {
+      focusWithoutScroll(searchReturnFocus);
+    }
+  }
+
+  if (searchTrigger) searchTrigger.addEventListener('click', openSearch);
+  if (searchClose) searchClose.addEventListener('click', function () { closeSearch(); });
+  if (searchOverlay) {
+    searchOverlay.addEventListener('click', function (event) {
+      if (event.target === searchOverlay) closeSearch();
+    });
+  }
+  if (searchInput) {
+    searchInput.addEventListener('input', function () { runSearch(searchQuery()); });
+    searchInput.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowDown') { event.preventDefault(); setSearchActive(searchActive + 1); }
+      else if (event.key === 'ArrowUp') { event.preventDefault(); setSearchActive(searchActive - 1); }
+      else if (event.key === 'Enter') {
+        event.preventDefault();
+        if (searchActive >= 0) activateSearchHit(searchActive);
+      }
+    });
+  }
+  if (searchResults) {
+    searchResults.addEventListener('click', function (event) {
+      var btn = event.target && event.target.closest ? event.target.closest('.search-result') : null;
+      if (btn) activateSearchHit(Number(btn.getAttribute('data-hit')));
+    });
+  }
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      var tag = (event.target && event.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (event.target && event.target.isContentEditable)) return;
+      event.preventDefault();
+      openSearch();
+      return;
+    }
+    if (searchOpen && (event.key === 'Escape' || event.key === 'Esc')) {
+      event.preventDefault();
+      closeSearch();
+    }
+  });
+
+  buildSearchIndex();
 
   /* ------------------------------------------------------------------------
      Initial state, observers and resize handling

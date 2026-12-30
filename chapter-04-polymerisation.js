@@ -1,7 +1,6 @@
 /* ==========================================================================
    CIE 9701 · AS Organic Chemistry — Chapter 4: Polymerisation
    Plain script: pushes one chapter object onto window.OCHEM.chapters.
-   Covers syllabus Topic 20.1 (addition polymerisation).
    ========================================================================== */
 (function () {
   'use strict';
@@ -10,15 +9,15 @@
   window.OCHEM.chapters = window.OCHEM.chapters || [];
 
   window.OCHEM.chapters.push({
-    id: 'polymerisation',
+    id: "polymerisation",
     number: 4,
-    title: 'Polymerisation',
+    title: "Polymerisation",
     sections: [
-      /* ---------------------------------------------------------------- 4.1 */
       {
-        id: 'what-is-polymerisation',
-        title: 'What is addition polymerisation?',
+        id: "what-is-polymerisation",
+        title: "What is addition polymerisation?",
         html: `
+
 <p><span class="term">Addition polymerisation</span> is the joining together of many small unsaturated molecules called <strong>monomers</strong> to form one very large molecule called a <strong>polymer</strong>. Each monomer contains a C=C bond. When the π bond opens, the monomer units link together through new carbon–carbon single bonds. No atoms are lost in the process.</p>
 
 <ul>
@@ -46,14 +45,15 @@
 </figure>
 
 <div class="note"><p><strong>Key contrast.</strong> In addition polymerisation, no by-product is formed. The π bond of the monomer is simply replaced by two new σ bonds in the chain. (Condensation polymerisation, met later, loses a small molecule such as water.)</p></div>
+
 `
       },
 
-      /* ---------------------------------------------------------------- 4.2 */
       {
-        id: 'polyethene',
-        title: 'Poly(ethene)',
+        id: "polyethene",
+        title: "Poly(ethene)",
         html: `
+
 <p>Poly(ethene) is the simplest addition polymer. It is made from ethene:</p>
 
 <div class="eq">n CH<sub>2</sub>=CH<sub>2</sub> → –(CH<sub>2</sub>–CH<sub>2</sub>)<sub>n</sub>–</div>
@@ -83,14 +83,15 @@
 </ul>
 
 <div class="tip"><p><strong>Exam tip.</strong> When you write the equation, include the <em>n</em> on both sides and show the repeat unit in brackets with a subscript n. The two open bonds through the brackets show that the chain continues.</p></div>
+
 `
       },
 
-      /* ---------------------------------------------------------------- 4.3 */
       {
-        id: 'pvc',
-        title: 'Poly(chloroethene) — PVC',
+        id: "pvc",
+        title: "Poly(chloroethene) — PVC",
         html: `
+
 <p>Poly(chloroethene) is commonly called <strong>PVC</strong> (polyvinyl chloride). It is made from chloroethene, CH<sub>2</sub>=CHCl:</p>
 
 <div class="eq">n CH<sub>2</sub>=CHCl → –(CH<sub>2</sub>–CHCl)<sub>n</sub>–</div>
@@ -122,14 +123,15 @@
 <tr><th scope="row">Combustion product</th><td>CO<sub>2</sub>, H<sub>2</sub>O (and CO if incomplete)</td><td>Also HCl from the chlorine content</td></tr>
 </tbody>
 </table>
+
 `
       },
 
-      /* ---------------------------------------------------------------- 4.4 */
       {
-        id: 'other-polymers',
-        title: 'Other addition polymers',
+        id: "other-polymers",
+        title: "Other addition polymers",
         html: `
+
 <p>The same principle applies to any alkene monomer. The table below gives some important examples.</p>
 
 <table class="data">
@@ -148,15 +150,14 @@
 <p>Notice that the polymer chain is always built from a <strong>two-carbon repeat unit</strong>, because the monomer is an alkene. All the atoms of the monomer — including substituents such as –CH<sub>3</sub>, –Cl, –F or a benzene ring — stay attached to the chain.</p>
 
 <div class="note"><p><strong>Exam scope.</strong> The syllabus requires poly(ethene) and poly(chloroethene) (PVC) in detail. The other polymers are useful examples of how to apply the same repeat-unit rules to a substituted alkene.</p></div>
+
 `
       },
 
-      /* ---------------------------------------------------------------- 4.5 */
       {
-        id: 'repeat-units',
-        title: 'Deducing repeat units and identifying monomers',
+        id: "repeat-units-from-monomer",
+        title: "From monomer to repeat unit",
         html: `
-<h4>From monomer to repeat unit</h4>
 <ol>
 <li>Write the monomer and identify the C=C bond.</li>
 <li>Change the C=C double bond to a C–C single bond.</li>
@@ -170,7 +171,13 @@
 <p><strong>Chloroethene:</strong> CH<sub>2</sub>=CHCl → –(CH<sub>2</sub>–CHCl)<sub>n</sub>–</p>
 
 <p>Draw the repeat unit as a two-carbon fragment in square brackets, with the two bonds extending through the brackets. The open bonds show that the chain continues in both directions.</p>
+`
+      },
 
+      {
+        id: "repeat-units-from-polymer",
+        title: "From polymer to monomer",
+        html: `
 <h4>From polymer to monomer</h4>
 <ol>
 <li>Find the repeating unit inside the brackets.</li>
@@ -192,7 +199,7 @@
 </tbody>
 </table>
 
-<h4>Worked examples</h4>
+<h4 class="worked-example">Worked examples</h4>
 <p><strong>1.</strong> Identify the monomer that forms the polymer –(CH<sub>2</sub>–CH(CH<sub>2</sub>CH<sub>3</sub>))<sub>n</sub>–.</p>
 <p>The repeat unit has two backbone carbons; the substituent on the second carbon is CH<sub>2</sub>CH<sub>3</sub>. Replacing the open bonds with a C=C gives CH<sub>2</sub>=CHCH<sub>2</sub>CH<sub>3</sub> — <strong>but-1-ene</strong>. The polymer is poly(but-1-ene).</p>
 
@@ -206,11 +213,11 @@
 `
       },
 
-      /* ---------------------------------------------------------------- 4.6 */
       {
-        id: 'disposal',
-        title: 'Disposal of polymers and the environment',
+        id: "disposal",
+        title: "Disposal of polymers and the environment",
         html: `
+
 <p>Poly(alkenes) are widely used because they are cheap, strong, lightweight, waterproof and unreactive. The very properties that make them useful also make them difficult to dispose of.</p>
 
 <h4>Why poly(alkenes) are non-biodegradable</h4>
@@ -250,14 +257,15 @@
 </ul>
 
 <div class="note"><p><strong>Exam point.</strong> "Non-biodegradable" means that micro-organisms cannot break the polymer down. Always link this to the <strong>strong C–C and C–H bonds</strong> and the <strong>lack of hydrolysable functional groups</strong> in the hydrocarbon chain.</p></div>
+
 `
       },
 
-      /* ---------------------------------------------------------------- 4.7 */
       {
-        id: 'summary',
-        title: 'Polymerisation: summary and check',
+        id: "summary",
+        title: "Polymerisation: summary and check",
         html: `
+
 <table class="data">
 <caption>Addition polymerisation at a glance</caption>
 <thead><tr><th>Monomer</th><th>Polymer</th><th>Repeat unit</th><th>Reaction conditions</th><th>Observation</th></tr></thead>
@@ -279,6 +287,7 @@
 </ol>
 
 <div class="note"><p><strong>Answers.</strong> 1. –(CH<sub>2</sub>–CHCl)<sub>n</sub>– with the two open bonds through the brackets. 2. Propene, CH<sub>2</sub>=CHCH<sub>3</sub>. 3. The polymer chain is saturated — the C=C bonds were opened during polymerisation — so it has no π bond for bromine to add to. 4. It is non-biodegradable (strong C–C and C–H bonds, no hydrolysable groups); burning it produces CO<sub>2</sub>, and incomplete burning gives CO and soot. 5. Hydrogen chloride, HCl.</p></div>
+
 `
       }
     ]

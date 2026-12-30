@@ -70,70 +70,70 @@
       <td>Hydroxy group: alcohols</td>
       <td>3200&ndash;3600</td>
       <td><strong>Broad</strong>, strong</td>
-      <td>A broad hump centred in this range, together with a sharp C&ndash;O absorption at 1040&ndash;1300, identifies an alcohol. Hydrogen bonding varies in strength from molecule to molecule, so the O&ndash;H bonds absorb over a range of frequencies &mdash; hence the breadth.</td>
+      <td>Broad hump + sharp C&ndash;O (1040&ndash;1300) identifies an alcohol; H-bonding broadens the O&ndash;H peak.</td>
     </tr>
     <tr>
       <th scope="row">O&ndash;H (carboxylic acid)</th>
       <td>Carboxyl group: carboxylic acids</td>
       <td>2500&ndash;3000</td>
       <td><strong>Very broad</strong> and strong</td>
-      <td>The absorption is so broad that it overlaps the C&ndash;H stretch and often extends from about 2500 to 3300 cm<sup>&minus;1</sup>. A very wide hump here is the signature of a carboxylic acid, confirmed by a strong C=O absorption at 1670&ndash;1740.</td>
+      <td>Very broad hump (often 2500&ndash;3300) overlapping C&ndash;H; confirmed by strong C=O.</td>
     </tr>
     <tr>
       <th scope="row">N&ndash;H</th>
       <td>Amine, amide</td>
       <td>3300&ndash;3500</td>
       <td>Medium, <strong>sharper than O&ndash;H</strong></td>
-      <td>A primary amine, R&ndash;NH<sub>2</sub>, has two N&ndash;H bonds and often shows two sharp absorptions here. The absorption is narrower than an O&ndash;H absorption because N&ndash;H hydrogen bonds are weaker than O&ndash;H hydrogen bonds.</td>
+      <td>Narrower than O&ndash;H (weaker H-bonds); primary amines often show two sharp peaks.</td>
     </tr>
     <tr>
       <th scope="row">C&ndash;H</th>
       <td>Alkane (and every organic compound with C&ndash;H bonds)</td>
       <td>2850&ndash;2950</td>
       <td>Sharp, medium</td>
-      <td>Present in almost every organic compound, so it is <em>not</em> diagnostic on its own. It is a useful reminder that the sample is an organic compound.</td>
+      <td>In almost every organic compound, so <em>not</em> diagnostic on its own.</td>
     </tr>
     <tr>
       <th scope="row">C&equiv;N</th>
       <td>Nitrile</td>
       <td>2200&ndash;2250</td>
       <td>Sharp, medium</td>
-      <td>Very few other absorptions occur in this region, so a sharp peak at about 2250 cm<sup>&minus;1</sup> is strong evidence of a nitrile, R&ndash;C&equiv;N. It is often small, so look carefully.</td>
+      <td>Sharp peak near 2250 in a quiet region &rarr; nitrile; often small, so look closely.</td>
     </tr>
     <tr>
       <th scope="row">C=O (carbonyl, carboxyl)</th>
       <td>Aldehydes, ketones, carboxylic acids</td>
       <td>1670&ndash;1740</td>
       <td><strong>Sharp</strong>, strong</td>
-      <td>The strongest absorption in most carbonyl compounds. The carbonyl bond is polar and its vibration is well defined, so the absorption is sharp and intense. An aldehyde or ketone also shows C&ndash;H at 2850&ndash;2950 but no broad O&ndash;H; a carboxylic acid shows both the C=O and the very broad acid O&ndash;H.</td>
+      <td>Strongest peak in most carbonyls: no broad O&ndash;H for aldehyde/ketone; very broad O&ndash;H for acid.</td>
     </tr>
     <tr>
       <th scope="row">C=O (ester)</th>
       <td>Ester</td>
       <td>1710&ndash;1750</td>
       <td>Sharp, strong</td>
-      <td>An ester shows a strong C=O absorption towards the top of the carbonyl range, plus a strong C&ndash;O absorption at 1040&ndash;1300, and <em>no</em> broad O&ndash;H. That absence is what separates an ester from a carboxylic acid.</td>
+      <td>Strong C=O near 1750 + strong C&ndash;O, with <em>no</em> broad O&ndash;H (unlike an acid).</td>
     </tr>
     <tr>
       <th scope="row">C=O (amide)</th>
       <td>Amide</td>
       <td>1640&ndash;1690</td>
       <td>Sharp, strong</td>
-      <td>Amides absorb at a slightly lower wavenumber than ketones because the nitrogen lone pair is delocalised into the carbonyl group. An amide also shows an N&ndash;H absorption at 3300&ndash;3500.</td>
+      <td>Lower than a ketone (N lone pair delocalised); also shows N&ndash;H at 3300&ndash;3500.</td>
     </tr>
     <tr>
       <th scope="row">C=C</th>
       <td>Alkene, aromatic compound</td>
       <td>1500&ndash;1680</td>
       <td>Sharp, often <strong>weak</strong></td>
-      <td>Frequently weak, and absent altogether when the vibration is symmetrical (for example ethene). An aromatic ring also shows C&ndash;H absorptions just above 3000 cm<sup>&minus;1</sup> and a complicated fingerprint region.</td>
+      <td>Often weak, or absent if symmetrical; aromatic rings also show C&ndash;H above 3000.</td>
     </tr>
     <tr>
       <th scope="row">C&ndash;O</th>
       <td>Alcohol, ester</td>
       <td>1040&ndash;1300</td>
       <td>Sharp, strong</td>
-      <td>Confirms that an oxygen atom is single-bonded into the carbon chain. It is the absorption that distinguishes an alcohol or an ether from a carbonyl compound.</td>
+      <td>Sharp strong peak showing a single C&ndash;O bond; separates alcohols/ethers from carbonyls.</td>
     </tr>
   </tbody>
 </table>
@@ -177,23 +177,23 @@
   </tbody>
 </table>
 
-<h4>Worked example 1 &mdash; an alcohol</h4>
+<h4 class="worked-example">Worked example 1 &mdash; an alcohol</h4>
 <p><strong>Spectrum:</strong> a broad, strong absorption at about 3350 cm<sup>&minus;1</sup>; a sharp absorption at about 2900 cm<sup>&minus;1</sup>; a sharp, strong absorption at about 1050 cm<sup>&minus;1</sup>; nothing at 1710 cm<sup>&minus;1</sup>.</p>
 <p><strong>Reasoning:</strong> the broad absorption at 3200&ndash;3600 cm<sup>&minus;1</sup> is an O&ndash;H bond; the absorption at 2900 cm<sup>&minus;1</sup> is C&ndash;H (not diagnostic by itself); the absorption at 1050 cm<sup>&minus;1</sup> is C&ndash;O. There is no C=O absorption. The combination O&ndash;H, C&ndash;O and no C=O means an <strong>alcohol</strong>. The spectrum could be ethanol, CH<sub>3</sub>CH<sub>2</sub>OH.</p>
 
-<h4>Worked example 2 &mdash; a carboxylic acid</h4>
+<h4 class="worked-example">Worked example 2 &mdash; a carboxylic acid</h4>
 <p><strong>Spectrum:</strong> a very broad absorption spreading from about 2500 to 3300 cm<sup>&minus;1</sup> and covering the C&ndash;H absorption; a sharp, strong absorption at about 1710 cm<sup>&minus;1</sup>; a sharp C&ndash;O absorption at about 1250 cm<sup>&minus;1</sup>.</p>
 <p><strong>Reasoning:</strong> the very wide hump at 2500&ndash;3000 cm<sup>&minus;1</sup> is the O&ndash;H of a carboxyl group. The sharp absorption at 1710 cm<sup>&minus;1</sup> is a C=O bond. The combination of both is a <strong>carboxylic acid</strong>, such as ethanoic acid, CH<sub>3</sub>COOH.</p>
 
-<h4>Worked example 3 &mdash; an ester</h4>
+<h4 class="worked-example">Worked example 3 &mdash; an ester</h4>
 <p><strong>Spectrum:</strong> a sharp, strong absorption at about 1740 cm<sup>&minus;1</sup>; a sharp, strong absorption at about 1200 cm<sup>&minus;1</sup>; a C&ndash;H absorption at about 2950 cm<sup>&minus;1</sup>; <em>no</em> broad absorption around 3300 cm<sup>&minus;1</sup>.</p>
 <p><strong>Reasoning:</strong> the C=O absorption alone would fit an aldehyde, ketone, acid or ester. There is no broad O&ndash;H, so it is not a carboxylic acid; the strong C&ndash;O absorption at 1200 cm<sup>&minus;1</sup> confirms an ester. The spectrum could be ethyl ethanoate, CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>.</p>
 
-<h4>Worked example 4 &mdash; a ketone</h4>
+<h4 class="worked-example">Worked example 4 &mdash; a ketone</h4>
 <p><strong>Spectrum:</strong> a sharp, strong absorption at about 1715 cm<sup>&minus;1</sup>; a sharp C&ndash;H absorption at about 2950 cm<sup>&minus;1</sup>; no broad O&ndash;H and no C&equiv;N.</p>
 <p><strong>Reasoning:</strong> the absorption at 1670&ndash;1740 cm<sup>&minus;1</sup> is a C=O bond; with no O&ndash;H absorption, the compound is a <strong>ketone</strong> (or an aldehyde &mdash; IR alone does not usually separate these without the aldehydic C&ndash;H absorption just below 3000 cm<sup>&minus;1</sup>). An example is propanone, CH<sub>3</sub>COCH<sub>3</sub>.</p>
 
-<h4>Worked example 5 &mdash; a nitrile and an amine</h4>
+<h4 class="worked-example">Worked example 5 &mdash; a nitrile and an amine</h4>
 <ul>
   <li>A sharp absorption at about 2250 cm<sup>&minus;1</sup>, together with C&ndash;H at 2900 cm<sup>&minus;1</sup> and no C=O, indicates a <strong>nitrile</strong>, such as ethanenitrile, CH<sub>3</sub>CN.</li>
   <li>Sharp absorptions at about 3300 and 3450 cm<sup>&minus;1</sup> (the two N&ndash;H bonds of a primary amine), C&ndash;H at 2900 cm<sup>&minus;1</sup>, and no C=O or C&ndash;O absorption indicate a <strong>primary amine</strong>, such as ethylamine, CH<sub>3</sub>CH<sub>2</sub>NH<sub>2</sub>.</li>
@@ -265,7 +265,7 @@
 <h4>Isotopic abundances and relative atomic mass</h4>
 <p>Natural elements are mixtures of isotopes. A mass spectrum shows a peak for each isotope, at a position equal to its relative isotopic mass and with a height that measures its <strong>relative abundance</strong>. The relative atomic mass is the weighted average:</p>
 <div class="eq">A<sub>r</sub> = (abundance of isotope 1 &times; mass of isotope 1 + abundance of isotope 2 &times; mass of isotope 2 + &hellip;) &divide; 100</div>
-<p><strong>Worked example:</strong> chlorine consists of <sup>35</sup>Cl (relative isotopic mass 35) and <sup>37</sup>Cl (relative isotopic mass 37) in the ratio 75 % : 25 %.</p>
+<p><strong class="worked-example-label">Worked example:</strong> chlorine consists of <sup>35</sup>Cl (relative isotopic mass 35) and <sup>37</sup>Cl (relative isotopic mass 37) in the ratio 75 % : 25 %.</p>
 <div class="eq">A<sub>r</sub>(Cl) = (75 &times; 35 + 25 &times; 37) &divide; 100 = 35.5</div>
 <p><strong>Another example:</strong> gallium has <sup>69</sup>Ga (60.1 %) and <sup>71</sup>Ga (39.9 %): A<sub>r</sub> = (60.1 &times; 69 + 39.9 &times; 71) &divide; 100 = 69.8.</p>
 <p>For an organic compound, the main peak of each cluster of peaks is due to the most abundant isotope of every element. Its m/z value is the relative molecular mass quoted to the nearest whole number.</p>
@@ -286,7 +286,7 @@
 <div class="eq">n = 100 &times; abundance of [M + 1]<sup>+</sup> ion &divide; (1.1 &times; abundance of M<sup>+</sup> ion)</div>
 <p>where n is the number of carbon atoms and the two abundances are measured on the same scale (for example, both as percentages of the base peak).</p>
 
-<h4>Worked examples</h4>
+<h4 class="worked-example">Worked examples</h4>
 <ul>
   <li><strong>Example 1.</strong> The molecular ion of a compound is at m/z 86 with relative abundance 100 %, and the [M + 1] peak is at m/z 87 with relative abundance 5.5 %.<br>
   n = 100 &times; 5.5 &divide; (1.1 &times; 100) = 5.0 &rarr; the compound contains <strong>5 carbon atoms</strong>.</li>
@@ -337,7 +337,7 @@
   <figcaption>Isotope pattern in a mass spectrum: a bromine atom gives M and [M + 2] peaks of equal height (about 1 : 1) because <sup>79</sup>Br and <sup>81</sup>Br are nearly equally abundant. A chlorine atom gives M and [M + 2] peaks in about a 3 : 1 ratio from <sup>35</sup>Cl and <sup>37</sup>Cl.</figcaption>
 </figure>
 
-<h4>Worked examples with halogen-containing compounds</h4>
+<h4 class="worked-example">Worked examples with halogen-containing compounds</h4>
 <ul>
   <li><strong>Bromoethane, C<sub>2</sub>H<sub>5</sub>Br.</strong> With <sup>79</sup>Br, M<sup>+</sup> = 2(12) + 5(1) + 79 = 108; with <sup>81</sup>Br, [M + 2]<sup>+</sup> = 110. The two peaks at m/z 108 and 110 have <strong>about equal height</strong>. (The small peaks at 109 and 111 are the [M + 1] peaks from <sup>13</sup>C and are much less intense.)</li>
   <li><strong>Chloroethane, C<sub>2</sub>H<sub>5</sub>Cl.</strong> With <sup>35</sup>Cl, M = 64; with <sup>37</sup>Cl, [M + 2] = 66. The peak at m/z 66 is about <strong>one third</strong> as tall as the peak at m/z 64.</li>

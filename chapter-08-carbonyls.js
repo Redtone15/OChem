@@ -1,8 +1,7 @@
-/* chapter-08-carbonyls.js — CIE 9701 Organic Chemistry revision notes
- * Chapter 8: Carbonyl compounds — aldehydes and ketones (Topic 17.1)
- * Plain script. Pushes one chapter onto window.OCHEM.chapters.
- * Reagents, conditions and observations are given for every reaction.
- */
+/* ==========================================================================
+   CIE 9701 · AS Organic Chemistry — Chapter 8: Carbonyl Compounds: Aldehydes and Ketones
+   Plain script: pushes one chapter object onto window.OCHEM.chapters.
+   ========================================================================== */
 (function () {
   'use strict';
 
@@ -10,16 +9,11 @@
   window.OCHEM.chapters = window.OCHEM.chapters || [];
 
   window.OCHEM.chapters.push({
-    id: 'carbonyls',
+    id: "carbonyls",
     number: 8,
-    title: 'Carbonyl Compounds: Aldehydes and Ketones',
-    sections: [
-
-      /* ------------------------------------------------------------------ */
-      {
-        id: 'carbonyl-group-and-naming',
-        title: 'The carbonyl group, naming and physical properties',
-        html: `
+    title: "Carbonyl Compounds: Aldehydes and Ketones",
+    overviews: [
+`
 <p class="note"><strong>Topic 17.1 coverage.</strong> This chapter covers every learning outcome for aldehydes and ketones: preparation by oxidation of alcohols <em>and</em> distillation (17.1.1), reduction with NaBH<sub>4</sub> or LiAlH<sub>4</sub> and addition of HCN/KCN with heat (17.1.2), the nucleophilic addition mechanism (17.1.3), the 2,4-DNPH test (17.1.4), Fehling&rsquo;s, Tollens&rsquo; and ease of oxidation to tell aldehydes from ketones (17.1.5), and the iodoform test for a CH<sub>3</sub>CO&ndash; group (17.1.6).</p>
 
 <p>Both aldehydes and ketones contain the <span class="term">carbonyl group</span>, a carbon&ndash;oxygen double bond, <span class="chem">C<sup>&delta;+</sup>=O<sup>&delta;&minus;</sup></span>. The oxygen is more electronegative than carbon, so the bond is strongly polar and the carbonyl carbon is electron-deficient &mdash; it is the site of attack by nucleophiles.</p>
@@ -38,133 +32,8 @@
     <tr><th scope="row">Ease of oxidation</th><td>Easily oxidised to a carboxylic acid</td><td>Resistant to mild oxidising agents (strong oxidation can cleave the molecule)</td></tr>
   </tbody>
 </table>
-
-<h4>Naming aldehydes and ketones</h4>
-<ul>
-  <li><strong>Aldehydes:</strong> find the longest carbon chain that contains the carbonyl carbon. That chain includes C1; no number is needed because the <span class="chem">&ndash;CHO</span> carbon is always C1. Ethanal has two carbons; propanal has three; 2-methylpropanal has a branched chain.</li>
-  <li><strong>Ketones:</strong> the suffix is <span class="chem">&ndash;one</span>. Number the chain from the end nearer the carbonyl carbon. Propanone is symmetrical; pentan-2-one and pentan-3-one are position isomers. For a five-carbon ketone the carbonyl position must be stated because the chain is long enough for two different positions.</li>
-  <li>In cyclic ketones the carbonyl carbon is numbered C1; the cyclo prefix comes before the stem (e.g. cyclohexanone).</li>
-</ul>
-
-<h4>Physical properties</h4>
-<p>Aldehydes and ketones have no hydrogen atom attached directly to an oxygen, so their molecules cannot hydrogen-bond with each other. They do have a polar <span class="chem">C=O</span> bond, so <strong>dipole&ndash;dipole attractions</strong> between molecules make their boiling points higher than those of the corresponding alkanes, but lower than those of the corresponding alcohols (which form hydrogen bonds).</p>
-
-<p class="eq">boiling point: alkane &lt; carbonyl compound &lt; alcohol</p>
-
-<p>Small aldehydes and ketones are freely soluble in water because they form hydrogen bonds with water molecules through the lone pairs on the carbonyl oxygen. Solubility falls as the hydrocarbon chain lengthens: the non-polar part grows, the energy gained from hydrogen bonding stays roughly the same, and dispersion forces between the organic molecules compete with solute&ndash;water attractions. Methanal, ethanal, propanal and propanone are all miscible with water in all proportions.</p>
-
-<div class="tip"><p><strong>Exam tip.</strong> A molecule with the formula <span class="chem">C<sub>3</sub>H<sub>6</sub>O</span> could be propanal (an aldehyde) or propanone (a ketone): they are <em>functional-group isomers</em>. You cannot tell them apart from the formula alone; use the tests in this chapter.</p></div>
+`,
 `
-      },
-
-      /* ------------------------------------------------------------------ */
-      {
-        id: 'preparing-carbonyls',
-        title: 'Preparing carbonyl compounds by oxidation',
-        html: `
-<p>Primary and secondary alcohols can be oxidised to carbonyl compounds. The key practical point is that the product must not be left in contact with the oxidising mixture longer than necessary, or it will be oxidised further (aldehydes easily become carboxylic acids).</p>
-
-<h4>(a) Oxidation of a primary alcohol to an aldehyde</h4>
-<p class="eq">2 RCH<sub>2</sub>OH + [O] &rarr; 2 RCHO + H<sub>2</sub>O &nbsp;&nbsp;(e.g. CH<sub>3</sub>CH<sub>2</sub>OH + [O] &rarr; CH<sub>3</sub>CHO + H<sub>2</sub>O)</p>
-<ul>
-  <li><strong>Reagents:</strong> acidified potassium dichromate(VI), <span class="chem">K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>(aq) / H<sub>2</sub>SO<sub>4</sub></span>, or acidified potassium manganate(VII), <span class="chem">KMnO<sub>4</sub>(aq) / H<sub>2</sub>SO<sub>4</sub></span>.</li>
-  <li><strong>Conditions:</strong> warm gently and <strong>distil off the aldehyde as soon as it forms</strong>. The boiling point of the aldehyde (around 21&nbsp;&deg;C for ethanal) is lower than that of the alcohol, so it leaves the flask before it is oxidised again.</li>
-  <li><strong>Observation:</strong> the orange dichromate(VI) solution turns green (Cr<sub>2</sub>O<sub>7</sub><sup>2&minus;</sup> is reduced to Cr<sup>3+</sup>); a colourless, volatile liquid with a sharp, fruity smell distils over. With acidified KMnO<sub>4</sub> the purple solution turns colourless.</li>
-  <li><strong>Note:</strong> if the mixture is <em>refluxed</em> instead of distilled, the aldehyde is oxidised all the way to the carboxylic acid, RCOOH.</li>
-</ul>
-
-<h4>(b) Oxidation of a secondary alcohol to a ketone</h4>
-<p class="eq">RCH(OH)R&prime; + [O] &rarr; RCOR&prime; + H<sub>2</sub>O &nbsp;&nbsp;(e.g. CH<sub>3</sub>CH(OH)CH<sub>3</sub> + [O] &rarr; CH<sub>3</sub>COCH<sub>3</sub> + H<sub>2</sub>O)</p>
-<ul>
-  <li><strong>Reagents:</strong> acidified potassium dichromate(VI), <span class="chem">K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>(aq) / H<sub>2</sub>SO<sub>4</sub></span>, or acidified potassium manganate(VII).</li>
-  <li><strong>Conditions:</strong> warm under reflux (the ketone is not easily oxidised further, so it can be distilled off after reflux).</li>
-  <li><strong>Observation:</strong> orange &rarr; green (dichromate); purple &rarr; colourless (manganate). The ketone is a colourless liquid with a sweet smell (propanone is a common solvent).</li>
-  <li>Tertiary alcohols have no hydrogen on the carbinol carbon and <strong>do not react</strong> with these oxidising agents; the orange solution stays orange.</li>
-</ul>
-
-<h4>(c) Oxidative cleavage of alkenes (extension)</h4>
-<p class="eq">RCH=CHR&prime; + hot conc. acidified KMnO<sub>4</sub> &rarr; RCHO + R&prime;CHO (the C=C bond is broken)</p>
-<ul>
-  <li><strong>Reagents:</strong> hot, concentrated, acidified <span class="chem">KMnO<sub>4</sub></span>.</li>
-  <li><strong>Conditions:</strong> heat.</li>
-  <li><strong>Observation:</strong> purple manganate(VII) decolourises; the product depends on the groups on each alkene carbon: a carbon with one H gives an aldehyde, a carbon with two H gives methanoic acid/CO<sub>2</sub>, a carbon with no H gives a ketone.</li>
-</ul>
-
-<div class="tip"><p><strong>Exam tip.</strong> <em>Distillation</em> = aldehyde from a primary alcohol. <em>Reflux</em> = carboxylic acid from a primary alcohol; ketone from a secondary alcohol. Always name the oxidising agent <em>and</em> state acidified.</p></div>
-`
-      },
-
-      /* ------------------------------------------------------------------ */
-      {
-        id: 'reduction-of-carbonyls',
-        title: 'Reduction of aldehydes and ketones',
-        html: `
-<p>Reduction of a carbonyl compound converts the <span class="chem">C=O</span> bond into a <span class="chem">C&ndash;OH</span> bond. The carbonyl oxygen gains hydrogen; the carbon is reduced. The product is an alcohol.</p>
-
-<h4>(a) Reduction with sodium tetrahydridoborate, NaBH<sub>4</sub></h4>
-<p class="eq">CH<sub>3</sub>CHO + 2[H] &rarr; CH<sub>3</sub>CH<sub>2</sub>OH<br>CH<sub>3</sub>COCH<sub>3</sub> + 2[H] &rarr; CH<sub>3</sub>CH(OH)CH<sub>3</sub></p>
-<ul>
-  <li><strong>Reagents:</strong> sodium tetrahydridoborate (sodium borohydride), <span class="chem">NaBH<sub>4</sub></span>, in aqueous alkaline solution (often ethanol&ndash;water).</li>
-  <li><strong>Conditions:</strong> warm the mixture.</li>
-  <li><strong>Observation:</strong> no distinctive colour change during the reduction; the aldehyde&rsquo;s positive Fehling&rsquo;s/Tollens&rsquo; test disappears. After acidification and distillation the alcohol is obtained.</li>
-  <li><strong>Products:</strong> an aldehyde gives a <strong>primary</strong> alcohol; a ketone gives a <strong>secondary</strong> alcohol. NaBH<sub>4</sub> reduces only aldehydes and ketones, not carboxylic acids or esters.</li>
-</ul>
-
-<h4>(b) Reduction with lithium tetrahydridoaluminate, LiAlH<sub>4</sub></h4>
-<p class="eq">RCHO + 2[H] &rarr; RCH<sub>2</sub>OH &nbsp;&nbsp;&nbsp; RCOR&prime; + 2[H] &rarr; RCH(OH)R&prime;</p>
-<ul>
-  <li><strong>Reagents:</strong> lithium tetrahydridoaluminate (lithium aluminium hydride), <span class="chem">LiAlH<sub>4</sub></span>, dissolved in dry ether.</li>
-  <li><strong>Conditions:</strong> room temperature, with exclusion of moisture (dry apparatus); then add water or dilute acid to hydrolyse the intermediate.</li>
-  <li><strong>Observation:</strong> effervescence of hydrogen may be seen; no colour change identifies the product. After careful addition of water and work-up the alcohol is isolated.</li>
-  <li><strong>Products:</strong> aldehyde &rarr; primary alcohol; ketone &rarr; secondary alcohol. LiAlH<sub>4</sub> is the stronger reducing agent and will also reduce a carboxylic acid to a primary alcohol.</li>
-</ul>
-
-<div class="note"><p><strong>Why &ldquo;2[H]&rdquo;?</strong> The C=O double bond is reduced to a C&ndash;OH single bond. The reducing agent supplies two hydrogen atoms per molecule: one becomes part of the O&ndash;H bond, the other adds to the carbonyl carbon. Do not write H<sub>2</sub> gas as the reducing agent in these equations.</p></div>
-`
-      },
-
-      /* ------------------------------------------------------------------ */
-      {
-        id: 'nucleophilic-addition-hcn',
-        title: 'Nucleophilic addition of hydrogen cyanide',
-        html: `
-<p>Hydrogen cyanide adds across the polar <span class="chem">C=O</span> bond of an aldehyde or ketone to form a <span class="term">hydroxynitrile</span> (also called a <em>cyanohydrin</em>), which contains both an &ndash;OH group and a &ndash;C&equiv;N group on the same carbon. The carbonyl carbon becomes tetrahedral. This is an <strong>addition</strong> reaction: the two parts of HCN add to the two ends of the double bond.</p>
-
-<h4>Reagents and conditions</h4>
-<ul>
-  <li><strong>Reagents:</strong> hydrogen cyanide, HCN, prepared in situ from an aqueous solution of sodium cyanide or potassium cyanide (<span class="chem">NaCN</span> or <span class="chem">KCN</span>) with dilute sulfuric acid (<span class="chem">H<sub>2</sub>SO<sub>4</sub></span>). A little KCN acts as the catalyst; the cyanide ion, <span class="chem">CN<sup>&minus;</sup></span>, is the nucleophile.</li>
-  <li><strong>Conditions:</strong> warm / heat gently (typically around 40&ndash;50&nbsp;&deg;C at laboratory scale), in a well-ventilated fume cupboard.</li>
-  <li><strong>Observation:</strong> no distinctive colour change; a colourless liquid or crystalline hydroxynitrile forms after work-up. HCN is extremely toxic and volatile, so it is never handled outside a fume cupboard.</li>
-</ul>
-
-<h4>Equations</h4>
-<p class="eq">Ethanal + HCN: &nbsp; CH<sub>3</sub>CHO + HCN &rarr; CH<sub>3</sub>CH(OH)CN &nbsp;(2-hydroxypropanenitrile)<br>
-Propanone + HCN: &nbsp; CH<sub>3</sub>COCH<sub>3</sub> + HCN &rarr; (CH<sub>3</sub>)<sub>2</sub>C(OH)CN &nbsp;(2-hydroxy-2-methylpropanenitrile)</p>
-
-<h4>Mechanism (two steps)</h4>
-<figure class="diagram">{{svg:nucleophilic-addition-hcn}}<figcaption>Nucleophilic addition of HCN to a carbonyl compound: CN<sup>&minus;</sup> attacks the &delta;+ carbon, the C=O &pi; bond moves onto oxygen, and the resulting alkoxide is protonated to give a 2-hydroxynitrile.</figcaption></figure>
-<ol>
-  <li><strong>Nucleophilic attack.</strong> The cyanide ion has a lone pair on carbon and is attracted to the partially positive carbonyl carbon. The lone pair forms a new C&ndash;C bond while the <span class="chem">C=O</span> &pi; bond breaks: the electrons move onto oxygen, giving a negatively charged intermediate, an alkoxide ion, <span class="chem">&ndash;CH(O<sup>&minus;</sup>)&ndash;CN</span>. The &pi; bond, not the sigma bond, breaks open at this stage.</li>
-  <li><strong>Protonation.</strong> A hydrogen ion (from HCN or the dilute acid) protonates the negatively charged oxygen to give the &ndash;OH group of the hydroxynitrile. The overall reaction is addition of HCN across C=O.</li>
-</ol>
-
-<h4>Points examiners reward</h4>
-<ul>
-  <li>Draw <strong>curly arrows</strong>: one from the CN<sup>&minus;</sup> lone pair to the carbonyl carbon; one from the C=O &pi; bond to the oxygen.</li>
-  <li>Label the intermediate with its negative charge on oxygen and the lone pair; show the second arrow from O<sup>&minus;</sup> to H<sup>+</sup>.</li>
-  <li>Carbonyl compounds with HCN also have an optical-isomerism extension: if the product carbon is attached to four different groups (as in the product from ethanal), the hydroxynitrile forms as a <strong>racemic mixture</strong> because the planar carbonyl can be attacked from either face. At AS, stating the product is chiral and forms as a racemic mixture is enough.</li>
-  <li>Ketones react more slowly than aldehydes: two alkyl groups sterically hinder the approaching CN<sup>&minus;</sup> and their positive inductive effect makes the carbonyl carbon less electron-deficient.</li>
-</ul>
-
-<div class="tip"><p><strong>Nucleophile vs electrophile.</strong> CN<sup>&minus;</sup> is the nucleophile (lone pair donor); the polar C=O carbon is the electrophile (electron-pair acceptor). The mechanism is nucleophilic <em>addition</em>, not substitution: nothing leaves the carbonyl carbon.</p></div>
-`
-      },
-
-      /* ------------------------------------------------------------------ */
-      {
-        id: 'carbonyl-tests',
-        title: 'Testing for a carbonyl group: the four key tests compared',
-        html: `
 <p>No single test identifies a carbonyl compound on its own. The four tests below are used together: 2,4-DNPH confirms a carbonyl group is present, Fehling&rsquo;s and Tollens&rsquo; reagents distinguish an aldehyde from a ketone, and the iodoform test detects a particular structural feature (CH<sub>3</sub>CO&ndash;). The comparison table is the one to learn by heart.</p>
 
 <table class="data">
@@ -203,12 +72,165 @@ Propanone + HCN: &nbsp; CH<sub>3</sub>COCH<sub>3</sub> + HCN &rarr; (CH<sub>3</s
     </tr>
   </tbody>
 </table>
+`
+    ],
+    sections: [
+      {
+        id: "carbonyl-group",
+        title: "Naming aldehydes and ketones",
+        html: `
+<ul>
+  <li><strong>Aldehydes:</strong> find the longest carbon chain that contains the carbonyl carbon. That chain includes C1; no number is needed because the <span class="chem">&ndash;CHO</span> carbon is always C1. Ethanal has two carbons; propanal has three; 2-methylpropanal has a branched chain.</li>
+  <li><strong>Ketones:</strong> the suffix is <span class="chem">&ndash;one</span>. Number the chain from the end nearer the carbonyl carbon. Propanone is symmetrical; pentan-2-one and pentan-3-one are position isomers. For a five-carbon ketone the carbonyl position must be stated because the chain is long enough for two different positions.</li>
+  <li>In cyclic ketones the carbonyl carbon is numbered C1; the cyclo prefix comes before the stem (e.g. cyclohexanone).</li>
+</ul>
+`
+      },
 
-<h4>2,4-DNPH: identifying the carbonyl compound</h4>
+      {
+        id: "carbonyl-properties",
+        title: "Physical properties of carbonyl compounds",
+        html: `
+<p>Aldehydes and ketones have no hydrogen atom attached directly to an oxygen, so their molecules cannot hydrogen-bond with each other. They do have a polar <span class="chem">C=O</span> bond, so <strong>dipole&ndash;dipole attractions</strong> between molecules make their boiling points higher than those of the corresponding alkanes, but lower than those of the corresponding alcohols (which form hydrogen bonds).</p>
+
+<p class="eq">boiling point: alkane &lt; carbonyl compound &lt; alcohol</p>
+
+<p>Small aldehydes and ketones are freely soluble in water because they form hydrogen bonds with water molecules through the lone pairs on the carbonyl oxygen. Solubility falls as the hydrocarbon chain lengthens: the non-polar part grows, the energy gained from hydrogen bonding stays roughly the same, and dispersion forces between the organic molecules compete with solute&ndash;water attractions. Methanal, ethanal, propanal and propanone are all miscible with water in all proportions.</p>
+
+<div class="tip"><p><strong>Exam tip.</strong> A molecule with the formula <span class="chem">C<sub>3</sub>H<sub>6</sub>O</span> could be propanal (an aldehyde) or propanone (a ketone): they are <em>functional-group isomers</em>. You cannot tell them apart from the formula alone; use the tests in this chapter.</p></div>
+`
+      },
+
+      {
+        id: "carbonyl-from-primary-alcohol",
+        title: "Oxidation of a primary alcohol to an aldehyde",
+        html: `
+<p>Primary and secondary alcohols can be oxidised to carbonyl compounds. The key practical point is that the product must not be left in contact with the oxidising mixture longer than necessary, or it will be oxidised further (aldehydes easily become carboxylic acids).</p>
+
+<h4>(a) Oxidation of a primary alcohol to an aldehyde</h4>
+<p class="eq">2 RCH<sub>2</sub>OH + [O] &rarr; 2 RCHO + H<sub>2</sub>O &nbsp;&nbsp;(e.g. CH<sub>3</sub>CH<sub>2</sub>OH + [O] &rarr; CH<sub>3</sub>CHO + H<sub>2</sub>O)</p>
+<ul>
+  <li><strong>Reagents:</strong> acidified potassium dichromate(VI), <span class="chem">K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>(aq) / H<sub>2</sub>SO<sub>4</sub></span>, or acidified potassium manganate(VII), <span class="chem">KMnO<sub>4</sub>(aq) / H<sub>2</sub>SO<sub>4</sub></span>.</li>
+  <li><strong>Conditions:</strong> warm gently and <strong>distil off the aldehyde as soon as it forms</strong>. The boiling point of the aldehyde (around 21&nbsp;&deg;C for ethanal) is lower than that of the alcohol, so it leaves the flask before it is oxidised again.</li>
+  <li><strong>Observation:</strong> the orange dichromate(VI) solution turns green (Cr<sub>2</sub>O<sub>7</sub><sup>2&minus;</sup> is reduced to Cr<sup>3+</sup>); a colourless, volatile liquid with a sharp, fruity smell distils over. With acidified KMnO<sub>4</sub> the purple solution turns colourless.</li>
+  <li><strong>Note:</strong> if the mixture is <em>refluxed</em> instead of distilled, the aldehyde is oxidised all the way to the carboxylic acid, RCOOH.</li>
+</ul>
+`
+      },
+
+      {
+        id: "carbonyl-from-secondary-alcohol",
+        title: "Oxidation of a secondary alcohol to a ketone",
+        html: `
+<p class="eq">RCH(OH)R&prime; + [O] &rarr; RCOR&prime; + H<sub>2</sub>O &nbsp;&nbsp;(e.g. CH<sub>3</sub>CH(OH)CH<sub>3</sub> + [O] &rarr; CH<sub>3</sub>COCH<sub>3</sub> + H<sub>2</sub>O)</p>
+<ul>
+  <li><strong>Reagents:</strong> acidified potassium dichromate(VI), <span class="chem">K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>(aq) / H<sub>2</sub>SO<sub>4</sub></span>, or acidified potassium manganate(VII).</li>
+  <li><strong>Conditions:</strong> warm under reflux (the ketone is not easily oxidised further, so it can be distilled off after reflux).</li>
+  <li><strong>Observation:</strong> orange &rarr; green (dichromate); purple &rarr; colourless (manganate). The ketone is a colourless liquid with a sweet smell (propanone is a common solvent).</li>
+  <li>Tertiary alcohols have no hydrogen on the carbinol carbon and <strong>do not react</strong> with these oxidising agents; the orange solution stays orange.</li>
+</ul>
+`
+      },
+
+      {
+        id: "carbonyl-from-alkene",
+        title: "Oxidative cleavage of alkenes",
+        html: `
+<p class="eq">RCH=CHR&prime; + hot conc. acidified KMnO<sub>4</sub> &rarr; RCHO + R&prime;CHO (the C=C bond is broken)</p>
+<ul>
+  <li><strong>Reagents:</strong> hot, concentrated, acidified <span class="chem">KMnO<sub>4</sub></span>.</li>
+  <li><strong>Conditions:</strong> heat.</li>
+  <li><strong>Observation:</strong> purple manganate(VII) decolourises; the product depends on the groups on each alkene carbon: a carbon with one H gives an aldehyde, a carbon with two H gives methanoic acid/CO<sub>2</sub>, a carbon with no H gives a ketone.</li>
+</ul>
+
+<div class="tip"><p><strong>Exam tip.</strong> <em>Distillation</em> = aldehyde from a primary alcohol. <em>Reflux</em> = carboxylic acid from a primary alcohol; ketone from a secondary alcohol. Always name the oxidising agent <em>and</em> state acidified.</p></div>
+`
+      },
+
+      {
+        id: "carbonyl-reduction-nabh4",
+        title: "Reduction with NaBH4",
+        html: `
+<p>Reduction of a carbonyl compound converts the <span class="chem">C=O</span> bond into a <span class="chem">C&ndash;OH</span> bond. The carbonyl oxygen gains hydrogen; the carbon is reduced. The product is an alcohol.</p>
+
+<h4>(a) Reduction with sodium tetrahydridoborate, NaBH<sub>4</sub></h4>
+<p class="eq">CH<sub>3</sub>CHO + 2[H] &rarr; CH<sub>3</sub>CH<sub>2</sub>OH<br>CH<sub>3</sub>COCH<sub>3</sub> + 2[H] &rarr; CH<sub>3</sub>CH(OH)CH<sub>3</sub></p>
+<ul>
+  <li><strong>Reagents:</strong> sodium tetrahydridoborate (sodium borohydride), <span class="chem">NaBH<sub>4</sub></span>, in aqueous ethanol (warm).</li>
+  <li><strong>Conditions:</strong> warm the mixture.</li>
+  <li><strong>Observation:</strong> no distinctive colour change during the reduction; the aldehyde&rsquo;s positive Fehling&rsquo;s/Tollens&rsquo; test disappears. After acidification and distillation the alcohol is obtained.</li>
+  <li><strong>Products:</strong> an aldehyde gives a <strong>primary</strong> alcohol; a ketone gives a <strong>secondary</strong> alcohol. NaBH<sub>4</sub> reduces only aldehydes and ketones, not carboxylic acids or esters.</li>
+</ul>
+`
+      },
+
+      {
+        id: "carbonyl-reduction-lialh4",
+        title: "Reduction with LiAlH4",
+        html: `
+<p class="eq">RCHO + 2[H] &rarr; RCH<sub>2</sub>OH &nbsp;&nbsp;&nbsp; RCOR&prime; + 2[H] &rarr; RCH(OH)R&prime;</p>
+<ul>
+  <li><strong>Reagents:</strong> lithium tetrahydridoaluminate (lithium aluminium hydride), <span class="chem">LiAlH<sub>4</sub></span>, dissolved in dry ether.</li>
+  <li><strong>Conditions:</strong> room temperature, with exclusion of moisture (dry apparatus); then add water or dilute acid to hydrolyse the intermediate.</li>
+  <li><strong>Observation:</strong> effervescence of hydrogen may be seen; no colour change identifies the product. After careful addition of water and work-up the alcohol is isolated.</li>
+  <li><strong>Products:</strong> aldehyde &rarr; primary alcohol; ketone &rarr; secondary alcohol. LiAlH<sub>4</sub> is the stronger reducing agent and will also reduce a carboxylic acid to a primary alcohol.</li>
+</ul>
+
+<div class="note"><p><strong>Why &ldquo;2[H]&rdquo;?</strong> The C=O double bond is reduced to a C&ndash;OH single bond. The reducing agent supplies two hydrogen atoms per molecule: one becomes part of the O&ndash;H bond, the other adds to the carbonyl carbon. Do not write H<sub>2</sub> gas as the reducing agent in these equations.</p></div>
+`
+      },
+
+      {
+        id: "nucleophilic-addition-hcn",
+        title: "Nucleophilic addition of hydrogen cyanide",
+        html: `
+
+<p>Hydrogen cyanide adds across the polar <span class="chem">C=O</span> bond of an aldehyde or ketone to form a <span class="term">hydroxynitrile</span> (also called a <em>cyanohydrin</em>), which contains both an &ndash;OH group and a &ndash;C&equiv;N group on the same carbon. The carbonyl carbon becomes tetrahedral. This is an <strong>addition</strong> reaction: the two parts of HCN add to the two ends of the double bond.</p>
+
+<h4>Reagents and conditions</h4>
+<ul>
+  <li><strong>Reagents:</strong> hydrogen cyanide, HCN, prepared in situ from an aqueous solution of sodium cyanide or potassium cyanide (<span class="chem">NaCN</span> or <span class="chem">KCN</span>) with dilute sulfuric acid (<span class="chem">H<sub>2</sub>SO<sub>4</sub></span>). A little KCN acts as the catalyst; the cyanide ion, <span class="chem">CN<sup>&minus;</sup></span>, is the nucleophile.</li>
+  <li><strong>Conditions:</strong> warm / heat gently (typically around 40&ndash;50&nbsp;&deg;C at laboratory scale), in a well-ventilated fume cupboard.</li>
+  <li><strong>Observation:</strong> no distinctive colour change; a colourless liquid or crystalline hydroxynitrile forms after work-up. HCN is extremely toxic and volatile, so it is never handled outside a fume cupboard.</li>
+</ul>
+
+<h4>Equations</h4>
+<p class="eq">Ethanal + HCN: &nbsp; CH<sub>3</sub>CHO + HCN &rarr; CH<sub>3</sub>CH(OH)CN &nbsp;(2-hydroxypropanenitrile)<br>
+Propanone + HCN: &nbsp; CH<sub>3</sub>COCH<sub>3</sub> + HCN &rarr; (CH<sub>3</sub>)<sub>2</sub>C(OH)CN &nbsp;(2-hydroxy-2-methylpropanenitrile)</p>
+
+<h4>Mechanism (two steps)</h4>
+<figure class="diagram">{{svg:nucleophilic-addition-hcn}}<figcaption>Nucleophilic addition of HCN to a carbonyl compound: CN<sup>&minus;</sup> attacks the &delta;+ carbon, the C=O &pi; bond moves onto oxygen, and the resulting alkoxide is protonated to give a 2-hydroxynitrile.</figcaption></figure>
+<ol>
+  <li><strong>Nucleophilic attack.</strong> The cyanide ion has a lone pair on carbon and is attracted to the partially positive carbonyl carbon. The lone pair forms a new C&ndash;C bond while the <span class="chem">C=O</span> &pi; bond breaks: the electrons move onto oxygen, giving a negatively charged intermediate, an alkoxide ion, <span class="chem">&ndash;CH(O<sup>&minus;</sup>)&ndash;CN</span>. The &pi; bond, not the sigma bond, breaks open at this stage.</li>
+  <li><strong>Protonation.</strong> A hydrogen ion (from HCN or the dilute acid) protonates the negatively charged oxygen to give the &ndash;OH group of the hydroxynitrile. The overall reaction is addition of HCN across C=O.</li>
+</ol>
+
+<h4>Points examiners reward</h4>
+<ul>
+  <li>Draw <strong>curly arrows</strong>: one from the CN<sup>&minus;</sup> lone pair to the carbonyl carbon; one from the C=O &pi; bond to the oxygen.</li>
+  <li>Label the intermediate with its negative charge on oxygen and the lone pair; show the second arrow from O<sup>&minus;</sup> to H<sup>+</sup>.</li>
+  <li>Carbonyl compounds with HCN also have an optical-isomerism extension: if the product carbon is attached to four different groups (as in the product from ethanal), the hydroxynitrile forms as a <strong>racemic mixture</strong> because the planar carbonyl can be attacked from either face. At AS, stating the product is chiral and forms as a racemic mixture is enough.</li>
+  <li>Ketones react more slowly than aldehydes: two alkyl groups sterically hinder the approaching CN<sup>&minus;</sup> and their positive inductive effect makes the carbonyl carbon less electron-deficient.</li>
+</ul>
+
+<div class="tip"><p><strong>Nucleophile vs electrophile.</strong> CN<sup>&minus;</sup> is the nucleophile (lone pair donor); the polar C=O carbon is the electrophile (electron-pair acceptor). The mechanism is nucleophilic <em>addition</em>, not substitution: nothing leaves the carbonyl carbon.</p></div>
+
+`
+      },
+
+      {
+        id: "test-24-dnph",
+        title: "2,4-DNPH test",
+        html: `
 <p>2,4-dinitrophenylhydrazine reacts with the carbonyl group in a condensation reaction: the C=O oxygen is replaced by =N&ndash;NH&ndash;C<sub>6</sub>H<sub>3</sub>(NO<sub>2</sub>)<sub>2</sub>, and water is eliminated. The product is a hydrazone, which is a solid with a sharp melting point. Filter the orange precipitate, recrystallise it from an alcohol and measure its melting point; compare it with data for known aldehydes and ketones. You cannot identify an unknown carbonyl just by the colour of the precipitate &mdash; the melting point of the derivative does the job.</p>
 <p class="eq">R<sub>2</sub>C=O + H<sub>2</sub>N&ndash;NH&ndash;C<sub>6</sub>H<sub>3</sub>(NO<sub>2</sub>)<sub>2</sub> &rarr; R<sub>2</sub>C=N&ndash;NH&ndash;C<sub>6</sub>H<sub>3</sub>(NO<sub>2</sub>)<sub>2</sub> + H<sub>2</sub>O</p>
+`
+      },
 
-<h4>Fehling&rsquo;s and Tollens&rsquo; tests: aldehyde or ketone?</h4>
+      {
+        id: "test-fehling-tollens",
+        title: "Fehling's and Tollens' tests",
+        html: `
 <p>Both tests depend on the aldehyde being easily oxidised. In Fehling&rsquo;s, copper(II) ions (blue) are reduced to copper(I) oxide (red-brown precipitate); the aldehyde is oxidised to a carboxylate ion (in alkaline solution) while the ketone remains unchanged.</p>
 <p class="eq">CH<sub>3</sub>CHO + 2Cu<sup>2+</sup> + 5OH<sup>&minus;</sup> &rarr; CH<sub>3</sub>COO<sup>&minus;</sup> + Cu<sub>2</sub>O(s) + 3H<sub>2</sub>O<br>
 CH<sub>3</sub>CHO + 2[Ag(NH<sub>3</sub>)<sub>2</sub>]OH &rarr; CH<sub>3</sub>COONH<sub>4</sub> + 2Ag(s) + 3NH<sub>3</sub> + H<sub>2</sub>O</p>
@@ -218,8 +240,13 @@ CH<sub>3</sub>CHO + 2[Ag(NH<sub>3</sub>)<sub>2</sub>]OH &rarr; CH<sub>3</sub>COO
   <li><strong>Ketone observation:</strong> no reaction in either test &mdash; no red precipitate, no silver mirror.</li>
   <li><strong>Oxidation with acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> / acidified KMnO<sub>4</sub></strong> can also be used: an aldehyde gives orange &rarr; green (dichromate) or purple &rarr; colourless (manganate) and is oxidised to a carboxylic acid; a ketone does not decolourise the reagent. This is the &ldquo;ease of oxidation&rdquo; distinction in the syllabus.</li>
 </ul>
+`
+      },
 
-<h4>Iodoform test: the CH<sub>3</sub>CO&ndash; group</h4>
+      {
+        id: "test-iodoform-carbonyl",
+        title: "Iodoform test for the CH3CO– group",
+        html: `
 <figure class="diagram">{{svg:iodoform}}<figcaption>The iodoform test: a compound containing CH<sub>3</sub>CH(OH)&ndash; or CH<sub>3</sub>CO&ndash; reacts with I<sub>2</sub> in NaOH to give a pale yellow precipitate of CHI<sub>3</sub>.</figcaption></figure>
 <ul>
   <li><strong>Reagents:</strong> iodine and aqueous sodium hydroxide (alkaline iodine solution, I<sub>2</sub>/NaOH(aq)).</li>
@@ -235,11 +262,11 @@ CH<sub>3</sub>COCH<sub>3</sub> + 3I<sub>2</sub> + 4NaOH &rarr; CHI<sub>3</sub>(s
 `
       },
 
-      /* ------------------------------------------------------------------ */
       {
-        id: 'identifying-an-unknown',
-        title: 'Putting the tests together: distinguishing unknown compounds',
+        id: "identifying-an-unknown",
+        title: "Putting the tests together: distinguishing unknown compounds",
         html: `
+
 <p>Exam questions usually give a set of results for an unknown and ask you to identify it. Work through the evidence in this order:</p>
 <ol>
   <li><strong>2,4-DNPH:</strong> orange precipitate? The compound is an aldehyde or ketone (a carbonyl compound). No precipitate? Rule carbonyls out and check for an alcohol or carboxylic acid.</li>
@@ -267,9 +294,9 @@ CH<sub>3</sub>COCH<sub>3</sub> + 3I<sub>2</sub> + 4NaOH &rarr; CHI<sub>3</sub>(s
 <p class="eq">CH<sub>3</sub>CHO + [O] &rarr; CH<sub>3</sub>COOH &nbsp;&nbsp;(orange Cr<sub>2</sub>O<sub>7</sub><sup>2&minus;</sup> &rarr; green Cr<sup>3+</sup>)</p>
 
 <div class="note"><p><strong>Quick identification summary.</strong> Orange precipitate with 2,4-DNPH = carbonyl. Red-brown precipitate with Fehling&rsquo;s or a silver mirror with Tollens&rsquo; = aldehyde. Yellow precipitate with alkaline iodine = CH<sub>3</sub>CO&ndash; or CH<sub>3</sub>CH(OH)&ndash;. Always quote the reagent, the condition (especially &ldquo;warm&rdquo;) and what is seen.</p></div>
+
 `
       }
-
     ]
   });
 })();

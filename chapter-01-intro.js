@@ -96,11 +96,11 @@ H - C - C - H
 <li>A double bond is drawn as two parallel lines; a triple bond as three.</li>
 </ul>
 
-<h4>Worked example: from a skeletal formula to molecular and empirical formulas</h4>
+<h4 class="worked-example">Worked example: from a skeletal formula to molecular and empirical formulas</h4>
 <p>A skeletal formula shows a five-carbon chain with a methyl branch on carbon 3 and an –OH group on carbon 2. The longest chain has five carbons, plus one methyl branch: <strong>6 C atoms</strong>. It is a saturated alcohol, so the molecular formula is C<sub>6</sub>H<sub>14</sub>O. The highest common factor of 6, 14 and 1 is 1, so the empirical formula is also C<sub>6</sub>H<sub>14</sub>O.</p>
 <p>For ethanoic acid, CH<sub>3</sub>COOH, there are 2 C, 4 H and 2 O atoms: molecular formula C<sub>2</sub>H<sub>4</sub>O<sub>2</sub>. Dividing all subscripts by 2 gives the empirical formula CH<sub>2</sub>O.</p>
 
-<h4>Worked example: from a molecular formula to a structure</h4>
+<h4 class="worked-example">Worked example: from a molecular formula to a structure</h4>
 <p>For C<sub>4</sub>H<sub>10</sub>, the carbon skeleton could be a straight chain of four carbons (butane) or a chain of three carbons with a methyl branch (2-methylpropane). Both have the same molecular formula but different structural formulas — they are structural isomers.</p>
 
 <div class="tip"><p><strong>Tip.</strong> When counting H atoms from a skeletal formula, go carbon by carbon: each carbon needs four bonds altogether, so H = 4 − (number of bonds already shown).</p></div>
@@ -204,7 +204,7 @@ H - C - C - H
 </tbody>
 </table>
 
-<h4>Worked examples</h4>
+<h4 class="worked-example">Worked examples</h4>
 <ul>
 <li>CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub>: longest chain has 4 carbons → butane; a methyl group is on carbon 2 → <strong>2-methylbutane</strong>.</li>
 <li>CH<sub>3</sub>CHBrCH<sub>3</sub>: 3-carbon chain with Br on carbon 2 → <strong>2-bromopropane</strong>.</li>
@@ -459,7 +459,7 @@ H - C - C - H
 <tr><th scope="row">Hydrolysis</th><td>Breakdown of a molecule by water (or by OH<sup>−</sup> from aqueous alkali)</td><td>CH<sub>3</sub>CH<sub>2</sub>Br + NaOH(aq) → CH<sub>3</sub>CH<sub>2</sub>OH + NaBr<br>Aqueous NaOH, heat under reflux</td><td>Oily layer disappears; a single aqueous layer forms</td></tr>
 <tr><th scope="row">Condensation</th><td>Two molecules join to give a larger molecule, with the loss of a small molecule</td><td>CH<sub>3</sub>COOH + C<sub>2</sub>H<sub>5</sub>OH ⇌ CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> + H<sub>2</sub>O<br>Concentrated H<sub>2</sub>SO<sub>4</sub> catalyst, heat</td><td>Sweet, fruity smell; an oily ester layer forms</td></tr>
 <tr><th scope="row">Oxidation</th><td>Loss of electrons, gain of oxygen and/or loss of hydrogen</td><td>CH<sub>3</sub>CH<sub>2</sub>OH + [O] → CH<sub>3</sub>CHO + H<sub>2</sub>O<br>Acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>, heat and distil</td><td>Orange solution turns green</td></tr>
-<tr><th scope="row">Reduction</th><td>Gain of electrons, gain of hydrogen and/or loss of oxygen</td><td>CH<sub>3</sub>CHO + 2[H] → CH<sub>3</sub>CH<sub>2</sub>OH<br>NaBH<sub>4</sub> in alkaline solution, warm (or LiAlH<sub>4</sub> in dry ether)</td><td>No colour change; the aldehyde is converted into a primary alcohol</td></tr>
+<tr><th scope="row">Reduction</th><td>Gain of electrons, gain of hydrogen and/or loss of oxygen</td><td>CH<sub>3</sub>CHO + 2[H] → CH<sub>3</sub>CH<sub>2</sub>OH<br>NaBH<sub>4</sub> in aqueous ethanol, warm (or LiAlH<sub>4</sub> in dry ether)</td><td>No colour change; the aldehyde is converted into a primary alcohol</td></tr>
 </tbody>
 </table>
 
@@ -472,7 +472,7 @@ H - C - C - H
 <h4>Typical oxidising and reducing agents</h4>
 <ul>
 <li><strong>Oxidising agents:</strong> acidified potassium manganate(VII), KMnO<sub>4</sub> (purple → colourless in acid); acidified potassium dichromate(VI), K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> (orange → green).</li>
-<li><strong>Reducing agents:</strong> NaBH<sub>4</sub> (in alkaline solution) and LiAlH<sub>4</sub> (in dry ether) for carbonyl compounds; H<sub>2</sub> with a Ni or Pt catalyst for alkenes.</li>
+<li><strong>Reducing agents:</strong> NaBH<sub>4</sub> (in aqueous ethanol) and LiAlH<sub>4</sub> (in dry ether) for carbonyl compounds; H<sub>2</sub> with a Ni or Pt catalyst for alkenes.</li>
 </ul>
 
 <div class="tip"><p><strong>Exam tip.</strong> If a reaction adds atoms across a double bond, it is addition. If an atom or group swaps places, it is substitution. If a small molecule is lost and a double bond appears, it is elimination.</p></div>

@@ -1,7 +1,6 @@
 /* ==========================================================================
    CIE 9701 · AS Organic Chemistry — Chapter 3: Alkenes
    Plain script: pushes one chapter object onto window.OCHEM.chapters.
-   Covers syllabus Topics 13 and 14.2.
    ========================================================================== */
 (function () {
   'use strict';
@@ -10,14 +9,33 @@
   window.OCHEM.chapters = window.OCHEM.chapters || [];
 
   window.OCHEM.chapters.push({
-    id: 'alkenes',
+    id: "alkenes",
     number: 3,
-    title: 'Alkenes',
+    title: "Alkenes",
+    overviews: [
+`
+<p>The characteristic reaction of alkenes is <span class="term">electrophilic addition</span>. The π bond breaks and each carbon of the C=C forms a new σ bond to one of the atoms of the adding reagent. In general:</p>
+
+<div class="eq">C=C + X–Y → X–C–C–Y</div>
+
+<p>The reaction is called <em>electrophilic</em> because the electron-rich alkene attacks an electron-deficient species (an electrophile). It is called <em>addition</em> because two molecules combine to form a single product — nothing is lost.</p>
+
+<table class="data">
+<caption>Electrophilic additions of alkenes: reagents, conditions and observations</caption>
+<thead><tr><th>Reaction</th><th>Reagents</th><th>Conditions</th><th>Observation</th><th>Product</th></tr></thead>
+<tbody>
+<tr><th scope="row">Addition of hydrogen (hydrogenation)</th><td>H<sub>2</sub>(g) and a Ni or Pt catalyst</td><td>Heat</td><td>No visible colour change; exothermic; the alkene is converted to an alkane</td><td>Alkane: CH<sub>2</sub>=CH<sub>2</sub> + H<sub>2</sub> → CH<sub>3</sub>CH<sub>3</sub></td></tr>
+<tr><th scope="row">Addition of steam (hydration)</th><td>H<sub>2</sub>O(g) and an H<sub>3</sub>PO<sub>4</sub> catalyst</td><td>300 °C and 60–70 atm</td><td>No colour change; the gaseous reactants give a liquid alcohol on cooling</td><td>Alcohol: CH<sub>2</sub>=CH<sub>2</sub> + H<sub>2</sub>O(g) → CH<sub>3</sub>CH<sub>2</sub>OH</td></tr>
+<tr><th scope="row">Addition of a hydrogen halide</th><td>HX(g), e.g. HBr, HCl or HI</td><td>Room temperature</td><td>Colourless gas; product is a colourless liquid halogenoalkane; HBr gives white fumes with moist air</td><td>Halogenoalkane: CH<sub>3</sub>CH=CH<sub>2</sub> + HBr → CH<sub>3</sub>CHBrCH<sub>3</sub> (major)</td></tr>
+<tr><th scope="row">Addition of a halogen</th><td>X<sub>2</sub>, e.g. Br<sub>2</sub> in an inert solvent or bromine water</td><td>Room temperature; dark</td><td>Orange-brown colour of bromine is discharged rapidly</td><td>Dihalogenoalkane: CH<sub>2</sub>=CH<sub>2</sub> + Br<sub>2</sub> → CH<sub>2</sub>BrCH<sub>2</sub>Br</td></tr>
+</tbody>
+</table>
+`
+    ],
     sections: [
-      /* ---------------------------------------------------------------- 3.1 */
       {
-        id: 'structure',
-        title: 'Structure and bonding of alkenes',
+        id: "alkene-structure",
+        title: "Structure and bonding of alkenes",
         html: `
 <p><span class="term">Alkenes</span> are unsaturated hydrocarbons that contain at least one carbon–carbon double bond, C=C. For a molecule with one C=C and no ring, the general formula is <strong>C<sub>n</sub>H<sub>2n</sub></strong>. Ethene, C<sub>2</sub>H<sub>4</sub>, is the simplest alkene; propene is C<sub>3</sub>H<sub>6</sub>.</p>
 
@@ -28,13 +46,23 @@
 <li>The π electron density lies above and below the plane of the atoms. The six atoms of ethene all lie in the same flat plane: ethene is <strong>planar</strong>.</li>
 <li>There is <strong>no rotation</strong> about a C=C bond. Rotating would twist the p orbitals out of line and break the π bond.</li>
 </ul>
+`
+      },
 
-<h4>Why alkenes are reactive</h4>
+      {
+        id: "alkene-reactivity",
+        title: "Why alkenes are reactive",
+        html: `
 <p>The π bond is weaker than the σ bond and its electrons are exposed above and below the molecular plane. The C=C bond is therefore an <strong>electron-rich region</strong>, which attracts electron-deficient species called electrophiles. Most reactions of alkenes are <strong>electrophilic additions</strong> in which the π bond is opened and two new σ bonds are formed.</p>
 
 <p>By contrast, the C–C single bond in an alkane is a σ bond only. Alkanes have no π electron density and are not attacked by electrophiles.</p>
+`
+      },
 
-<h4>Physical properties</h4>
+      {
+        id: "alkene-properties",
+        title: "Physical properties of alkenes",
+        html: `
 <ul>
 <li>Alkenes are non-polar, so they are insoluble in water but soluble in organic solvents.</li>
 <li>They have low boiling points that increase with chain length as London dispersion forces become stronger.</li>
@@ -45,10 +73,9 @@
 `
       },
 
-      /* ---------------------------------------------------------------- 3.2 */
       {
-        id: 'isomerism',
-        title: 'Isomerism in alkenes',
+        id: "alkene-structural-isomerism",
+        title: "Structural isomerism of alkenes",
         html: `
 <p>Alkenes show the same three types of structural isomerism as other organic families, plus geometric (cis–trans) isomerism.</p>
 
@@ -58,7 +85,13 @@
 <li><strong>Position isomerism:</strong> the C=C is in a different position. But-1-ene, CH<sub>2</sub>=CHCH<sub>2</sub>CH<sub>3</sub>, and but-2-ene, CH<sub>3</sub>CH=CHCH<sub>3</sub>, are position isomers.</li>
 <li><strong>Functional group isomerism:</strong> the same molecular formula can form a different functional group. For example, propene, CH<sub>3</sub>CH=CH<sub>2</sub>, and cyclopropane, C<sub>3</sub>H<sub>6</sub>, are isomers (ring-chain isomerism).</li>
 </ul>
+`
+      },
 
+      {
+        id: "alkene-geometric-isomerism",
+        title: "Geometric (cis–trans) isomerism in alkenes",
+        html: `
 <h4>Geometric (cis–trans) isomerism</h4>
 <p>Geometric isomerism arises from the restricted rotation about the C=C bond. It is possible only when <strong>each carbon of the double bond is bonded to two different atoms or groups</strong>.</p>
 <ul>
@@ -82,10 +115,9 @@
 `
       },
 
-      /* ---------------------------------------------------------------- 3.3 */
       {
-        id: 'preparation',
-        title: 'Preparing alkenes',
+        id: "alkene-elimination",
+        title: "Elimination of HX from a halogenoalkane",
         html: `
 <p>You need three routes to alkenes: elimination of a hydrogen halide from a halogenoalkane, dehydration of an alcohol, and cracking of a longer-chain alkane.</p>
 
@@ -97,15 +129,25 @@
 <p>The hydroxide ion acts as a <strong>base</strong>: it removes a hydrogen atom from the carbon next to the carbon bearing the halogen, the C–Br bond breaks and a C=C bond forms. The reaction is an <strong>elimination</strong> of hydrogen bromide (dehydrohalogenation).</p>
 
 <div class="warn"><p><strong>Solvent matters!</strong> With <em>ethanolic</em> NaOH, elimination dominates and an alkene is formed. With <em>aqueous</em> NaOH, nucleophilic substitution dominates and an alcohol is formed. Always quote the solvent in your answer.</p></div>
+`
+      },
 
-<h4>2. Dehydration of an alcohol</h4>
+      {
+        id: "alkene-dehydration",
+        title: "Dehydration of an alcohol",
+        html: `
 <div class="eq">CH<sub>3</sub>CH<sub>2</sub>OH → CH<sub>2</sub>=CH<sub>2</sub> + H<sub>2</sub>O</div>
 <p><strong>Reagents:</strong> ethanol; concentrated sulfuric acid, concentrated phosphoric acid, or aluminium oxide.<br>
 <strong>Conditions:</strong> heat. With concentrated H<sub>2</sub>SO<sub>4</sub>, heat to about 170 °C; with Al<sub>2</sub>O<sub>3</sub> catalyst, heat to about 300 °C.<br>
 <strong>Observation:</strong> a colourless gas is evolved and collected over water; it decolourises bromine water.</p>
 <p>This is an <strong>elimination</strong> reaction: H and OH are removed from adjacent carbon atoms, forming water and leaving a C=C bond. It is called <strong>dehydration</strong> because a molecule of water is lost.</p>
+`
+      },
 
-<h4>3. Cracking of a longer-chain alkane</h4>
+      {
+        id: "alkene-cracking",
+        title: "Cracking of a longer-chain alkane",
+        html: `
 <div class="eq">C<sub>10</sub>H<sub>22</sub> → C<sub>5</sub>H<sub>12</sub> + C<sub>5</sub>H<sub>10</sub></div>
 <p><strong>Reagents:</strong> a longer-chain alkane.<br>
 <strong>Conditions:</strong> heat with an Al<sub>2</sub>O<sub>3</sub> catalyst (catalytic cracking), or high temperature and pressure.<br>
@@ -125,45 +167,41 @@
 `
       },
 
-      /* ---------------------------------------------------------------- 3.4 */
       {
-        id: 'electrophilic-addition',
-        title: 'Electrophilic addition reactions',
+        id: "alkene-addition-hydrogen",
+        title: "Addition of hydrogen (hydrogenation)",
         html: `
-<p>The characteristic reaction of alkenes is <span class="term">electrophilic addition</span>. The π bond breaks and each carbon of the C=C forms a new σ bond to one of the atoms of the adding reagent. In general:</p>
-
-<div class="eq">C=C + X–Y → X–C–C–Y</div>
-
-<p>The reaction is called <em>electrophilic</em> because the electron-rich alkene attacks an electron-deficient species (an electrophile). It is called <em>addition</em> because two molecules combine to form a single product — nothing is lost.</p>
-
-<table class="data">
-<caption>Electrophilic additions of alkenes: reagents, conditions and observations</caption>
-<thead><tr><th>Reaction</th><th>Reagents</th><th>Conditions</th><th>Observation</th><th>Product</th></tr></thead>
-<tbody>
-<tr><th scope="row">Addition of hydrogen (hydrogenation)</th><td>H<sub>2</sub>(g) and a Ni or Pt catalyst</td><td>Heat</td><td>No visible colour change; exothermic; the alkene is converted to an alkane</td><td>Alkane: CH<sub>2</sub>=CH<sub>2</sub> + H<sub>2</sub> → CH<sub>3</sub>CH<sub>3</sub></td></tr>
-<tr><th scope="row">Addition of steam (hydration)</th><td>H<sub>2</sub>O(g) and an H<sub>3</sub>PO<sub>4</sub> catalyst</td><td>300 °C and 60 atm</td><td>No colour change; the gaseous reactants give a liquid alcohol on cooling</td><td>Alcohol: CH<sub>2</sub>=CH<sub>2</sub> + H<sub>2</sub>O(g) → CH<sub>3</sub>CH<sub>2</sub>OH</td></tr>
-<tr><th scope="row">Addition of a hydrogen halide</th><td>HX(g), e.g. HBr, HCl or HI</td><td>Room temperature</td><td>Colourless gas; product is a colourless liquid halogenoalkane; HBr gives white fumes with moist air</td><td>Halogenoalkane: CH<sub>3</sub>CH=CH<sub>2</sub> + HBr → CH<sub>3</sub>CHBrCH<sub>3</sub> (major)</td></tr>
-<tr><th scope="row">Addition of a halogen</th><td>X<sub>2</sub>, e.g. Br<sub>2</sub> in an inert solvent or bromine water</td><td>Room temperature; dark</td><td>Orange-brown colour of bromine is discharged rapidly</td><td>Dihalogenoalkane: CH<sub>2</sub>=CH<sub>2</sub> + Br<sub>2</sub> → CH<sub>2</sub>BrCH<sub>2</sub>Br</td></tr>
-</tbody>
-</table>
-
-<h4>Addition of hydrogen</h4>
 <div class="eq">CH<sub>2</sub>=CH<sub>2</sub> + H<sub>2</sub> → CH<sub>3</sub>CH<sub>3</sub></div>
 <p>This reaction is the basis of the industrial hardening of unsaturated vegetable oils to make margarine: the double bonds in the oil are partly hydrogenated, making the product more solid.</p>
+`
+      },
 
-<h4>Addition of steam</h4>
+      {
+        id: "alkene-addition-steam",
+        title: "Addition of steam (hydration)",
+        html: `
 <div class="eq">CH<sub>2</sub>=CH<sub>2</sub> + H<sub>2</sub>O(g) → CH<sub>3</sub>CH<sub>2</sub>OH</div>
 <p>With propene, two products are possible:</p>
 <div class="eq">CH<sub>3</sub>CH=CH<sub>2</sub> + H<sub>2</sub>O(g) → CH<sub>3</sub>CH(OH)CH<sub>3</sub> (propan-2-ol, major) + CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>OH (propan-1-ol, minor)</div>
 <p>This is the industrial route to ethanol and propan-2-ol. It is an electrophilic addition of H<sub>2</sub>O, catalysed by phosphoric acid.</p>
+`
+      },
 
-<h4>Addition of hydrogen halides</h4>
+      {
+        id: "alkene-addition-hx",
+        title: "Addition of hydrogen halides (HX)",
+        html: `
 <div class="eq">CH<sub>3</sub>CH=CH<sub>2</sub> + HBr → CH<sub>3</sub>CHBrCH<sub>3</sub> (major) + CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>Br (minor)</div>
 <p>Ethene reacts with HBr to give bromoethane:</p>
 <div class="eq">CH<sub>2</sub>=CH<sub>2</sub> + HBr → CH<sub>3</sub>CH<sub>2</sub>Br</div>
 <p>When the alkene is unsymmetrical, two products are possible. The <strong>major product</strong> is predicted by Markovnikov's rule (see the next section).</p>
+`
+      },
 
-<h4>Addition of halogens</h4>
+      {
+        id: "alkene-addition-halogens",
+        title: "Addition of halogens",
+        html: `
 <div class="eq">CH<sub>2</sub>=CH<sub>2</sub> + Br<sub>2</sub> → CH<sub>2</sub>BrCH<sub>2</sub>Br</div>
 <p>The product is 1,2-dibromoethane. The reaction happens rapidly at room temperature in the dark, and it is the basis of the bromine water test for a C=C bond.</p>
 
@@ -171,10 +209,9 @@
 `
       },
 
-      /* ---------------------------------------------------------------- 3.5 */
       {
-        id: 'mechanisms',
-        title: 'Mechanisms of electrophilic addition',
+        id: "alkene-mechanism-hbr",
+        title: "Mechanism: HBr with propene",
         html: `
 <p>You must be able to describe the mechanism of electrophilic addition using two examples: <strong>hydrogen bromide with propene</strong> and <strong>bromine with ethene</strong>. Curly arrows show the movement of electron pairs.</p>
 
@@ -191,7 +228,13 @@
   {{svg:electrophilic-addition-hbr}}
   <figcaption>Electrophilic addition of HBr to propene: the π bond attacks Hδ+, a secondary carbocation forms, then Br− attacks to give 2-bromopropane.</figcaption>
 </figure>
+`
+      },
 
+      {
+        id: "alkene-mechanism-br2",
+        title: "Mechanism: Br2 with ethene",
+        html: `
 <h4>Br<sub>2</sub> + ethene</h4>
 <p><strong>Step 1.</strong> As a bromine molecule approaches the π electron cloud, its electron distribution becomes polarised: one bromine becomes δ+ and the other δ−. The π bond attacks the Brδ+ atom, and a cyclic <strong>bromonium ion</strong> intermediate forms while a bromide ion is released.</p>
 <p><strong>Step 2.</strong> The bromide ion attacks one of the carbons of the bromonium ion from the side opposite the bromine atom. The three-membered ring opens and a new C–Br bond forms.</p>
@@ -216,11 +259,11 @@
 `
       },
 
-      /* ---------------------------------------------------------------- 3.6 */
       {
-        id: 'markovnikov',
-        title: 'Carbocation stability and Markovnikov\'s rule',
+        id: "markovnikov",
+        title: "Carbocation stability and Markovnikov's rule",
         html: `
+
 <p>When an unsymmetrical alkene such as propene reacts with a hydrogen halide, two products are possible. The major product is predicted by <span class="term">Markovnikov's rule</span>:</p>
 
 <div class="note"><p><strong>Markovnikov's rule.</strong> In the electrophilic addition of HX to an unsymmetrical alkene, the hydrogen atom adds to the carbon atom that is already bonded to more hydrogen atoms. The halogen adds to the other carbon atom.</p></div>
@@ -266,14 +309,15 @@
 </ul>
 
 <div class="tip"><p><strong>Exam tip.</strong> State the rule, identify the two possible carbocations, compare their stability using the positive inductive effect, then name the major product. Never just quote "Markovnikov's rule" without explaining it.</p></div>
+
 `
       },
 
-      /* ---------------------------------------------------------------- 3.7 */
       {
-        id: 'oxidation',
-        title: 'Oxidation of alkenes',
+        id: "oxidation",
+        title: "Oxidation of alkenes",
         html: `
+
 <p>Alkenes are oxidised by acidified potassium manganate(VII), KMnO<sub>4</sub>. The product depends on the conditions: cold dilute KMnO<sub>4</sub> gives a diol, while hot concentrated KMnO<sub>4</sub> cleaves the C=C bond completely.</p>
 
 <h4>Cold, dilute, acidified KMnO<sub>4</sub> — a diol</h4>
@@ -300,7 +344,7 @@
 <strong>Conditions:</strong> heat.<br>
 <strong>Observation:</strong> the purple colour fades; if a terminal =CH<sub>2</sub> group is present, colourless CO<sub>2</sub> gas is given off and turns limewater milky.</p>
 
-<h4>Worked examples</h4>
+<h4 class="worked-example">Worked examples</h4>
 <ul>
 <li>CH<sub>3</sub>CH=CH<sub>2</sub> → CH<sub>3</sub>COOH + CO<sub>2</sub> (ethanoic acid and carbon dioxide).</li>
 <li>CH<sub>3</sub>CH=CHCH<sub>3</sub> → 2CH<sub>3</sub>COOH (two molecules of ethanoic acid).</li>
@@ -309,17 +353,18 @@
 
 <h4>Finding the position of the double bond</h4>
 <p>Oxidative cleavage is used to locate the C=C in an unknown alkene: identify the products, then join the carbonyl carbon atoms back together with a C=C bond.</p>
-<p><strong>Worked example:</strong> an alkene of molecular formula C<sub>5</sub>H<sub>10</sub> gives ethanoic acid and propanone on hot concentrated oxidation. The two fragments are CH<sub>3</sub>COOH and (CH<sub>3</sub>)<sub>2</sub>C=O. Joining the carbonyl carbons gives (CH<sub>3</sub>)<sub>2</sub>C=CHCH<sub>3</sub>, which is <strong>2-methylbut-2-ene</strong>.</p>
+<p><strong class="worked-example-label">Worked example:</strong> an alkene of molecular formula C<sub>5</sub>H<sub>10</sub> gives ethanoic acid and propanone on hot concentrated oxidation. The two fragments are CH<sub>3</sub>COOH and (CH<sub>3</sub>)<sub>2</sub>C=O. Joining the carbonyl carbons gives (CH<sub>3</sub>)<sub>2</sub>C=CHCH<sub>3</sub>, which is <strong>2-methylbut-2-ene</strong>.</p>
 
 <div class="note"><p><strong>Remember the difference.</strong> Cold dilute KMnO<sub>4</sub> → diol (the C–C bond stays intact). Hot concentrated KMnO<sub>4</sub> → cleavage products (ketone, carboxylic acid or CO<sub>2</sub>).</p></div>
+
 `
       },
 
-      /* ---------------------------------------------------------------- 3.8 */
       {
-        id: 'bromine-test',
-        title: 'The bromine water test',
+        id: "bromine-test",
+        title: "The bromine water test",
         html: `
+
 <p>Aqueous bromine (<strong>bromine water</strong>) is used to show the presence of a C=C bond. Bromine water is orange-brown.</p>
 
 <h4>Procedure and result</h4>
@@ -345,14 +390,15 @@
 </table>
 
 <div class="note"><p><strong>Exam point.</strong> Bromine water decolourisation is a test for a C=C bond, not for a specific alkene. The reaction needs no UV light and is much faster than the free-radical substitution of an alkane.</p></div>
+
 `
       },
 
-      /* ---------------------------------------------------------------- 3.9 */
       {
-        id: 'polymerisation',
-        title: 'Addition polymerisation: a first look',
+        id: "polymerisation",
+        title: "Addition polymerisation: a first look",
         html: `
+
 <p>Alkenes can join together in a chain to form a polymer. In <strong>addition polymerisation</strong>, the π bond of each monomer opens and the monomers link together without the loss of any atoms.</p>
 
 <div class="eq">n CH<sub>2</sub>=CH<sub>2</sub> → –(CH<sub>2</sub>–CH<sub>2</sub>)<sub>n</sub>–</div>
@@ -368,20 +414,21 @@
 <p>Poly(ethene) is used for bags, bottles and plastic film. Poly(propene) is used for ropes, containers and carpets. The full rules for drawing repeat units and identifying monomers are given in <strong>Chapter 4: Polymerisation</strong>.</p>
 
 <div class="note"><p><strong>Link the topics.</strong> The C=C bond that makes an alkene react with bromine and with HBr is the same bond that opens during addition polymerisation. Addition polymerisation is therefore another addition reaction of alkenes.</p></div>
+
 `
       },
 
-      /* ---------------------------------------------------------------- 3.10 */
       {
-        id: 'summary',
-        title: 'Alkenes: reaction summary and check',
+        id: "summary",
+        title: "Alkenes: reaction summary and check",
         html: `
+
 <table class="data">
 <caption>All the alkene reactions you need for 9701</caption>
 <thead><tr><th>Reaction</th><th>Reagents</th><th>Conditions</th><th>Observation</th></tr></thead>
 <tbody>
 <tr><th scope="row">Hydrogenation</th><td>H<sub>2</sub>(g), Ni or Pt catalyst</td><td>Heat</td><td>No visible change; exothermic; alkane formed</td></tr>
-<tr><th scope="row">Hydration</th><td>H<sub>2</sub>O(g), H<sub>3</sub>PO<sub>4</sub> catalyst</td><td>300 °C, 60 atm</td><td>No colour change; liquid alcohol forms on cooling</td></tr>
+<tr><th scope="row">Hydration</th><td>H<sub>2</sub>O(g), H<sub>3</sub>PO<sub>4</sub> catalyst</td><td>300 °C, 60–70 atm</td><td>No colour change; liquid alcohol forms on cooling</td></tr>
 <tr><th scope="row">Addition of HX</th><td>HX(g), e.g. HBr</td><td>Room temperature</td><td>Colourless product; white fumes with moist air</td></tr>
 <tr><th scope="row">Addition of halogen</th><td>Br<sub>2</sub> (bromine water)</td><td>Room temperature, dark</td><td>Orange-brown colour discharged</td></tr>
 <tr><th scope="row">Cold dilute oxidation</th><td>Cold dilute acidified KMnO<sub>4</sub></td><td>Room temperature</td><td>Purple colour discharged; diol formed</td></tr>
@@ -400,6 +447,7 @@
 </ol>
 
 <div class="note"><p><strong>Answers.</strong> 1. CH<sub>3</sub>CH=CH<sub>2</sub> + H<sub>2</sub>O(g) → CH<sub>3</sub>CH(OH)CH<sub>3</sub>; propan-2-ol. 2. H adds to the terminal carbon to give the more stable secondary carbocation CH<sub>3</sub>C<sup>+</sup>HCH<sub>3</sub>; the positive inductive effect of two alkyl groups stabilises it more than the primary carbocation. 3. The orange-brown colour is discharged rapidly (addition of bromine). 4. Butane-2,3-diol. 5. 2-methylbut-2-ene, (CH<sub>3</sub>)<sub>2</sub>C=CHCH<sub>3</sub>.</p></div>
+
 `
       }
     ]

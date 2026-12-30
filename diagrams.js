@@ -138,6 +138,105 @@
       '<title id="' + key + '-title">' + esc(title) + '</title>' + body + '</svg>';
   }
 
+  /* ---- label geometry helpers ----------------------------------------
+   * Bonds must attach to the atom, not to whichever end of a condensed
+   * formula happens to face the bond. lab() draws a label and returns its
+   * measured box plus the centre of its attachment atom (the first atom
+   * that is not H: CH₃ -> C, H₃C -> C, HO⁻ -> O, Br -> Br). bond() then
+   * draws a line between two labels trimmed at their boxes, so the line
+   * always touches the right atom. doubleBond / tripleBond / wedgeTo /
+   * hashTo do the same for multiple bonds and stereo wedges.
+   * ------------------------------------------------------------------ */
+  var _mctx = null;
+  var _mcache = {};
+  var FALLBACK_W = { C: 0.722, H: 0.722, O: 0.778, N: 0.722, B: 0.667, r: 0.333, l: 0.222, '₀': 0.45, '₁': 0.45, '₂': 0.45, '₃': 0.45, '₄': 0.45, '₅': 0.45, '₆': 0.45, '⁺': 0.45, '⁻': 0.45, '(': 0.333, ')': 0.333, '–': 0.556, '—': 1, ' ': 0.278 };
+
+  function tw(s, size, weight) {
+    var key = weight + '|' + size + '|' + s;
+    if (_mcache[key] !== undefined) return _mcache[key];
+    var w;
+    if (_mctx === null) {
+      try { _mctx = document.createElement('canvas').getContext('2d'); } catch (e) { _mctx = false; }
+    }
+    if (_mctx) {
+      /* the SVG's font-family attribute (FONT) is what the labels render in */
+      _mctx.font = weight + ' ' + size + 'px ' + FONT;
+      w = _mctx.measureText(s).width;
+    } else {
+      w = 0;
+      for (var i = 0; i < s.length; i++) w += (FALLBACK_W[s.charAt(i)] || 0.58) * size;
+    }
+    _mcache[key] = w;
+    return w;
+  }
+
+  function r1(v) { return Math.round(v * 10) / 10; }
+
+  /* lab(x, y, text, opts) -> { svg, x1, x2, yT, yB, cy, ax, ay, ... } */
+  function lab(x, y, s, o) {
+    o = o || {};
+    var size = o.s || 15, weight = String(o.w || '400'), anchor = o.a || 'start';
+    var w = tw(s, size, weight);
+    var x1 = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
+    var vis = s.replace(/[⁺⁻]+$/, '');            /* charge sign is not part of the atom */
+    var g = {
+      svg: T(x, y, s, o), text: s, size: size,
+      x1: x1, x2: x1 + tw(vis, size, weight),
+      yT: y - size * 0.74, yB: y + size * 0.22, cy: y - size * 0.30
+    };
+    /* attachment atom: first atom token that is not H (Br / Cl stay together);
+       o.at picks a specific atom token (e.g. at:1 for CH₃CH₂ attached through CH₂) */
+    var re = /([A-Z][a-z]?)/g, m, toks = [];
+    while ((m = re.exec(vis))) toks.push(m);
+    var pick = toks[0] || { index: 0, 1: '' };
+    if (o.at != null && toks[o.at]) pick = toks[o.at];
+    else {
+      for (var ti = 0; ti < toks.length; ti++) { if (toks[ti][1] !== 'H') { pick = toks[ti]; break; } }
+    }
+    g.ax = x1 + tw(vis.slice(0, pick.index), size, weight) + tw(pick[1], size, weight) / 2;
+    g.ay = y - size * 0.30;
+    return g;
+  }
+
+  /* point where the segment from the label's atom centre to (tx, ty) leaves the label box */
+  function trim(g, tx, ty) {
+    var dx = tx - g.ax, dy = ty - g.ay;
+    if (!dx && !dy) return { x: g.ax, y: g.ay };
+    var pad = 2.5, x1 = g.x1 - pad, x2 = g.x2 + pad, y1 = g.yT - pad, y2 = g.yB + pad;
+    var t = 1;
+    if (dx > 0) t = Math.min(t, (x2 - g.ax) / dx); else if (dx < 0) t = Math.min(t, (x1 - g.ax) / dx);
+    if (dy > 0) t = Math.min(t, (y2 - g.ay) / dy); else if (dy < 0) t = Math.min(t, (y1 - g.ay) / dy);
+    if (!(t > 0) || t > 1) t = 1;
+    return { x: g.ax + dx * t, y: g.ay + dy * t };
+  }
+
+  function bond(a, c, o) {
+    var p = trim(a, c.ax, c.ay), q = trim(c, a.ax, a.ay);
+    return L(r1(p.x), r1(p.y), r1(q.x), r1(q.y), o);
+  }
+
+  function multiBond(a, c, sep, n, o) {
+    var dx = c.ax - a.ax, dy = c.ay - a.ay, len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var nx = -dy / len * sep, ny = dx / len * sep;
+    var p = trim(a, c.ax, c.ay), q = trim(c, a.ax, a.ay), out = '';
+    for (var k = 0; k < n; k++) {
+      var off = (k - (n - 1) / 2) * 2;
+      out += L(r1(p.x + nx * off), r1(p.y + ny * off), r1(q.x + nx * off), r1(q.y + ny * off), o);
+    }
+    return out;
+  }
+  function doubleBond(a, c, sep, o) { return multiBond(a, c, sep == null ? 3.4 : sep, 2, o); }
+  function tripleBond(a, c, sep, o) { return multiBond(a, c, sep == null ? 3.6 : sep, 3, o); }
+
+  function wedgeTo(x1, y1, g, half) {
+    var p = trim(g, x1, y1);
+    return wedge(x1, y1, r1(p.x), r1(p.y), half);
+  }
+  function hashTo(x1, y1, g, half) {
+    var p = trim(g, x1, y1);
+    return hashWedge(x1, y1, r1(p.x), r1(p.y), half);
+  }
+
   /* =====================================================================
    * 1. radical-initiation
    * ===================================================================== */
@@ -147,13 +246,14 @@
     b += halfMarkers([['ri-half', ACC]]);
     b += T(24, 28, 'Initiation — UV light breaks the Cl–Cl bond homolytically', { s: 15, f: ACC, w: '700' });
     b += T(24, 50, 'Homolytic fission: one electron from the bond goes to each chlorine atom.', { s: 13.5, f: MUTE });
-    b += T(112, 145, 'Cl', { a: 'middle', s: 34, w: '600' });
-    b += T(234, 145, 'Cl', { a: 'middle', s: 34, w: '600' });
-    b += L(138, 131, 208, 131, { w: 3 });
+    var clA = lab(112, 145, 'Cl', { a: 'middle', s: 34, w: '600' });
+    var clB = lab(234, 145, 'Cl', { a: 'middle', s: 34, w: '600' });
+    b += clA.svg + clB.svg;
+    b += bond(clA, clB, { w: 3 });
     b += P('M146 84 q 8 -14 16 0 t 16 0 t 16 0 t 16 0', { s: ACC, w: 2.2 });
     b += T(224, 80, 'UV light (hν)', { s: 15, f: ACC, w: '700' });
-    b += A('M168 121 Q 134 93 126 112', 'ri-half', { c: ACC });
-    b += A('M174 141 Q 202 172 212 155', 'ri-half', { c: ACC });
+    b += A('M168 128 Q 132 96 122 116', 'ri-half', { c: ACC });
+    b += A('M178 134 Q 206 170 214 158', 'ri-half', { c: ACC });
     b += T(171, 190, 'homolytic fission', { a: 'middle', s: 15, f: ACC, w: '700' });
     b += T(171, 211, 'one electron stays on each atom', { a: 'middle', s: 13.5, f: MUTE });
     b += RA(300, 127, 360, 127, 'ri-ink');
@@ -176,19 +276,18 @@
     b += R(18, 40, 604, 122, { so: 0.28 });
     b += T(32, 62, 'Step 1 · Cl• + CH₄ → •CH₃ + HCl', { s: 14.5, w: '700', f: ACC });
     /* CH4 */
-    b += T(120, 122, 'C', { a: 'middle', s: 23, w: '600' });
-    b += T(86, 86, 'H', { a: 'middle', s: 19 });
-    b += T(154, 86, 'H', { a: 'middle', s: 19 });
-    b += T(86, 155, 'H', { a: 'middle', s: 19 });
-    b += T(154, 155, 'H', { a: 'middle', s: 19 });
-    b += L(112, 108, 94, 94);
-    b += L(128, 108, 146, 94);
-    b += L(112, 135, 94, 147);
-    b += L(128, 135, 146, 147);
+    var c0 = lab(120, 122, 'C', { a: 'middle', s: 23, w: '600' });
+    var hA = lab(86, 86, 'H', { a: 'middle', s: 19 });
+    var hB = lab(154, 86, 'H', { a: 'middle', s: 19 });
+    var hC = lab(86, 155, 'H', { a: 'middle', s: 19 });
+    var hD = lab(154, 155, 'H', { a: 'middle', s: 19 });
+    b += c0.svg + hA.svg + hB.svg + hC.svg + hD.svg;
+    b += bond(c0, hA) + bond(c0, hB) + bond(c0, hC) + bond(c0, hD);
     /* Cl radical */
-    b += T(241, 102, 'Cl', { a: 'middle', s: 24, w: '600' });
-    b += C(255, 72, 2.6, { f: INK });
-    b += A('M250 74 Q 214 70 168 82', 'rp-half', { c: ACC });
+    var clr = lab(241, 102, 'Cl', { a: 'middle', s: 24, w: '600' });
+    b += clr.svg;
+    b += C(r1(clr.x2 + 3.5), r1(clr.yT + 1), 2.6, { f: INK });
+    b += A('M252 86 Q 214 70 166 82', 'rp-half', { c: ACC });
     b += A('M140 106 Q 182 124 224 114', 'rp-half', { c: ACC });
     b += RA(300, 111, 346, 111, 'rp-ink');
     b += T(395, 116, '•CH₃', { a: 'middle', s: 24, w: '600' });
@@ -200,10 +299,11 @@
     b += R(18, 172, 604, 124, { so: 0.28 });
     b += T(32, 195, 'Step 2 · •CH₃ + Cl₂ → CH₃Cl + Cl•', { s: 14.5, w: '700', f: ACC });
     b += C(48, 243, 2.6, { f: INK });
-    b += T(82, 252, 'CH₃', { a: 'middle', s: 24, w: '600' });
-    b += T(175, 252, 'Cl', { a: 'middle', s: 26, w: '600' });
-    b += T(251, 252, 'Cl', { a: 'middle', s: 26, w: '600' });
-    b += L(193, 242, 233, 242, { w: 2.8 });
+    var me = lab(82, 252, 'CH₃', { a: 'middle', s: 24, w: '600' });
+    var cl1 = lab(175, 252, 'Cl', { a: 'middle', s: 26, w: '600' });
+    var cl2 = lab(251, 252, 'Cl', { a: 'middle', s: 26, w: '600' });
+    b += me.svg + cl1.svg + cl2.svg;
+    b += bond(cl1, cl2, { w: 2.8 });
     b += A('M50 236 Q 92 202 156 226', 'rp-half', { c: ACC });
     b += A('M214 232 Q 233 212 246 224', 'rp-half', { c: ACC });
     b += RA(286, 243, 331, 243, 'rp-ink');
@@ -265,52 +365,52 @@
     b += markers([['hbr-ink', INK], ['hbr-acc', ACC]]);
     b += T(24, 28, 'Electrophilic addition of HBr to propene — Markovnikov addition', { s: 15, f: ACC, w: '700' });
     b += T(24, 54, 'Step 1 — slow, rate-determining: the π bond attacks Hδ⁺', { s: 14, w: '700' });
-    /* propene */
-    b += T(56, 152, 'CH₃', { a: 'middle', s: 20, w: '600' });
-    b += T(128, 116, 'CH', { a: 'middle', s: 20, w: '600' });
-    b += T(200, 152, 'CH₂', { a: 'middle', s: 20, w: '600' });
-    b += L(78, 143, 111, 123);
-    b += L(144, 120, 181, 138);
-    b += L(139, 127, 176, 145);
+    /* propene: H₃C on the left so the bond meets carbon, not hydrogen */
+    var p3 = lab(56, 152, 'H₃C', { a: 'middle', s: 20, w: '600' });
+    var p2 = lab(128, 116, 'CH', { a: 'middle', s: 20, w: '600' });
+    var p1 = lab(200, 152, 'CH₂', { a: 'middle', s: 20, w: '600' });
+    b += p3.svg + p2.svg + p1.svg;
+    b += bond(p3, p2);
+    b += doubleBond(p2, p1, 3.4);
     /* HBr */
-    b += T(292, 106, 'H', { a: 'middle', s: 25, w: '600' });
-    b += T(360, 106, 'Br', { a: 'middle', s: 25, w: '600' });
-    b += L(310, 96, 344, 96, { w: 2.6 });
+    var hbrH = lab(292, 106, 'H', { a: 'middle', s: 25, w: '600' });
+    var hbrBr = lab(360, 106, 'Br', { a: 'middle', s: 25, w: '600' });
+    b += hbrH.svg + hbrBr.svg;
+    b += bond(hbrH, hbrBr, { w: 2.6 });
     b += T(292, 76, 'δ⁺', { a: 'middle', s: 14, f: ACC, w: '700' });
     b += T(360, 76, 'δ⁻', { a: 'middle', s: 14, f: ACC, w: '700' });
     b += A('M158 126 Q 200 62 274 110', 'hbr-acc');
     b += A('M318 104 Q 332 126 344 116', 'hbr-acc');
     b += RA(398, 108, 447, 108, 'hbr-ink');
     /* carbocation */
-    b += T(505, 136, 'CH₃', { a: 'middle', s: 20, w: '600' });
-    b += T(568, 110, 'CH⁺', { a: 'middle', s: 21, w: '600' });
-    b += T(632, 136, 'CH₃', { a: 'middle', s: 20, w: '600' });
-    b += L(527, 124, 550, 114);
-    b += L(587, 114, 611, 124);
+    var cb3 = lab(505, 136, 'H₃C', { a: 'middle', s: 20, w: '600' });
+    var cb2 = lab(568, 110, 'CH⁺', { a: 'middle', s: 21, w: '600' });
+    var cb1 = lab(632, 136, 'CH₃', { a: 'middle', s: 20, w: '600' });
+    b += cb3.svg + cb2.svg + cb1.svg;
+    b += bond(cb3, cb2) + bond(cb2, cb1);
     b += T(568, 156, 'secondary carbocation', { a: 'middle', s: 13, f: MUTE });
     b += T(568, 174, 'more stable than a primary', { a: 'middle', s: 12.5, f: MUTE });
     b += T(682, 136, 'Br⁻', { a: 'middle', s: 22, w: '600' });
     b += T(682, 158, 'bromide ion', { a: 'middle', s: 12.5, f: MUTE });
     /* Step 2 */
     b += T(24, 207, 'Step 2 — fast: Br⁻ attacks the planar carbocation from either face', { s: 14, w: '700', f: ACC });
-    b += T(60, 284, 'CH₃', { a: 'middle', s: 20, w: '600' });
-    b += T(128, 258, 'CH⁺', { a: 'middle', s: 21, w: '600' });
-    b += T(196, 284, 'CH₃', { a: 'middle', s: 20, w: '600' });
-    b += L(82, 272, 109, 263);
-    b += L(147, 263, 174, 272);
+    var s23 = lab(60, 284, 'H₃C', { a: 'middle', s: 20, w: '600' });
+    var s22 = lab(128, 258, 'CH⁺', { a: 'middle', s: 21, w: '600' });
+    var s21 = lab(196, 284, 'CH₃', { a: 'middle', s: 20, w: '600' });
+    b += s23.svg + s22.svg + s21.svg;
+    b += bond(s23, s22) + bond(s22, s21);
     b += T(260, 231, 'Br⁻', { a: 'middle', s: 24, w: '600' });
     b += C(246, 241, 2.2, { f: ACC });
     b += C(252, 247, 2.2, { f: ACC });
     b += A('M244 248 Q 200 226 154 246', 'hbr-acc');
     b += RA(318, 250, 368, 250, 'hbr-ink');
     /* 2-bromopropane */
-    b += T(500, 254, 'CH', { a: 'middle', s: 20, w: '600' });
-    b += T(425, 288, 'CH₃', { a: 'middle', s: 20, w: '600' });
-    b += T(575, 288, 'CH₃', { a: 'middle', s: 20, w: '600' });
-    b += L(445, 278, 485, 264);
-    b += L(515, 264, 555, 278);
-    b += L(500, 264, 500, 287);
-    b += T(500, 309, 'Br', { a: 'middle', s: 20, w: '600' });
+    var pr2 = lab(500, 254, 'CH', { a: 'middle', s: 20, w: '600' });
+    var pr3 = lab(425, 288, 'H₃C', { a: 'middle', s: 20, w: '600' });
+    var pr1 = lab(575, 288, 'CH₃', { a: 'middle', s: 20, w: '600' });
+    var prBr = lab(500, 309, 'Br', { a: 'middle', s: 20, w: '600' });
+    b += pr2.svg + pr3.svg + pr1.svg + prBr.svg;
+    b += bond(pr2, pr3) + bond(pr2, pr1) + bond(pr2, prBr);
     b += T(500, 339, '2-bromopropane (major product)', { a: 'middle', s: 14, f: ACC, w: '700' });
     /* notes */
     b += L(24, 351, 696, 351, { w: 1, o: 0.25 });
@@ -329,47 +429,47 @@
     b += T(24, 28, 'Electrophilic addition of Br₂ to ethene — via a bromonium ion (anti addition)', { s: 15, f: ACC, w: '700' });
     b += T(24, 52, 'Step 1 — Br₂ is polarised by the π bond: an induced dipole forms', { s: 14, w: '700' });
     /* ethene */
-    b += T(108, 144, 'H₂C', { a: 'middle', s: 22, w: '600' });
-    b += T(252, 144, 'CH₂', { a: 'middle', s: 22, w: '600' });
-    b += L(139, 128, 223, 128, { w: 2.6 });
-    b += L(139, 136, 223, 136, { w: 2.6 });
+    var e1 = lab(108, 144, 'H₂C', { a: 'middle', s: 22, w: '600' });
+    var e2 = lab(252, 144, 'CH₂', { a: 'middle', s: 22, w: '600' });
+    b += e1.svg + e2.svg;
+    b += doubleBond(e1, e2, 3.6, { w: 2.6 });
     /* Br2 */
-    b += T(350, 130, 'Br', { a: 'middle', s: 24, w: '600' });
-    b += T(435, 130, 'Br', { a: 'middle', s: 24, w: '600' });
-    b += L(369, 120, 416, 120, { w: 2.6 });
+    var brA = lab(350, 130, 'Br', { a: 'middle', s: 24, w: '600' });
+    var brB = lab(435, 130, 'Br', { a: 'middle', s: 24, w: '600' });
+    b += brA.svg + brB.svg;
+    b += bond(brA, brB, { w: 2.6 });
     b += T(350, 94, 'δ⁺', { a: 'middle', s: 14, f: ACC, w: '700' });
     b += T(435, 94, 'δ⁻', { a: 'middle', s: 14, f: ACC, w: '700' });
-    b += A('M180 122 Q 250 62 337 108', 'br2-acc');
+    b += A('M180 129 Q 250 62 337 108', 'br2-acc');
     b += A('M393 124 Q 407 146 423 136', 'br2-acc');
     b += T(24, 168, 'Electron-rich C=C repels electrons in Br–Br: the nearer Br becomes δ⁺ and the far Br becomes δ⁻.', { s: 13.5, f: MUTE });
     b += T(24, 188, 'The π bond then attacks the δ⁺ Br, and the Br–Br bond breaks.', { s: 13.5, f: MUTE });
     /* Step 2 */
     b += T(24, 216, 'Step 2 — a cyclic bromonium ion forms; Br⁻ then attacks from the opposite face', { s: 14, w: '700', f: ACC });
     /* bromonium ion */
-    b += T(120, 262, 'Br⁺', { a: 'middle', s: 22, w: '600' });
-    b += T(62, 320, 'CH₂', { a: 'middle', s: 18, w: '600' });
-    b += T(178, 320, 'CH₂', { a: 'middle', s: 18, w: '600' });
-    b += L(113, 270, 82, 304);
-    b += L(127, 270, 158, 304);
-    b += L(86, 311, 154, 311);
+    var boBr = lab(120, 262, 'Br⁺', { a: 'middle', s: 22, w: '600' });
+    var boL = lab(62, 320, 'CH₂', { a: 'middle', s: 18, w: '600' });
+    var boR = lab(178, 320, 'CH₂', { a: 'middle', s: 18, w: '600' });
+    b += boBr.svg + boL.svg + boR.svg;
+    b += bond(boBr, boL) + bond(boBr, boR) + bond(boL, boR);
     b += T(120, 345, 'bromonium ion (cyclic)', { a: 'middle', s: 13, f: MUTE });
     /* bromide */
-    b += T(270, 264, 'Br⁻', { a: 'middle', s: 24, w: '600' });
-    b += C(240, 232, 2.2, { f: ACC });
-    b += C(246, 238, 2.2, { f: ACC });
-    b += C(292, 246, 2.2, { f: ACC });
-    b += C(298, 252, 2.2, { f: ACC });
-    b += A('M251 284 Q 232 322 196 328', 'br2-acc');
-    b += T(238, 362, 'backside attack', { a: 'middle', s: 13, f: ACC, w: '700' });
+    var brIon = lab(270, 264, 'Br⁻', { a: 'middle', s: 24, w: '600' });
+    b += brIon.svg;
+    b += C(r1(brIon.x1 - 8), r1(brIon.cy - 2), 2.2, { f: ACC });
+    b += C(r1(brIon.x1 - 8), r1(brIon.cy + 5), 2.2, { f: ACC });
+    b += A('M' + r1(brIon.x1 - 6) + ' ' + r1(brIon.yB + 4) + ' Q 228 326 196 334', 'br2-acc');
+    b += T(226, 362, 'backside attack', { a: 'middle', s: 13, f: ACC, w: '700' });
     b += RA(310, 290, 360, 290, 'br2-ink');
     /* product: anti addition wedge / hash */
-    b += T(442, 304, 'CH₂', { a: 'middle', s: 18, w: '600' });
-    b += T(542, 304, 'CH₂', { a: 'middle', s: 18, w: '600' });
-    b += L(465, 295, 517, 295);
-    b += wedge(434, 286, 404, 259, 7.5);
-    b += T(389, 252, 'Br', { a: 'middle', s: 19, w: '600' });
-    b += hashWedge(545, 309, 577, 331, 8);
-    b += T(596, 346, 'Br', { a: 'middle', s: 19, w: '600' });
+    var pe1 = lab(442, 304, 'CH₂', { a: 'middle', s: 18, w: '600' });
+    var pe2 = lab(542, 304, 'CH₂', { a: 'middle', s: 18, w: '600' });
+    var peBr1 = lab(389, 252, 'Br', { a: 'middle', s: 19, w: '600' });
+    var peBr2 = lab(596, 346, 'Br', { a: 'middle', s: 19, w: '600' });
+    b += pe1.svg + pe2.svg + peBr1.svg + peBr2.svg;
+    b += bond(pe1, pe2);
+    b += wedgeTo(r1(pe1.ax), r1(pe1.cy + 2), peBr1, 7.5);
+    b += hashTo(r1(pe2.ax), r1(pe2.cy + 2), peBr2, 8);
     b += T(492, 375, '1,2-dibromoethane', { a: 'middle', s: 14, w: '600' });
     b += T(24, 402, 'Anti addition: the two Br atoms add on opposite faces of the C=C bond.', { s: 13.5 });
     b += T(24, 422, 'The bromonium ion is a cyclic intermediate, not a free carbocation.', { s: 13.5, f: MUTE });
@@ -468,26 +568,26 @@
     /* mechanism outline */
     b += R(18, 226, 684, 150, { so: 0.28 });
     b += T(34, 246, 'Mechanism outline — the alcohol oxygen attacks the carbonyl carbon', { s: 13.5, w: '700', f: ACC });
-    /* acid fragment */
-    b += T(150, 282, 'O', { a: 'middle', s: 19, w: '600' });
-    b += L(144, 306, 144, 292, { w: 2 });
-    b += L(156, 306, 156, 292, { w: 2 });
-    b += T(150, 322, 'C', { a: 'middle', s: 19, w: '600' });
-    b += T(92, 328, 'CH₃', { a: 'middle', s: 18, w: '600' });
-    b += L(132, 322, 112, 326);
-    b += T(214, 316, 'OH', { a: 'middle', s: 18, w: '600' });
-    b += L(162, 316, 196, 314);
+    /* acid fragment: H₃C–C(=O)–OH */
+    var esO = lab(150, 282, 'O', { a: 'middle', s: 19, w: '600' });
+    var esC = lab(150, 322, 'C', { a: 'middle', s: 19, w: '600' });
+    var esMe = lab(92, 328, 'H₃C', { a: 'middle', s: 18, w: '600' });
+    var esOH = lab(224, 328, 'OH', { a: 'middle', s: 18, w: '600' });
+    b += esO.svg + esC.svg + esMe.svg + esOH.svg;
+    b += doubleBond(esO, esC, 4.2, { w: 2 });
+    b += bond(esC, esMe);
+    b += bond(esC, esOH);
     /* alcohol fragment */
-    b += T(306, 330, 'C₂H₅', { a: 'middle', s: 18, w: '600' });
-    b += T(352, 316, 'O', { a: 'middle', s: 18, w: '600' });
-    b += T(392, 330, 'H', { a: 'middle', s: 17, w: '600' });
-    b += L(330, 323, 340, 318);
-    b += L(366, 314, 380, 326);
-    b += C(358, 300, 2.3, { f: ACC });
-    b += C(363, 305, 2.3, { f: ACC });
-    b += A('M360 302 Q 280 264 170 306', 'es-acc');
-    b += T(268, 268, 'lone pair on the alcohol O attacks the C', { a: 'middle', s: 12, f: MUTE });
-    b += A('M158 300 Q 186 300 182 288', 'es-acc');
+    var esEt = lab(306, 330, 'C₂H₅', { a: 'middle', s: 18, w: '600' });
+    var esO2 = lab(352, 316, 'O', { a: 'middle', s: 18, w: '600' });
+    var esH = lab(392, 330, 'H', { a: 'middle', s: 17, w: '600' });
+    b += esEt.svg + esO2.svg + esH.svg;
+    b += bond(esEt, esO2) + bond(esO2, esH);
+    b += C(r1(esO2.x2 - 1), r1(esO2.yT - 9), 2.3, { f: ACC });
+    b += C(r1(esO2.x2 + 5), r1(esO2.yT - 4), 2.3, { f: ACC });
+    b += A('M' + r1(esO2.x2 + 5) + ' ' + r1(esO2.yT - 6) + ' Q 286 264 ' + r1(esC.x2 + 8) + ' ' + r1(esC.yT + 5), 'es-acc');
+    b += T(276, 260, 'lone pair on the alcohol O attacks the C', { a: 'middle', s: 12, f: MUTE });
+    b += A('M' + r1(esO.x2 + 2) + ' ' + r1(esO.yB + 10) + ' Q ' + r1(esO.x2 + 20) + ' ' + r1(esO.yB + 7) + ' ' + r1(esO.x2 + 16) + ' ' + r1(esO.yB), 'es-acc');
     b += T(452, 296, 'the alcohol O stays in the ester;', { s: 12.5, f: MUTE });
     b += T(452, 316, 'the acid –OH leaves with H from the', { s: 12.5, f: MUTE });
     b += T(452, 334, 'alcohol, as water.', { s: 12.5, f: MUTE });
@@ -583,16 +683,20 @@
     b += markers([['iof-ink', INK], ['iof-acc', ACC]]);
     b += T(24, 28, 'Iodoform test — the CH₃CO– and CH₃CH(OH)– groups', { s: 15, f: ACC, w: '700' });
     b += T(24, 50, 'Reagents: iodine in aqueous sodium hydroxide (the mixture generates NaOI). Warm gently.', { s: 13.5, f: MUTE });
-    /* highlight panel */
+    /* highlight panel — dashed boxes hug the CH₃–CO / CH₃–CH(OH) part */
     b += R(18, 64, 684, 120, { so: 0.28 });
     b += T(34, 88, 'The group that must be present', { s: 13.5, w: '700', f: ACC });
-    b += T(66, 140, 'CH₃–CO–R', { s: 20, w: '600' });
-    b += '<ellipse cx="118" cy="133" rx="4" ry="28" fill="none" stroke="' + ACC + '" stroke-width="1.8" stroke-dasharray="5 4"/>';
-    b += T(118, 180, 'methyl ketone', { a: 'middle', s: 12, f: MUTE });
+    var ioA = lab(66, 140, 'CH₃–CO–R', { s: 20, w: '600' });
+    var ioAh = lab(66, 140, 'CH₃–CO', { s: 20, w: '600' });
+    b += R(r1(ioAh.x1 - 6), r1(ioAh.yT - 4), r1(ioAh.x2 - ioAh.x1 + 12), r1(ioAh.yB - ioAh.yT + 8), { f: ACC, fo: 0.12, s: ACC, d: '5 4', rx: 6, w: 1.6 });
+    b += ioA.svg;
+    b += T(r1((ioAh.x1 + ioAh.x2) / 2), 180, 'methyl ketone', { a: 'middle', s: 12, f: MUTE });
     b += T(240, 140, 'or', { a: 'middle', s: 15, f: MUTE, i: 'italic' });
-    b += T(302, 140, 'CH₃–CH(OH)–R', { s: 20, w: '600' });
-    b += '<ellipse cx="375" cy="133" rx="4" ry="28" fill="none" stroke="' + ACC + '" stroke-width="1.8" stroke-dasharray="5 4"/>';
-    b += T(375, 180, 'secondary alcohol with CH₃ next to CH(OH)', { a: 'middle', s: 12, f: MUTE });
+    var ioB = lab(302, 140, 'CH₃–CH(OH)–R', { s: 20, w: '600' });
+    var ioBh = lab(302, 140, 'CH₃–CH(OH)', { s: 20, w: '600' });
+    b += R(r1(ioBh.x1 - 6), r1(ioBh.yT - 4), r1(ioBh.x2 - ioBh.x1 + 12), r1(ioBh.yB - ioBh.yT + 8), { f: ACC, fo: 0.12, s: ACC, d: '5 4', rx: 6, w: 1.6 });
+    b += ioB.svg;
+    b += T(r1((ioBh.x1 + ioBh.x2) / 2), 180, 'secondary alcohol with CH₃ next to CH(OH)', { a: 'middle', s: 12, f: MUTE });
     b += T(640, 140, 'CH₃CO–', { a: 'middle', s: 16, w: '600', f: ACC });
     b += T(640, 162, 'highlighted part', { a: 'middle', s: 11.5, f: MUTE });
     /* equations */
@@ -615,7 +719,7 @@
     b += T(592, 316, 'yellow precipitate of CHI₃', { a: 'middle', s: 12, f: MUTE });
     b += T(592, 332, 'triiodomethane, antiseptic smell', { a: 'middle', s: 11.5, f: MUTE });
     b += L(24, 366, 696, 366, { w: 1, o: 0.25 });
-    b += T(24, 386, 'Negative: methanol, propan-1-ol, propan-2-ol, and any ketone without CH₃ next to C=O give no precipitate.', { s: 13 });
+    b += T(24, 386, 'Negative: methanol, propan-1-ol, and any ketone without CH₃ next to C=O give no precipitate.', { s: 13 });
     b += T(24, 406, 'Ethanal and ethanol both respond (ethanol → ethanal in situ); this is how CH₃CHO is separated from other aldehydes.', { s: 13, f: MUTE });
     window.OCHEM.svg['iodoform'] = wrap('iodoform', 720, 418,
       'Iodoform test: a CH3 group attached to C=O (or to CH(OH)) reacts with iodine and alkali to give a yellow precipitate of triiodomethane, CHI3.', b);
@@ -643,25 +747,25 @@
     /* inductive arrows */
     b += A('M92 116 Q 112 102 138 112', 'cs-acc', { c: ACC });
     b += T(74, 214, 'inductive release', { s: 11.5, f: MUTE });
-    b += A('M322 116 Q 344 100 366 112', 'cs-acc', { c: ACC });
-    b += A('M398 116 Q 376 100 354 112', 'cs-acc', { c: ACC });
-    b += A('M560 116 Q 578 100 598 112', 'cs-acc', { c: ACC });
-    b += A('M624 116 Q 606 100 586 112', 'cs-acc', { c: ACC });
-    /* energy ladder */
-    b += T(24, 262, 'Relative energy of the carbocation (lower = more stable)', { s: 13.5, w: '700' });
-    b += L(60, 356, 660, 356, { w: 1.4, o: 0.5 });
-    b += T(44, 360, 'E', { a: 'middle', s: 13, f: MUTE });
-    b += T(700, 342, 'reaction progress →', { a: 'end', s: 12, f: MUTE });
-    b += P('M70 300 C 140 300 170 336 230 340 C 280 344 300 340 340 336 C 380 330 400 300 420 292 C 460 278 470 252 520 238 C 570 224 590 214 650 210', { s: ACC, w: 2.4 });
-    b += C(150, 322, 4, { f: INK });
-    b += T(150, 308, '1°', { a: 'middle', s: 12, w: '700' });
-    b += C(300, 340, 4, { f: INK });
-    b += T(300, 326, '2°', { a: 'middle', s: 12, w: '700' });
-    b += C(452, 275, 4, { f: INK });
-    b += T(452, 261, '3°', { a: 'middle', s: 12, w: '700' });
-    b += T(80, 396, 'A more stable carbocation forms faster, so it is the one that leads to the major product (Markovnikov’s rule).', { s: 13 });
-    b += T(80, 416, 'Benzyl and allyl carbocations are also stabilised, by delocalisation of the positive charge over the ring / π system.', { s: 12.5, f: MUTE });
-    window.OCHEM.svg['carbocation-stability'] = wrap('carbocation-stability', 720, 428,
+    b += A('M324 115 Q 344 101 364 111', 'cs-acc', { c: ACC });
+    b += A('M400 115 Q 382 101 368 111', 'cs-acc', { c: ACC });
+    b += A('M552 115 Q 568 101 584 111', 'cs-acc', { c: ACC });
+    b += A('M632 115 Q 616 101 600 111', 'cs-acc', { c: ACC });
+    /* energy ladder: lower on the page = lower energy = more stable */
+    b += T(24, 254, 'Relative energy of the carbocation (lower = more stable)', { s: 13.5, w: '700' });
+    b += L(60, 420, 660, 420, { w: 1.4, o: 0.5 });
+    b += T(44, 424, 'E', { a: 'middle', s: 13, f: MUTE });
+    b += T(700, 442, 'reaction progress →', { a: 'end', s: 12, f: MUTE });
+    b += P('M80 282 C 112 284 128 288 160 292 C 210 300 262 322 310 334 C 362 347 414 372 462 382 C 530 394 590 400 650 403', { s: ACC, w: 2.4 });
+    b += C(160, 292, 4, { f: INK });
+    b += T(160, 278, '1°', { a: 'middle', s: 12, w: '700' });
+    b += C(310, 334, 4, { f: INK });
+    b += T(310, 320, '2°', { a: 'middle', s: 12, w: '700' });
+    b += C(462, 382, 4, { f: INK });
+    b += T(462, 368, '3°', { a: 'middle', s: 12, w: '700' });
+    b += T(80, 464, 'A more stable carbocation forms faster, so it is the one that leads to the major product (Markovnikov’s rule).', { s: 13 });
+    b += T(80, 484, 'Benzyl and allyl carbocations are also stabilised, by delocalisation of the positive charge over the ring / π system.', { s: 12.5, f: MUTE });
+    window.OCHEM.svg['carbocation-stability'] = wrap('carbocation-stability', 720, 496,
       'Carbocation stability: primary, secondary and tertiary carbocations, showing the positive inductive effect of alkyl groups and the energy order 3 > 2 > 1.', b);
   })();
 
@@ -678,17 +782,18 @@
     b += C(80, 178, 2.2, { f: ACC });
     b += C(87, 184, 2.2, { f: ACC });
     b += T(56, 166, 'nucleophile', { a: 'middle', s: 11.5, f: MUTE });
-    b += A('M84 194 Q 122 208 162 198', 'sn2-acc');
-    /* substrate */
-    b += T(180, 196, 'C', { a: 'middle', s: 20, w: '600' });
-    b += T(180, 146, 'H', { a: 'middle', s: 18, w: '600' });
-    b += L(180, 171, 180, 156);
-    b += T(128, 250, 'C₂H₅', { a: 'middle', s: 18, w: '600' });
-    b += hashWedge(172, 206, 148, 234, 6.5);
-    b += T(232, 250, 'CH₃', { a: 'middle', s: 18, w: '600' });
-    b += wedge(188, 206, 212, 234, 7.5);
-    b += L(190, 196, 236, 196);
-    b += T(258, 196, 'Br', { a: 'middle', s: 19, w: '600' });
+    b += A('M84 194 Q 122 208 166 197', 'sn2-acc');
+    /* substrate: CH₃CH₂ and CH₃ written with C next to the wedge */
+    var sC = lab(180, 196, 'C', { a: 'middle', s: 20, w: '600' });
+    var sH = lab(180, 146, 'H', { a: 'middle', s: 18, w: '600' });
+    var sEt = lab(124, 250, 'CH₃CH₂', { a: 'middle', s: 18, w: '600', at: 1 });
+    var sMe = lab(236, 250, 'CH₃', { a: 'middle', s: 18, w: '600' });
+    var sBr = lab(258, 196, 'Br', { a: 'middle', s: 19, w: '600' });
+    b += sC.svg + sH.svg + sEt.svg + sMe.svg + sBr.svg;
+    b += bond(sC, sH);
+    b += hashTo(r1(sC.x1 - 4), r1(sC.yB - 1), sEt, 6.5);
+    b += wedgeTo(r1(sC.x2 + 4), r1(sC.yB - 1), sMe, 7.5);
+    b += bond(sC, sBr);
     b += T(286, 180, 'δ⁻', { s: 12, f: ACC, w: '700' });
     b += T(180, 286, 'chiral carbon: H, C₂H₅, CH₃, Br', { a: 'middle', s: 12, f: MUTE });
     /* arrow from C-Br */
@@ -707,17 +812,18 @@
     b += T(450, 248, 'five groups, planar-ish', { a: 'middle', s: 11.5, f: MUTE });
     b += T(450, 266, 'partial bonds shown dashed', { a: 'middle', s: 11.5, f: MUTE });
     b += T(450, 292, 'peak = rate-determining step', { a: 'middle', s: 11.5, f: MUTE });
-    /* product */
+    /* product — inverted configuration: C₂H₅ now on a solid wedge, CH₃ hashed */
     b += RA(566, 196, 592, 196, 'sn2-ink');
-    b += T(680, 196, 'C', { a: 'middle', s: 20, w: '600' });
-    b += T(680, 146, 'H', { a: 'middle', s: 17, w: '600' });
-    b += L(680, 171, 680, 156);
-    b += T(620, 196, 'OH', { a: 'middle', s: 18, w: '600' });
-    b += L(638, 196, 666, 196);
-    b += T(632, 250, 'C₂H₅', { a: 'middle', s: 18, w: '600' });
-    b += wedge(672, 206, 648, 232, 7.5);
-    b += T(730, 250, 'CH₃', { a: 'middle', s: 18, w: '600' });
-    b += hashWedge(688, 206, 712, 232, 6.5);
+    var pC = lab(680, 196, 'C', { a: 'middle', s: 20, w: '600' });
+    var pH = lab(680, 146, 'H', { a: 'middle', s: 17, w: '600' });
+    var pEt = lab(624, 250, 'CH₃CH₂', { a: 'middle', s: 18, w: '600', at: 1 });
+    var pMe = lab(736, 250, 'CH₃', { a: 'middle', s: 18, w: '600' });
+    var pOH = lab(620, 196, 'OH', { a: 'middle', s: 18, w: '600' });
+    b += pC.svg + pH.svg + pEt.svg + pMe.svg + pOH.svg;
+    b += bond(pC, pH);
+    b += bond(pC, pOH);
+    b += wedgeTo(r1(pC.x1 - 4), r1(pC.yB - 1), pEt, 7.5);
+    b += hashTo(r1(pC.x2 + 4), r1(pC.yB - 1), pMe, 6.5);
     b += T(680, 286, 'configuration inverted', { a: 'middle', s: 12, f: ACC, w: '700' });
     b += T(680, 304, '(Walden inversion)', { a: 'middle', s: 11.5, f: MUTE });
     b += L(24, 352, 776, 352, { w: 1, o: 0.25 });
@@ -739,48 +845,50 @@
     b += R(18, 64, 330, 210, { so: 0.28 });
     b += T(32, 88, 'Step 1 — slow, rate-determining', { s: 13, w: '700', f: ACC });
     b += T(32, 106, 'heterolytic fission of C–Br', { s: 11.5, f: MUTE });
-    b += T(120, 168, 'C', { a: 'middle', s: 19, w: '600' });
-    b += T(120, 130, 'CH₃', { a: 'middle', s: 15, w: '600' });
-    b += L(120, 150, 120, 140);
-    b += T(76, 200, 'CH₃', { a: 'middle', s: 15, w: '600' });
-    b += L(108, 176, 92, 190);
-    b += T(166, 200, 'CH₃', { a: 'middle', s: 15, w: '600' });
-    b += L(132, 176, 148, 190);
-    b += T(186, 168, 'Br', { a: 'middle', s: 17, w: '600' });
-    b += L(134, 168, 172, 168);
-    b += A('M144 162 Q 166 146 176 156', 'sn1-acc');
-    b += T(210, 156, 'Br⁻', { a: 'middle', s: 15, w: '600', f: ACC });
+    /* 2-bromopropane: H₃C on the left so the bond meets carbon */
+    var s1C = lab(120, 168, 'C', { a: 'middle', s: 19, w: '600' });
+    var s1T = lab(120, 132, 'CH₃', { a: 'middle', s: 15, w: '600' });
+    var s1L = lab(74, 202, 'H₃C', { a: 'middle', s: 15, w: '600' });
+    var s1R = lab(166, 202, 'CH₃', { a: 'middle', s: 15, w: '600' });
+    var s1Br = lab(194, 168, 'Br', { a: 'middle', s: 17, w: '600' });
+    b += s1C.svg + s1T.svg + s1L.svg + s1R.svg + s1Br.svg;
+    b += bond(s1C, s1T) + bond(s1C, s1L) + bond(s1C, s1R) + bond(s1C, s1Br);
+    b += A('M150 155 Q 180 138 220 148', 'sn1-acc');
+    b += T(240, 152, 'Br⁻', { a: 'middle', s: 15, w: '600', f: ACC });
     b += RA(238, 236, 282, 236, 'sn1-ink');
     b += T(268, 222, 'slow', { a: 'middle', s: 11, f: MUTE });
     /* carbocation */
-    b += T(410, 168, 'C', { a: 'middle', s: 19, w: '600' });
-    b += T(410, 132, 'CH₃', { a: 'middle', s: 15, w: '600' });
-    b += L(410, 149, 410, 137);
-    b += T(368, 200, 'CH₃', { a: 'middle', s: 15, w: '600' });
-    b += L(398, 176, 382, 190);
-    b += T(452, 200, 'CH₃', { a: 'middle', s: 15, w: '600' });
-    b += L(422, 176, 438, 190);
-    b += T(430, 148, '+', { s: 15, f: ACC, w: '700' });
+    var c2C = lab(410, 168, 'C', { a: 'middle', s: 19, w: '600' });
+    var c2T = lab(410, 132, 'CH₃', { a: 'middle', s: 15, w: '600' });
+    var c2L = lab(368, 202, 'H₃C', { a: 'middle', s: 15, w: '600' });
+    var c2R = lab(454, 202, 'CH₃', { a: 'middle', s: 15, w: '600' });
+    b += c2C.svg + c2T.svg + c2L.svg + c2R.svg;
+    b += bond(c2C, c2T) + bond(c2C, c2L) + bond(c2C, c2R);
+    b += T(r1(c2C.x2 + 8), r1(c2C.yT + 3), '+', { s: 15, f: ACC, w: '700' });
     b += T(442, 232, 'planar, sp² — empty p orbital', { a: 'middle', s: 11.5, f: MUTE });
     b += T(442, 250, 'the groups are 120° apart', { a: 'middle', s: 11.5, f: MUTE });
     /* step 2 */
     b += R(18, 288, 704, 178, { so: 0.28 });
     b += T(32, 312, 'Step 2 — fast: the nucleophile attacks from either face', { s: 13, w: '700', f: ACC });
     /* two faces */
-    b += T(150, 366, 'C', { a: 'middle', s: 17, w: '600' });
-    b += T(150, 344, 'CH₃', { a: 'middle', s: 13, w: '600' });
-    b += T(120, 390, 'CH₃', { a: 'middle', s: 13, w: '600' });
-    b += T(180, 390, 'CH₃', { a: 'middle', s: 13, w: '600' });
-    b += T(100, 352, 'OH', { a: 'middle', s: 14, w: '600' });
-    b += A('M108 356 Q 132 362 142 364', 'sn1-acc');
-    b += T(150, 412, 'attack from one face', { a: 'middle', s: 11, f: MUTE });
-    b += T(400, 366, 'C', { a: 'middle', s: 17, w: '600' });
-    b += T(400, 344, 'CH₃', { a: 'middle', s: 13, w: '600' });
-    b += T(370, 390, 'CH₃', { a: 'middle', s: 13, w: '600' });
-    b += T(430, 390, 'CH₃', { a: 'middle', s: 13, w: '600' });
-    b += T(400, 424, 'OH', { a: 'middle', s: 14, w: '600' });
-    b += A('M400 408 Q 400 396 400 384', 'sn1-acc');
-    b += T(400, 446, 'attack from the other face', { a: 'middle', s: 11, f: MUTE });
+    var f1C = lab(150, 368, 'C', { a: 'middle', s: 17, w: '600' });
+    var f1T = lab(150, 340, 'CH₃', { a: 'middle', s: 13, w: '600' });
+    var f1L = lab(110, 392, 'H₃C', { a: 'middle', s: 13, w: '600' });
+    var f1R = lab(190, 392, 'CH₃', { a: 'middle', s: 13, w: '600' });
+    b += f1C.svg + f1T.svg + f1L.svg + f1R.svg;
+    b += bond(f1C, f1T) + bond(f1C, f1L) + bond(f1C, f1R);
+    b += T(76, 350, 'OH', { a: 'middle', s: 14, w: '600' });
+    b += A('M90 356 Q 112 360 130 364', 'sn1-acc');
+    b += T(150, 414, 'attack from one face', { a: 'middle', s: 11, f: MUTE });
+    var f2C = lab(400, 368, 'C', { a: 'middle', s: 17, w: '600' });
+    var f2T = lab(400, 340, 'CH₃', { a: 'middle', s: 13, w: '600' });
+    var f2L = lab(360, 392, 'H₃C', { a: 'middle', s: 13, w: '600' });
+    var f2R = lab(440, 392, 'CH₃', { a: 'middle', s: 13, w: '600' });
+    b += f2C.svg + f2T.svg + f2L.svg + f2R.svg;
+    b += bond(f2C, f2T) + bond(f2C, f2L) + bond(f2C, f2R);
+    b += T(400, 428, 'OH', { a: 'middle', s: 14, w: '600' });
+    b += A('M400 412 Q 400 398 400 380', 'sn1-acc');
+    b += T(400, 450, 'attack from the other face', { a: 'middle', s: 11, f: MUTE });
     b += T(606, 360, 'CH₃CH(OH)CH₃', { a: 'middle', s: 15, w: '600' });
     b += T(606, 382, '2 enantiomers, equal in amount', { a: 'middle', s: 11.5, f: MUTE });
     b += T(606, 400, '= racemic mixture → no optical activity', { a: 'middle', s: 11.5, f: ACC, w: '700' });
@@ -805,39 +913,34 @@
     b += T(80, 148, 'HO⁻', { a: 'middle', s: 22, w: '600' });
     b += C(98, 138, 2.4, { f: ACC });
     b += C(103, 144, 2.4, { f: ACC });
-    b += A('M108 160 Q 66 196 122 226', 'el-acc');
+    b += A('M108 160 Q 60 190 102 214', 'el-acc');
     b += T(60, 200, 'base', { a: 'middle', s: 12, f: MUTE });
     b += T(60, 216, 'attacks H', { a: 'middle', s: 12, f: MUTE });
-    /* H above */
-    b += T(136, 232, 'H', { a: 'middle', s: 19, w: '600' });
-    b += L(138, 240, 158, 258, { w: 2 });
-    /* bromoethane skeleton: C2 (CH2Br) right, C1 (CH3) left */
-    b += T(100, 272, 'CH₃', { a: 'middle', s: 19, w: '600' });
-    b += T(180, 272, 'CH₂', { a: 'middle', s: 19, w: '600' });
-    b += L(122, 264, 158, 264, { w: 2.2 });
-    b += T(252, 272, 'Br', { a: 'middle', s: 19, w: '600' });
-    b += L(202, 264, 234, 264, { w: 2.2 });
-    b += T(160, 296, 'β-carbon', { a: 'middle', s: 11.5, f: ACC, w: '700' });
-    b += T(252, 296, 'α-carbon', { a: 'middle', s: 11.5, f: MUTE });
+    /* H attached to the β-carbon (the CH₃), Br on the α-carbon (CH₂) */
+    var elH = lab(113, 230, 'H', { a: 'middle', s: 19, w: '600' });
+    var elC1 = lab(100, 272, 'H₃C', { a: 'middle', s: 19, w: '600' });
+    var elC2 = lab(180, 272, 'CH₂', { a: 'middle', s: 19, w: '600' });
+    var elBr = lab(252, 272, 'Br', { a: 'middle', s: 19, w: '600' });
+    b += elH.svg + elC1.svg + elC2.svg + elBr.svg;
+    b += bond(elH, elC1) + bond(elC1, elC2) + bond(elC2, elBr);
+    b += T(100, 296, 'β-carbon', { a: 'middle', s: 11.5, f: ACC, w: '700' });
+    b += T(180, 296, 'α-carbon', { a: 'middle', s: 11.5, f: MUTE });
     /* H and Br labelled partial charges */
-    b += T(112, 246, 'δ⁺', { s: 11.5, f: ACC, w: '700' });
+    b += T(136, 240, 'δ⁺', { s: 11.5, f: ACC, w: '700' });
     b += T(268, 246, 'δ⁻', { s: 11.5, f: ACC, w: '700' });
-    /* arrows: C-H electrons form pi bond, C-Br to Br */
-    b += A('M146 256 Q 176 234 200 250', 'el-grn', { c: GREEN });
+    /* arrows: C-H electrons form the pi bond, C-Br electrons go to Br */
+    b += A('M120 246 Q 150 234 146 258', 'el-grn', { c: GREEN });
     b += T(300, 232, 'electrons from the C–H bond', { s: 11.5, f: MUTE });
     b += T(300, 248, 'swing in to form the π bond', { s: 11.5, f: MUTE });
-    b += A('M238 258 Q 272 240 282 256', 'el-acc');
+    b += A('M212 258 Q 228 240 244 256', 'el-acc');
     /* product */
-    b += RA(66, 336, 112, 336, 'el-ink');
-    b += T(156, 326, 'CH₂', { a: 'middle', s: 18, w: '600' });
-    b += T(214, 326, 'CH₂', { a: 'middle', s: 18, w: '600' });
-    b += L(176, 318, 194, 318);
-    b += L(176, 326, 194, 326, { w: 2 });
-    b += T(185, 352, 'ethene', { a: 'middle', s: 13, f: ACC, w: '700' });
-    b += T(300, 326, '+', { a: 'middle', s: 19 });
-    b += T(356, 326, 'H₂O', { a: 'middle', s: 19, w: '600' });
-    b += T(300, 302, '+', { a: 'middle', s: 19 });
-    b += T(356, 302, 'Br⁻', { a: 'middle', s: 19, w: '600' });
+    b += RA(60, 322, 110, 322, 'el-ink');
+    b += T(182, 330, 'CH₂=CH₂', { a: 'middle', s: 19, w: '600' });
+    b += T(242, 330, '+', { a: 'middle', s: 19 });
+    b += T(288, 330, 'H₂O', { a: 'middle', s: 19, w: '600' });
+    b += T(338, 330, '+', { a: 'middle', s: 19 });
+    b += T(384, 330, 'Br⁻', { a: 'middle', s: 19, w: '600' });
+    b += T(182, 350, 'ethene', { a: 'middle', s: 13, f: ACC, w: '700' });
     b += L(24, 372, 606, 372, { w: 1, o: 0.25 });
     b += T(24, 392, 'The C–H bond breaks and the C–Br bond breaks at the same time — a concerted, one-step mechanism.', { s: 13 });
     b += T(24, 412, 'Water is a product: H from the β-carbon and the leaving group combine with the base’s proton.', { s: 13, f: MUTE });
@@ -858,41 +961,38 @@
     b += R(18, 70, 404, 190, { so: 0.28 });
     b += T(34, 94, 'Step 1 — CN⁻ attacks the δ⁺ carbon', { s: 14, w: '700', f: ACC });
     /* ethanal */
-    b += T(170, 180, 'C', { a: 'middle', s: 20, w: '600' });
-    b += T(170, 124, 'O', { a: 'middle', s: 19, w: '600' });
-    b += L(165, 156, 165, 136, { w: 2 });
-    b += L(174, 156, 174, 136, { w: 2 });
-    b += T(100, 172, 'CH₃', { a: 'middle', s: 19, w: '600' });
-    b += L(156, 178, 124, 172, { w: 2 });
-    b += T(232, 176, 'H', { a: 'middle', s: 18, w: '600' });
-    b += L(182, 178, 220, 172, { w: 2 });
+    var hyO = lab(170, 124, 'O', { a: 'middle', s: 19, w: '600' });
+    var hyC = lab(170, 180, 'C', { a: 'middle', s: 20, w: '600' });
+    var hyMe = lab(100, 172, 'H₃C', { a: 'middle', s: 19, w: '600' });
+    var hyH = lab(232, 176, 'H', { a: 'middle', s: 18, w: '600' });
+    b += hyO.svg + hyC.svg + hyMe.svg + hyH.svg;
+    b += doubleBond(hyO, hyC, 4, { w: 2 });
+    b += bond(hyC, hyMe, { w: 2 });
+    b += bond(hyC, hyH, { w: 2 });
     b += T(170, 206, 'δ⁺', { a: 'middle', s: 12, f: ACC, w: '700' });
     b += T(200, 112, 'δ⁻', { a: 'middle', s: 12, f: ACC, w: '700' });
     /* CN- */
-    b += T(340, 190, 'C', { a: 'middle', s: 19, w: '600' });
-    b += T(390, 190, 'N⁻', { a: 'middle', s: 19, w: '600' });
-    b += L(348, 184, 374, 184, { w: 1.8 });
-    b += L(348, 190, 374, 190, { w: 1.8 });
-    b += L(348, 196, 374, 196, { w: 1.8 });
-    b += C(330, 170, 2.3, { f: ACC });
-    b += C(336, 176, 2.3, { f: ACC });
-    b += A('M326 194 Q 262 208 196 192', 'hcn-acc');
+    var cyC = lab(340, 190, 'C', { a: 'middle', s: 19, w: '600' });
+    var cyN = lab(392, 190, 'N⁻', { a: 'middle', s: 19, w: '600' });
+    b += cyC.svg + cyN.svg;
+    b += tripleBond(cyC, cyN, 3.6, { w: 1.8 });
+    b += C(r1(cyC.x1 - 4), r1(cyC.yT - 4), 2.3, { f: ACC });
+    b += C(r1(cyC.x1 + 1), r1(cyC.yT + 2), 2.3, { f: ACC });
+    b += A('M' + r1(cyC.x1 - 2) + ' 194 Q 262 208 190 190', 'hcn-acc');
     b += T(300, 226, 'lone pair on carbon', { a: 'middle', s: 11.5, f: MUTE });
     /* arrow from C=O pi bond to O */
-    b += A('M180 150 Q 198 140 194 128', 'hcn-acc');
+    b += A('M' + r1(hyO.x2 + 4) + ' ' + r1(hyO.yB + 20) + ' Q ' + r1(hyO.x2 + 22) + ' ' + r1(hyO.yB + 10) + ' ' + r1(hyO.x2 + 8) + ' ' + r1(hyO.yB + 3), 'hcn-acc');
     b += T(240, 132, 'π electrons go to O', { s: 11.5, f: MUTE });
     /* intermediate */
     b += R(438, 70, 284, 190, { so: 0.28 });
     b += T(454, 94, 'Step 2 — the alkoxide is protonated', { s: 13.5, w: '700', f: ACC });
-    b += T(540, 120, 'O⁻', { a: 'middle', s: 18, w: '600' });
-    b += L(540, 144, 540, 132, { w: 1.8 });
-    b += T(540, 170, 'C', { a: 'middle', s: 19, w: '600' });
-    b += T(480, 190, 'CH₃', { a: 'middle', s: 18, w: '600' });
-    b += L(528, 178, 504, 186, { w: 2 });
-    b += T(600, 170, 'CN', { a: 'middle', s: 17, w: '600' });
-    b += L(550, 170, 584, 170, { w: 2 });
-    b += T(540, 206, 'H', { a: 'middle', s: 16, w: '600' });
-    b += L(540, 178, 540, 192, { w: 2 });
+    var inO = lab(540, 120, 'O⁻', { a: 'middle', s: 18, w: '600' });
+    var inC = lab(540, 170, 'C', { a: 'middle', s: 19, w: '600' });
+    var inMe = lab(480, 190, 'H₃C', { a: 'middle', s: 18, w: '600' });
+    var inCN = lab(600, 170, 'CN', { a: 'middle', s: 17, w: '600' });
+    var inH = lab(540, 206, 'H', { a: 'middle', s: 16, w: '600' });
+    b += inO.svg + inC.svg + inMe.svg + inCN.svg + inH.svg;
+    b += bond(inO, inC, { w: 1.8 }) + bond(inC, inMe, { w: 2 }) + bond(inC, inCN, { w: 2 }) + bond(inC, inH, { w: 2 });
     b += A('M620 118 Q 592 118 566 118', 'hcn-acc');
     b += T(628, 120, 'H⁺ from HCN', { s: 11.5, f: MUTE });
     b += T(540, 234, 'alkoxide intermediate', { a: 'middle', s: 11, f: MUTE });
@@ -970,33 +1070,36 @@
     b += T(24, 30, 'Optical isomerism — a chiral carbon has four different groups', { s: 15, f: ACC, w: '700' });
     b += T(24, 52, 'The two isomers are non-superimposable mirror images and rotate plane-polarised light in opposite directions.', { s: 13.5, f: MUTE });
     /* left: chiral carbon */
-    b += T(190, 178, 'C', { a: 'middle', s: 20, w: '600' });
-    b += T(190, 122, 'H', { a: 'middle', s: 18, w: '600' });
-    b += L(190, 160, 190, 136);
-    b += T(96, 200, 'CH₃', { a: 'middle', s: 17, w: '600' });
-    b += L(176, 172, 142, 184);
-    b += T(190, 240, 'OH', { a: 'middle', s: 17, w: '600' });
-    b += hashWedge(184, 188, 184, 220, 6);
-    b += T(284, 200, 'C₂H₅', { a: 'middle', s: 17, w: '600' });
-    b += wedge(200, 174, 242, 186, 7);
+    var oC = lab(190, 178, 'C', { a: 'middle', s: 20, w: '600' });
+    var oH = lab(190, 122, 'H', { a: 'middle', s: 18, w: '600' });
+    var oMeL = lab(96, 200, 'H₃C', { a: 'middle', s: 17, w: '600' });
+    var oOH = lab(190, 240, 'OH', { a: 'middle', s: 17, w: '600' });
+    var oEtR = lab(288, 200, 'C₂H₅', { a: 'middle', s: 17, w: '600' });
+    b += oC.svg + oH.svg + oMeL.svg + oOH.svg + oEtR.svg;
+    b += bond(oC, oH);
+    b += bond(oC, oMeL);
+    b += hashTo(r1(oC.ax - 4), r1(oC.yB + 3), oOH, 6);
+    b += wedgeTo(r1(oC.x2 + 3), r1(oC.cy - 1), oEtR, 7);
     b += T(190, 88, 'four different groups', { a: 'middle', s: 11.5, f: ACC, w: '700' });
     b += T(190, 288, 'starred carbon = stereocentre', { a: 'middle', s: 12, f: MUTE });
     b += T(190, 306, '(chiral centre)', { a: 'middle', s: 12, f: MUTE });
     /* mirror plane */
     b += L(340, 100, 340, 320, { d: '6 5', w: 1.6, o: 0.6 });
     b += T(340, 336, 'plane mirror', { a: 'middle', s: 11.5, f: MUTE });
-    /* right: mirror image */
-    b += T(490, 178, 'C', { a: 'middle', s: 20, w: '600' });
-    b += T(490, 122, 'H', { a: 'middle', s: 18, w: '600' });
-    b += L(490, 160, 490, 136);
-    b += T(584, 200, 'CH₃', { a: 'middle', s: 17, w: '600' });
-    b += L(504, 172, 538, 184);
-    b += T(490, 240, 'OH', { a: 'middle', s: 17, w: '600' });
-    b += wedge(496, 188, 496, 220, 6.5);
-    b += T(396, 200, 'C₂H₅', { a: 'middle', s: 17, w: '600' });
-    b += hashWedge(480, 174, 438, 186, 8);
+    /* right: mirror image — CH₃CH₂ on the left (C next to the bond), CH₃ on the right */
+    var mC = lab(490, 178, 'C', { a: 'middle', s: 20, w: '600' });
+    var mH = lab(490, 122, 'H', { a: 'middle', s: 18, w: '600' });
+    var mEtL = lab(400, 200, 'CH₃CH₂', { a: 'middle', s: 17, w: '600', at: 1 });
+    var mOH = lab(490, 240, 'OH', { a: 'middle', s: 17, w: '600' });
+    var mMeR = lab(584, 200, 'CH₃', { a: 'middle', s: 17, w: '600' });
+    b += mC.svg + mH.svg + mEtL.svg + mOH.svg + mMeR.svg;
+    b += bond(mC, mH);
+    b += bond(mC, mMeR);
+    /* true reflection in the vertical plane: wedge stays wedge, hash stays hash, groups swap sides */
+    b += hashTo(r1(mC.ax + 4), r1(mC.yB + 3), mOH, 6.5);
+    b += wedgeTo(r1(mC.x1 - 3), r1(mC.cy - 1), mEtL, 8);
     b += T(490, 288, 'mirror image = the other enantiomer', { a: 'middle', s: 12, f: MUTE });
-    b += T(490, 306, 'H above; CH₃ and C₂H₅ swapped', { a: 'middle', s: 11.5, f: MUTE });
+    b += T(490, 306, 'H above; CH₃ and C₂H₅ have swapped sides', { a: 'middle', s: 11.5, f: MUTE });
     /* rotation note */
     b += R(18, 348, 724, 104, { so: 0.28 });
     b += T(34, 372, 'They rotate the plane of plane-polarised light in opposite directions', { s: 13, w: '700', f: ACC });
@@ -1022,25 +1125,23 @@
   (function () {
     var b = '';
     b += T(24, 28, 'Stereoisomerism about C=C — restricted rotation gives cis and trans forms', { s: 15, f: ACC, w: '700' });
-    b += T(24, 50, 'The π bond locks the carbons: they cannot rotate without breaking the σ and π bonds.', { s: 13.5, f: MUTE });
+    b += T(24, 50, 'The π bond locks the carbons in place: rotating about C=C would break the π bond.', { s: 13.5, f: MUTE });
     /* one but-2-ene skeleton, true sp² geometry: each carbon has two bonds at
        120° to the C=C axis. cx is the midpoint of the C=C bond. */
     function ene(cx, isTrans) {
       var s = '';
-      s += T(cx - 32, 160, 'C', { a: 'middle', s: 19, w: '600' });
-      s += T(cx + 32, 160, 'C', { a: 'middle', s: 19, w: '600' });
-      s += L(cx - 19, 155, cx + 19, 155, { w: 2 });
-      s += L(cx - 19, 165, cx + 19, 165, { w: 2 });
-      var ul = isTrans ? 'H' : 'CH₃', dl = isTrans ? 'CH₃' : 'H';
-      var ur = isTrans ? 'CH₃' : 'H', dr = isTrans ? 'H' : 'CH₃';
-      s += T(cx - 62, 116, ul, { a: 'middle', s: 18, w: '600' });
-      s += T(cx - 62, 208, dl, { a: 'middle', s: 18, w: '600' });
-      s += T(cx + 62, 116, ur, { a: 'middle', s: 18, w: '600' });
-      s += T(cx + 62, 208, dr, { a: 'middle', s: 18, w: '600' });
-      s += L(cx - 41.6, 145.9, cx - 53.6, 128.3);
-      s += L(cx - 41, 174.4, cx - 53, 192);
-      s += L(cx + 41.6, 145.9, cx + 53.6, 128.3);
-      s += L(cx + 41, 174.4, cx + 53, 192);
+      var cl = lab(cx - 32, 160, 'C', { a: 'middle', s: 19, w: '600' });
+      var cr = lab(cx + 32, 160, 'C', { a: 'middle', s: 19, w: '600' });
+      s += cl.svg + cr.svg;
+      s += doubleBond(cl, cr, 3.2, { w: 2 });
+      var ul = isTrans ? 'H' : 'H₃C', dl = isTrans ? 'H₃C' : 'H';   /* left groups: C faces the bond */
+      var ur = 'CH₃', dr = 'H';   /* right top is always CH₃: cis = both CH₃ above, trans = one above one below */
+      var gUL = lab(cx - 72, 116, ul, { a: 'middle', s: 18, w: '600' });
+      var gDL = lab(cx - 72, 208, dl, { a: 'middle', s: 18, w: '600' });
+      var gUR = lab(cx + 72, 116, ur, { a: 'middle', s: 18, w: '600' });
+      var gDR = lab(cx + 72, 208, dr, { a: 'middle', s: 18, w: '600' });
+      s += gUL.svg + gDL.svg + gUR.svg + gDR.svg;
+      s += bond(cl, gUL) + bond(cl, gDL) + bond(cr, gUR) + bond(cr, gDR);
       return s;
     }
     b += T(190, 78, 'cis-but-2-ene', { a: 'middle', s: 14, w: '700', f: ACC });
@@ -1068,30 +1169,28 @@
     b += T(24, 28, 'σ and π bonding in ethene — sp² hybridisation, planar 120° geometry', { s: 15, f: ACC, w: '700' });
     b += T(24, 50, 'Each carbon uses three sp² orbitals for the σ framework and keeps one unhybridised p orbital for the π bond.', { s: 13.5, f: MUTE });
     /* skeleton */
-    b += T(210, 262, 'C', { a: 'middle', s: 20, w: '600' });
-    b += T(370, 262, 'C', { a: 'middle', s: 20, w: '600' });
-    b += L(224, 262, 356, 262, { w: 2.4 });
-    b += T(100, 262, 'H', { a: 'middle', s: 18, w: '600' });
-    b += L(110, 262, 198, 262, { w: 2 });
-    b += T(480, 262, 'H', { a: 'middle', s: 18, w: '600' });
-    b += L(384, 262, 470, 262, { w: 2 });
-    b += T(210, 190, 'H', { a: 'middle', s: 18, w: '600' });
-    b += L(210, 244, 210, 205, { w: 2 });
-    b += T(370, 190, 'H', { a: 'middle', s: 18, w: '600' });
-    b += L(370, 244, 370, 205, { w: 2 });
-    b += T(210, 336, 'H', { a: 'middle', s: 18, w: '600' });
-    b += L(210, 278, 210, 318, { w: 2 });
-    b += T(370, 336, 'H', { a: 'middle', s: 18, w: '600' });
-    b += L(370, 278, 370, 318, { w: 2 });
+    var spC1 = lab(210, 262, 'C', { a: 'middle', s: 20, w: '600' });
+    var spC2 = lab(370, 262, 'C', { a: 'middle', s: 20, w: '600' });
+    var spHL = lab(100, 262, 'H', { a: 'middle', s: 18, w: '600' });
+    var spHR = lab(480, 262, 'H', { a: 'middle', s: 18, w: '600' });
+    var spHT1 = lab(210, 190, 'H', { a: 'middle', s: 18, w: '600' });
+    var spHT2 = lab(370, 190, 'H', { a: 'middle', s: 18, w: '600' });
+    var spHB1 = lab(210, 336, 'H', { a: 'middle', s: 18, w: '600' });
+    var spHB2 = lab(370, 336, 'H', { a: 'middle', s: 18, w: '600' });
+    b += spC1.svg + spC2.svg + spHL.svg + spHR.svg + spHT1.svg + spHT2.svg + spHB1.svg + spHB2.svg;
+    b += bond(spC1, spC2, { w: 2.4 });
+    b += bond(spC1, spHL, { w: 2 }) + bond(spC2, spHR, { w: 2 });
+    b += bond(spC1, spHT1, { w: 2 }) + bond(spC2, spHT2, { w: 2 });
+    b += bond(spC1, spHB1, { w: 2 }) + bond(spC2, spHB2, { w: 2 });
     /* angle arcs */
     b += T(290, 231, '120°', { a: 'middle', s: 11.5, f: ACC, w: '700' });
     b += T(290, 292, '120°', { a: 'middle', s: 11.5, f: ACC, w: '700' });
     b += T(154, 250, 'σ', { a: 'middle', s: 12, w: '700' });
     b += T(428, 250, 'σ', { a: 'middle', s: 12, w: '700' });
     b += T(196, 220, 'σ', { a: 'end', s: 12, w: '700' });
-    b += T(196, 330, 'σ', { a: 'end', s: 12, w: '700' });
+    b += T(196, 300, 'σ', { a: 'end', s: 12, w: '700' });
     b += T(384, 220, 'σ', { a: 'end', s: 12, w: '700' });
-    b += T(384, 330, 'σ', { a: 'end', s: 12, w: '700' });
+    b += T(384, 300, 'σ', { a: 'end', s: 12, w: '700' });
     b += T(248, 252, 'σ', { a: 'middle', s: 12, w: '700' });
     /* p orbitals above and below */
     b += '<ellipse cx="210" cy="110" rx="4" ry="44" fill="' + ACC + '" fill-opacity="0.18" stroke="' + ACC + '" stroke-width="1.6"/>';
@@ -1108,7 +1207,7 @@
     b += T(24, 526, 'π bond: sideways overlap of the two p orbitals. It is weaker and electron-rich — this is why alkenes attract electrophiles.', { s: 13, f: MUTE });
     b += T(24, 546, 'Planarity comes from sp² hybridisation: all six atoms of ethene lie in one plane with ~120° bond angles.', { s: 12.5, f: MUTE });
     b += T(672, 262, 'C=C', { a: 'middle', s: 18, w: '600' });
-    b += T(672, 284, '150 pm', { a: 'middle', s: 11.5, f: MUTE });
+    b += T(672, 284, '134 pm', { a: 'middle', s: 11.5, f: MUTE });
     window.OCHEM.svg['sigma-pi-bond'] = wrap('sigma-pi-bond', 740, 560,
       'Sigma and pi bonding in ethene: each sp2 carbon keeps one unhybridised p orbital, and sideways overlap of these p orbitals forms the pi bond above and below the planar sigma framework; bond angles are about 120 degrees.', b);
   })();
@@ -1136,19 +1235,20 @@
     b += T(548, 118, 'ammonium bromide', { a: 'middle', s: 11, f: MUTE });
     /* mechanism step 1 */
     b += T(24, 172, 'Step 1 — lone pair on N attacks the δ⁺ carbon', { s: 14, w: '700', f: ACC });
-    b += T(74, 244, 'NH₃', { a: 'middle', s: 19, w: '600' });
-    b += C(92, 232, 2.3, { f: ACC });
-    b += C(97, 238, 2.3, { f: ACC });
-    b += A('M98 242 Q 156 226 214 250', 'am-acc');
-    /* bromoethane */
-    b += T(258, 268, 'CH₃', { a: 'middle', s: 18, w: '600' });
-    b += T(330, 268, 'CH₂', { a: 'middle', s: 18, w: '600' });
-    b += L(280, 262, 308, 262);
-    b += T(330, 240, 'δ⁺', { a: 'middle', s: 11.5, f: ACC, w: '700' });
-    b += T(400, 268, 'Br', { a: 'middle', s: 18, w: '600' });
-    b += L(350, 262, 382, 262);
-    b += T(400, 288, 'δ⁻', { a: 'middle', s: 11.5, f: ACC, w: '700' });
-    b += A('M372 253 Q 400 222 428 234', 'am-acc');
+    var amN = lab(74, 244, 'NH₃', { a: 'middle', s: 19, w: '600' });
+    b += amN.svg;
+    b += C(r1(amN.x2 + 2), r1(amN.yT + 2), 2.3, { f: ACC });
+    b += C(r1(amN.x2 + 7), r1(amN.yT + 8), 2.3, { f: ACC });
+    b += A('M' + r1(amN.x2 + 8) + ' ' + r1(amN.yT + 10) + ' Q 190 218 300 250', 'am-acc');
+    /* bromoethane: H₃C on the left so the bond meets carbon */
+    var amC1 = lab(258, 268, 'H₃C', { a: 'middle', s: 18, w: '600' });
+    var amC2 = lab(330, 268, 'CH₂', { a: 'middle', s: 18, w: '600' });
+    var amBr = lab(400, 268, 'Br', { a: 'middle', s: 18, w: '600' });
+    b += amC1.svg + amC2.svg + amBr.svg;
+    b += bond(amC1, amC2) + bond(amC2, amBr);
+    b += T(330, 242, 'δ⁺', { a: 'middle', s: 11.5, f: ACC, w: '700' });
+    b += T(400, 290, 'δ⁻', { a: 'middle', s: 11.5, f: ACC, w: '700' });
+    b += A('M372 254 Q 400 220 432 236', 'am-acc');
     b += T(452, 244, 'Br⁻', { a: 'middle', s: 18, w: '600' });
     b += T(300, 312, 'SN2: the C–Br bond breaks as the new C–N bond forms', { s: 12, f: MUTE });
     /* step 2 */
@@ -1156,8 +1256,11 @@
     b += T(96, 396, 'CH₃CH₂NH₃⁺', { a: 'middle', s: 18, w: '600' });
     b += T(96, 416, 'ethylammonium ion', { a: 'middle', s: 11, f: MUTE });
     b += T(212, 396, '+', { a: 'middle', s: 17 });
-    b += T(266, 396, 'NH₃', { a: 'middle', s: 18, w: '600' });
-    b += A('M266 404 Q 300 430 340 414', 'am-acc');
+    var amN2 = lab(266, 396, 'NH₃', { a: 'middle', s: 18, w: '600' });
+    b += amN2.svg;
+    b += C(r1(amN2.x1 - 6), r1(amN2.yT + 2), 2.3, { f: ACC });
+    b += C(r1(amN2.x1 - 1), r1(amN2.yT + 8), 2.3, { f: ACC });
+    b += A('M' + r1(amN2.x1 - 6) + ' ' + r1(amN2.yT + 10) + ' Q 208 430 160 404', 'am-acc');
     b += RA(364, 400, 404, 400, 'am-ink');
     b += T(486, 396, 'CH₃CH₂NH₂', { a: 'middle', s: 18, w: '600' });
     b += T(486, 416, 'ethylamine (primary amine)', { a: 'middle', s: 11, f: MUTE });

@@ -1,8 +1,7 @@
-/* chapter-09-nitriles.js — CIE 9701 AS Organic Chemistry revision notes
- * Chapter 9: Nitriles, hydroxynitriles and primary amines (Topics 19.1 and 19.2)
- * Plain script. Pushes one chapter onto window.OCHEM.chapters.
- * Reagents, conditions and observations are given for every reaction.
- */
+/* ==========================================================================
+   CIE 9701 · AS Organic Chemistry — Supplement: Nitriles, Hydroxynitriles and Amines
+   Plain script: pushes one chapter object onto window.OCHEM.chapters.
+   ========================================================================== */
 (function () {
   'use strict';
 
@@ -10,29 +9,35 @@
   window.OCHEM.chapters = window.OCHEM.chapters || [];
 
   window.OCHEM.chapters.push({
-    id: 'nitriles',
-    number: 9,
-    title: 'Nitriles, Hydroxynitriles and Amines',
-    sections: [
-
-      /* ------------------------------------------------------------------ */
-      {
-        id: 'nitrile-group-and-naming',
-        title: 'The nitrile group, naming and physical properties',
-        html: `
+    id: "nitriles",
+    number: "S",
+    supplement: true,
+    title: "Nitriles, Hydroxynitriles and Amines",
+    overviews: [
+`
 <p class="note"><strong>Topics 19.1 and 19.2 coverage.</strong> This chapter covers every AS learning outcome for nitrogen compounds: making primary amines from halogenoalkanes and ammonia (19.1.1), making nitriles from halogenoalkanes and cyanide ions (19.2.1), making hydroxynitriles from aldehydes and ketones (19.2.2), and the hydrolysis of nitriles to carboxylic acids by dilute acid or dilute alkali followed by acidification (19.2.3).</p>
 
 <p>A <span class="term">nitrile</span> contains the <span class="chem">&ndash;C&equiv;N</span> group: a carbon atom triply bonded to nitrogen and singly bonded to the rest of the molecule. Because the nitrogen is more electronegative than carbon, the <span class="chem">C&equiv;N</span> bond is strongly polar, <span class="chem">C<sup>&delta;+</sup>&equiv;N<sup>&delta;&minus;</sup></span>. The nitrile carbon is electron-deficient, so it is attacked by nucleophiles such as water and hydroxide &mdash; that is why nitriles can be hydrolysed. The three atoms in the <span class="chem">R&ndash;C&equiv;N</span> unit lie in a straight line: the group is linear at the nitrile carbon.</p>
-
-<h4>Naming nitriles</h4>
+`
+    ],
+    sections: [
+      {
+        id: "nitrile-group",
+        title: "Naming nitriles",
+        html: `
 <ul>
   <li>The suffix is <span class="chem">-nitrile</span>, and the name includes <strong>the nitrile carbon as C1</strong> of the chain. Ethanenitrile is <span class="chem">CH<sub>3</sub>CN</span>: the nitrile carbon plus the methyl carbon makes a two-carbon chain.</li>
   <li>Count the total number of carbons including the nitrile carbon: propanenitrile is <span class="chem">CH<sub>3</sub>CH<sub>2</sub>CN</span>, butanenitrile is <span class="chem">CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CN</span>.</li>
   <li>No position number is needed for a simple nitrile, because the nitrile carbon can only be at the end of a chain: it has a single bond to just one other carbon. Branched chains are still possible &mdash; 2-methylpropanenitrile is <span class="chem">(CH<sub>3</sub>)<sub>2</sub>CHCN</span> &mdash; but the <span class="chem">&ndash;C&equiv;N</span> group itself is always terminal.</li>
   <li>Hydroxynitriles (cyanohydrins) carry both <span class="chem">&ndash;OH</span> and <span class="chem">&ndash;CN</span> on the same carbon: name the chain as a nitrile and add <em>hydroxy</em> with its position, e.g. <span class="chem">CH<sub>3</sub>CH(OH)CN</span> is 2-hydroxypropanenitrile.</li>
 </ul>
+`
+      },
 
-<h4>Physical properties</h4>
+      {
+        id: "nitrile-properties",
+        title: "Physical properties of nitriles",
+        html: `
 <p>The polar <span class="chem">C&equiv;N</span> bond gives nitriles strong <strong>dipole&ndash;dipole attractions</strong> (ethanenitrile is a polar molecule with a large dipole moment), so their boiling points are much higher than those of the corresponding alkanes. However, there is no hydrogen atom attached directly to nitrogen or oxygen, so pure nitrile molecules cannot hydrogen-bond with each other, and their boiling points stay below those of the corresponding alcohols.</p>
 
 <p class="eq">boiling point: alkane &lt; nitrile &lt; alcohol (for similar carbon numbers)</p>
@@ -43,11 +48,11 @@
 `
       },
 
-      /* ------------------------------------------------------------------ */
       {
-        id: 'making-nitriles',
-        title: 'Making nitriles from halogenoalkanes',
+        id: "making-nitriles",
+        title: "Making nitriles from halogenoalkanes",
         html: `
+
 <p>Cyanide ions are strong nucleophiles. The carbon atom of <span class="chem">CN<sup>&minus;</sup></span> carries the lone pair, and it attacks the electron-deficient carbon of a halogenoalkane in a <strong>nucleophilic substitution</strong>. This is the standard AS route for converting a halogenoalkane into a nitrile.</p>
 
 <h4>The reaction</h4>
@@ -70,14 +75,15 @@
 <div class="tip"><p><strong>Examiner-acceptable wording.</strong> &ldquo;Heat the halogenoalkane under reflux with potassium cyanide <em>dissolved in ethanol</em>.&rdquo; The solvent (ethanol) is a marking point; &ldquo;aqueous KCN&rdquo; or just &ldquo;KCN, heat&rdquo; loses the mark. Write the ionic equation if the product is asked for: <span class="chem">R&ndash;Br + CN<sup>&minus;</sup> &rarr; R&ndash;CN + Br<sup>&minus;</sup></span>.</p></div>
 
 <div class="note"><p><strong>Safety.</strong> Cyanide salts are highly toxic and hydrogen cyanide is released if they are acidified. In the lab this reaction is carried out in a fume cupboard, and the mixture is never acidified before work-up.</p></div>
+
 `
       },
 
-      /* ------------------------------------------------------------------ */
       {
-        id: 'hydroxynitriles',
-        title: 'Hydroxynitriles from aldehydes and ketones',
+        id: "hydroxynitriles",
+        title: "Hydroxynitriles from aldehydes and ketones",
         html: `
+
 <p>Aldehydes and ketones undergo <strong>nucleophilic addition</strong> with hydrogen cyanide, and the product is a <span class="term">hydroxynitrile</span> (a cyanohydrin): the carbonyl carbon ends up carrying both an <span class="chem">&ndash;OH</span> group and an <span class="chem">&ndash;CN</span> group. The mechanism is set out in full in the carbonyl chapter of these notes &mdash; two steps: attack by <span class="chem">CN<sup>&minus;</sup></span> on the <span class="chem">&delta;+</span> carbonyl carbon, then protonation of the negatively charged oxygen.</p>
 
 <h4>The reaction</h4>
@@ -102,13 +108,13 @@ CH<sub>3</sub>COCH<sub>3</sub> + HCN &rarr; (CH<sub>3</sub>)<sub>2</sub>C(OH)CN 
 <p>Ketones react more slowly than aldehydes in this addition: two alkyl groups block the approach of the cyanide ion sterically and push electron density onto the carbonyl carbon, making it less <span class="chem">&delta;+</span>.</p>
 
 <div class="tip"><p><strong>Exam tip.</strong> The conditions are quoted as &ldquo;HCN with a little KCN as catalyst, heat&rdquo;. Write the nucleophilic addition mechanism with curly arrows if it is asked: arrow from the <span class="chem">CN<sup>&minus;</sup></span> lone pair to the carbonyl carbon, arrow from the <span class="chem">C=O</span> &pi; bond onto the oxygen, then arrow from <span class="chem">O<sup>&minus;</sup></span> to <span class="chem">H<sup>+</sup></span>.</p></div>
+
 `
       },
 
-      /* ------------------------------------------------------------------ */
       {
-        id: 'hydrolysis-of-nitriles',
-        title: 'Hydrolysis of nitriles to carboxylic acids',
+        id: "nitrile-acid-hydrolysis",
+        title: "Acid hydrolysis of nitriles",
         html: `
 <p>The <span class="chem">C&equiv;N</span> bond is polar, so water can add to it. With prolonged heating in dilute acid or dilute alkali the nitrile is hydrolysed all the way to a carboxylic acid (or, in alkali, to the carboxylate salt). The reaction is much slower than the hydrolysis of a halogenoalkane or an ester, so <strong>heat under reflux</strong> is essential.</p>
 
@@ -125,8 +131,13 @@ CH<sub>3</sub>COCH<sub>3</sub> + HCN &rarr; (CH<sub>3</sub>)<sub>2</sub>C(OH)CN 
   {{svg:nitrile-hydrolysis}}
   <figcaption>Hydrolysis of a nitrile. Hot dilute acid converts R&ndash;CN, via the amide R&ndash;CONH<sub>2</sub>, into the carboxylic acid R&ndash;COOH with ammonium ions. Alkali gives the carboxylate salt and ammonia, and the free acid is only released after acidification.</figcaption>
 </figure>
+`
+      },
 
-<h4>(b) Alkaline hydrolysis</h4>
+      {
+        id: "nitrile-alkaline-hydrolysis",
+        title: "Alkaline hydrolysis of nitriles",
+        html: `
 <p class="eq">CH<sub>3</sub>CN + NaOH + H<sub>2</sub>O &rarr; CH<sub>3</sub>COO<sup>&minus;</sup>Na<sup>+</sup> + NH<sub>3</sub></p>
 <ul>
   <li><strong>Reagents:</strong> dilute aqueous sodium hydroxide, NaOH(aq) (or potassium hydroxide).</li>
@@ -141,11 +152,11 @@ CH<sub>3</sub>COCH<sub>3</sub> + HCN &rarr; (CH<sub>3</sub>)<sub>2</sub>C(OH)CN 
 `
       },
 
-      /* ------------------------------------------------------------------ */
       {
-        id: 'amines-from-halogenoalkanes',
-        title: 'Making primary amines from halogenoalkanes',
+        id: "amines-from-halogenoalkanes",
+        title: "Making primary amines from halogenoalkanes",
         html: `
+
 <p>Ammonia has a lone pair on nitrogen, so it is a nucleophile and substitutes for the halogen in a halogenoalkane. This is the AS route to a primary amine.</p>
 
 <h4>The reaction</h4>
@@ -175,14 +186,15 @@ CH<sub>3</sub>COCH<sub>3</sub> + HCN &rarr; (CH<sub>3</sub>)<sub>2</sub>C(OH)CN 
 <p>Short-chain amines smell of fish and mix with water, because the lone pair on nitrogen forms hydrogen bonds with water molecules. Boiling points are higher than the corresponding alkanes (polar <span class="chem">C&ndash;N</span> bonds give dipole&ndash;dipole attractions, and primary amines also hydrogen-bond with themselves through N&ndash;H) but lower than the corresponding alcohols.</p>
 
 <div class="tip"><p><strong>Exam tip.</strong> Quote the conditions exactly: &ldquo;excess ammonia in ethanol, heat under pressure&rdquo;. Aqueous ammonia invites hydrolysis (the alcohol forms), and omitting the excess loses the mark. Write the overall equation with the ammonium salt by-product, not with free HBr.</p></div>
+
 `
       },
 
-      /* ------------------------------------------------------------------ */
       {
-        id: 'nitrogen-compound-summary',
-        title: 'Reaction summary and synthetic routes',
+        id: "nitrogen-compound-summary",
+        title: "Reaction summary and synthetic routes",
         html: `
+
 <p>Every AS reaction of nitriles and amines in one table. Learn the reagents and conditions together, because the conditions carry as many marks as the reagents.</p>
 
 <table class="data">
@@ -216,9 +228,38 @@ CH<sub>3</sub>COCH<sub>3</sub> + HCN &rarr; (CH<sub>3</sub>)<sub>2</sub>C(OH)CN 
 <p>Three carbons went in, four come out: the fourth carbon of butanoic acid is the cyanide carbon. In an exam, quote the reagent and the condition for every step, and name each reaction type if the question asks for it.</p>
 
 <div class="warn"><p><strong>Common mistakes.</strong> (1) Using aqueous instead of ethanolic KCN or NH<sub>3</sub> &mdash; the solvent is a marking point in both reactions. (2) Writing the amine equation without the ammonium salt: two NH<sub>3</sub> molecules are needed. (3) Forgetting &ldquo;then acidify&rdquo; in the alkaline hydrolysis of a nitrile. (4) Counting the nitrile carbon as an extra carbon on top of the chain instead of as part of the chain &mdash; <span class="chem">CH<sub>3</sub>CH<sub>2</sub>CN</span> is propanenitrile, not &ldquo;ethanenitrile with an extra carbon&rdquo;. (5) Saying the HCN reaction is substitution &mdash; it is nucleophilic addition, and nothing leaves.</p></div>
+
+`
+      },
+
+      {
+        id: "nitrile-determination",
+        title: "Identifying nitriles, hydroxynitriles and amines",
+        html: `
+
+<p>The <span class="chem">&ndash;C&equiv;N</span> group is recognised from its <strong>infrared absorption</strong> and from its <strong>hydrolysis</strong>. Amines are recognised by their smell and by their basic behaviour.</p>
+
+<table class="data">
+<caption>Key observations for nitrogen-containing functional groups</caption>
+<thead><tr><th scope="col">Compound</th><th scope="col">Infrared clue</th><th scope="col">Chemical test or reaction</th><th scope="col">Other evidence</th></tr></thead>
+<tbody>
+<tr><th scope="row">Nitrile, R&ndash;CN</th><td>Sharp, strong absorption at 2200&ndash;2250 cm<sup>&minus;1</sup> (C&equiv;N); no broad O&ndash;H</td><td>Hydrolysis with dilute acid or alkali, heat under reflux, gives a carboxylic acid (or carboxylate) and ammonium ions or ammonia</td><td>Pungent smell; the C&equiv;N group is linear</td></tr>
+<tr><th scope="row">Hydroxynitrile, R&ndash;CH(OH)CN</th><td>Broad O&ndash;H absorption at 3200&ndash;3600 cm<sup>&minus;1</sup> and a sharp C&equiv;N absorption at 2200&ndash;2250 cm<sup>&minus;1</sup></td><td>Formed by nucleophilic addition of HCN to an aldehyde or ketone</td><td>Both an alcohol and a nitrile group on the same carbon</td></tr>
+<tr><th scope="row">Primary amine, R&ndash;NH<sub>2</sub></th><td>N&ndash;H absorptions at 3300&ndash;3500 cm<sup>&minus;1</sup>; no C&equiv;N absorption</td><td>Fishy smell; vapour turns damp red litmus paper blue</td><td>Basic; dissolves in dilute acid to form a salt</td></tr>
+</tbody>
+</table>
+
+<h4>Distinguishing the three</h4>
+<ul>
+  <li><strong>Infrared first:</strong> a sharp peak at 2200&ndash;2250 cm<sup>&minus;1</sup> means a nitrile or a hydroxynitrile. A broad O&ndash;H absorption as well identifies the hydroxynitrile.</li>
+  <li><strong>Hydrolysis:</strong> a nitrile gives a carboxylic acid (ethanoic acid from ethanenitrile has the vinegar smell) or a carboxylate salt, with ammonium ions or ammonia as the nitrogen product.</li>
+  <li><strong>Litmus test:</strong> a primary amine turns damp red litmus blue; a nitrile does not.</li>
+</ul>
+
+<div class="tip"><p><strong>Link to synthesis.</strong> Cyanide substitution lengthens the chain by one carbon, and nitrile hydrolysis keeps that carbon: R&ndash;Br &rarr; R&ndash;CN &rarr; R&ndash;COOH. Counting the nitrile carbon as C1 of the product is the key to naming the acid correctly.</p></div>
+
 `
       }
-
     ]
   });
 })();

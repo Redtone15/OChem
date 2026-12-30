@@ -1,8 +1,7 @@
-/* chapter-05-halogenoalkanes.js — CIE 9701 AS Organic Chemistry revision notes
- * Chapter 5: Halogenoalkanes (Topic 15.1)
- * Plain script. Pushes one chapter onto window.OCHEM.chapters.
- * Reagents, conditions and observations are given for every reaction.
- */
+/* ==========================================================================
+   CIE 9701 · AS Organic Chemistry — Chapter 5: Halogenoalkanes
+   Plain script: pushes one chapter object onto window.OCHEM.chapters.
+   ========================================================================== */
 (function () {
   'use strict';
 
@@ -10,74 +9,16 @@
   window.OCHEM.chapters = window.OCHEM.chapters || [];
 
   window.OCHEM.chapters.push({
-    id: 'halogenoalkanes',
+    id: "halogenoalkanes",
     number: 5,
-    title: 'Halogenoalkanes',
-    sections: [
-
-      /* ------------------------------------------------------------------ */
-      {
-        id: 'halogenoalkane-basics',
-        title: 'The halogenoalkane group, classification and physical properties',
-        html: `
+    title: "Halogenoalkanes",
+    overviews: [
+`
 <p class="note"><strong>Topic 15.1 coverage.</strong> This chapter covers every AS learning outcome for halogenoalkanes: the three routes by which they are made (15.1.1), classifying them as primary, secondary or tertiary (15.1.2), nucleophilic substitution with NaOH(aq), KCN in ethanol, ammonia in ethanol and aqueous silver nitrate in ethanol (15.1.3), elimination with NaOH in ethanol (15.1.4), the S<sub>N</sub>1 and S<sub>N</sub>2 mechanisms and the inductive effect of alkyl groups (15.1.5), the mechanism used by primary, secondary and tertiary halogenoalkanes (15.1.6), and their relative reactivities in terms of C&ndash;X bond strengths (15.1.7).</p>
 
 <p>A <span class="term">halogenoalkane</span> is an alkane in which one or more hydrogen atoms have been replaced by a halogen atom: <span class="chem">R&ndash;X</span>, where X is F, Cl, Br or I. The functional group is the carbon&ndash;halogen bond, <span class="chem">C&ndash;X</span>. The general formula of a saturated monohalogenoalkane is <span class="chem">C<sub>n</sub>H<sub>2n+1</sub>X</span>.</p>
-
-<h4>The C&ndash;X bond is polar</h4>
-<p>Halogens are more electronegative than carbon, so the shared electron pair is pulled towards the halogen atom. The bond is polar: <span class="chem">C<sup>&delta;+</sup>&ndash;X<sup>&delta;&minus;</sup></span>. The electron-deficient carbon is attacked by <strong>nucleophiles</strong> (species with a lone pair), and the halogen is called a <strong>leaving group</strong> because it departs as the halide ion <span class="chem">X<sup>&minus;</sup></span> when the bond breaks. This is why the characteristic reaction of a halogenoalkane is <strong>nucleophilic substitution</strong>.</p>
-
-<h4>Classification: primary, secondary and tertiary</h4>
-<ul>
-  <li><strong>Primary (1&deg;):</strong> the carbon bonded to the halogen is joined to <em>one</em> other carbon atom. Example: 1-bromopropane, <span class="chem">CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>Br</span>; chloromethane, CH<sub>3</sub>Cl, is also classed as primary (the carbon is bonded to no other carbon).</li>
-  <li><strong>Secondary (2&deg;):</strong> the carbon bonded to the halogen is joined to <em>two</em> other carbon atoms. Example: 2-bromopropane, <span class="chem">CH<sub>3</sub>CHBrCH<sub>3</sub></span>; 2-chlorobutane.</li>
-  <li><strong>Tertiary (3&deg;):</strong> the carbon bonded to the halogen is joined to <em>three</em> other carbon atoms. Example: 2-bromo-2-methylpropane, <span class="chem">(CH<sub>3</sub>)<sub>3</sub>CBr</span>.</li>
-</ul>
-<p>The classification looks only at the carbon that carries the halogen. If a molecule contains more than one halogen atom, each one can be classified separately.</p>
-
-<h4>Naming halogenoalkanes</h4>
-<p>Halogenoalkanes are named as alkanes with a prefix for each halogen: <span class="chem">fluoro-</span>, <span class="chem">chloro-</span>, <span class="chem">bromo-</span> or <span class="chem">iodo-</span>. Number the chain so that the halogen atoms get the lowest possible numbers, and list the prefixes alphabetically (bromo before chloro before iodo).</p>
-<ul>
-  <li><span class="chem">CH<sub>3</sub>CH<sub>2</sub>Br</span> &mdash; bromoethane</li>
-  <li><span class="chem">CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>Cl</span> &mdash; 1-chloropropane</li>
-  <li><span class="chem">CH<sub>3</sub>CHBrCH<sub>3</sub></span> &mdash; 2-bromopropane</li>
-  <li><span class="chem">CH<sub>2</sub>ClCH<sub>2</sub>Br</span> &mdash; 1-bromo-2-chloroethane</li>
-  <li><span class="chem">CH<sub>3</sub>CH<sub>2</sub>C(Br)(CH<sub>3</sub>)CH(Cl)CH<sub>2</sub>CH<sub>3</sub></span> &mdash; 3-bromo-4-chloro-3-methylhexane</li>
-</ul>
-
-<h4>Physical properties</h4>
-<ul>
-  <li>Halogenoalkanes are colourless (the alkyl chlorides, bromides and iodides are mostly liquids or low-melting solids; chloromethane, bromomethane and chloroethane are gases). Many have a sweet smell.</li>
-  <li>They are <strong>insoluble in water</strong> (the molecule is largely non-polar, and they cannot form hydrogen bonds with water) but dissolve readily in organic solvents. They are denser than water.</li>
-  <li>Boiling points are <strong>higher than those of the corresponding alkanes</strong> because the polar C&ndash;X bond gives dipole&ndash;dipole attractions, and the molecules contain more electrons so London dispersion forces are also stronger.</li>
-  <li>Down the group (F &rarr; Cl &rarr; Br &rarr; I) the boiling point <strong>increases</strong>: the molecules have more electrons and become larger, so London dispersion forces get stronger. For example, iodomethane is a liquid at room temperature while chloromethane is a gas.</li>
-</ul>
-
-<h4>Bond strength and reactivity</h4>
-<p>Going down Group 7 the C&ndash;X bond becomes <strong>longer and weaker</strong>: the halogen atom is larger, so the overlap with the carbon orbital is less effective. The approximate bond enthalpies are:</p>
-<table class="data">
-  <caption>Table 5.1 &middot; Carbon&ndash;halogen bond strengths and reactivity</caption>
-  <thead>
-    <tr><th scope="col">Bond</th><th scope="col">Approximate bond enthalpy / kJ mol<sup>&minus;1</sup></th><th scope="col">Reactivity of the halogenoalkane</th></tr>
-  </thead>
-  <tbody>
-    <tr><th scope="row">C&ndash;F</th><td>467</td><td>Least reactive &mdash; essentially unreactive</td></tr>
-    <tr><th scope="row">C&ndash;Cl</th><td>346</td><td>Reacts slowly</td></tr>
-    <tr><th scope="row">C&ndash;Br</th><td>290</td><td>Reacts readily</td></tr>
-    <tr><th scope="row">C&ndash;I</th><td>228</td><td>Most reactive</td></tr>
-  </tbody>
-</table>
-<p>Reactivity therefore <strong>increases down the group</strong>: iodo &gt; bromo &gt; chloro &gt; fluoro. The C&ndash;F bond is the strongest and the C&ndash;I bond the weakest, so the iodide releases its halide ion most easily in a nucleophilic substitution. The polarity of the bond is greatest for C&ndash;F, but bond strength outweighs polarity: the ease of breaking the C&ndash;X bond controls the rate.</p>
-
-<div class="tip"><p><strong>Exam tip.</strong> &ldquo;Reactivity increases down the group&rdquo; must always be justified by the <strong>decrease in C&ndash;X bond enthalpy</strong> (longer, weaker bonds). Mentioning that iodine is more polarisable or that the molecule has more electrons answers a question about boiling points &mdash; not about reactivity.</p></div>
+`,
 `
-      },
-
-      /* ------------------------------------------------------------------ */
-      {
-        id: 'preparing-halogenoalkanes',
-        title: 'Preparing halogenoalkanes: the three routes',
-        html: `
 <p>Halogenoalkanes can be made from alkanes, from alkenes, or from alcohols. Each route is summarised in the table below and then explained in detail. The reaction type, reagents, conditions and observation are given for every one.</p>
 
 <table class="data">
@@ -90,7 +31,7 @@
       <th scope="row">Alkane</th>
       <td><span class="chem">C<sub>2</sub>H<sub>6</sub> + Cl<sub>2</sub> &rarr; C<sub>2</sub>H<sub>5</sub>Cl + HCl</span></td>
       <td>Chlorine, Cl<sub>2</sub>, or bromine, Br<sub>2</sub></td>
-      <td>Ultraviolet light at room temperature (or heat to 520&ndash;670 K in the dark)</td>
+      <td>Ultraviolet light at room temperature</td>
       <td>Greenish-yellow colour of chlorine fades; white mist of HCl; oily droplets of the halogenoalkane; mixture of products</td>
       <td>Free-radical substitution</td>
     </tr>
@@ -144,17 +85,91 @@
     </tr>
   </tbody>
 </table>
+`
+    ],
+    sections: [
+      {
+        id: "halogenoalkane-group",
+        title: "The halogenoalkane group and the polar C–X bond",
+        html: `
+<p>Halogens are more electronegative than carbon, so the shared electron pair is pulled towards the halogen atom. The bond is polar: <span class="chem">C<sup>&delta;+</sup>&ndash;X<sup>&delta;&minus;</sup></span>. The electron-deficient carbon is attacked by <strong>nucleophiles</strong> (species with a lone pair), and the halogen is called a <strong>leaving group</strong> because it departs as the halide ion <span class="chem">X<sup>&minus;</sup></span> when the bond breaks. This is why the characteristic reaction of a halogenoalkane is <strong>nucleophilic substitution</strong>.</p>
+`
+      },
 
-<h4>(a) From an alkane: free-radical substitution</h4>
+      {
+        id: "halogenoalkane-classification",
+        title: "Classification and naming of halogenoalkanes",
+        html: `
+<h4>Classification: primary, secondary and tertiary</h4>
+<ul>
+  <li><strong>Primary (1&deg;):</strong> the carbon bonded to the halogen is joined to <em>one</em> other carbon atom. Example: 1-bromopropane, <span class="chem">CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>Br</span>; chloromethane, CH<sub>3</sub>Cl, is also classed as primary (the carbon is bonded to no other carbon).</li>
+  <li><strong>Secondary (2&deg;):</strong> the carbon bonded to the halogen is joined to <em>two</em> other carbon atoms. Example: 2-bromopropane, <span class="chem">CH<sub>3</sub>CHBrCH<sub>3</sub></span>; 2-chlorobutane.</li>
+  <li><strong>Tertiary (3&deg;):</strong> the carbon bonded to the halogen is joined to <em>three</em> other carbon atoms. Example: 2-bromo-2-methylpropane, <span class="chem">(CH<sub>3</sub>)<sub>3</sub>CBr</span>.</li>
+</ul>
+<p>The classification looks only at the carbon that carries the halogen. If a molecule contains more than one halogen atom, each one can be classified separately.</p>
+
+<h4>Naming halogenoalkanes</h4>
+<p>Halogenoalkanes are named as alkanes with a prefix for each halogen: <span class="chem">fluoro-</span>, <span class="chem">chloro-</span>, <span class="chem">bromo-</span> or <span class="chem">iodo-</span>. Number the chain so that the halogen atoms get the lowest possible numbers, and list the prefixes alphabetically (bromo before chloro before iodo).</p>
+<ul>
+  <li><span class="chem">CH<sub>3</sub>CH<sub>2</sub>Br</span> &mdash; bromoethane</li>
+  <li><span class="chem">CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>Cl</span> &mdash; 1-chloropropane</li>
+  <li><span class="chem">CH<sub>3</sub>CHBrCH<sub>3</sub></span> &mdash; 2-bromopropane</li>
+  <li><span class="chem">CH<sub>2</sub>ClCH<sub>2</sub>Br</span> &mdash; 1-bromo-2-chloroethane</li>
+  <li><span class="chem">CH<sub>3</sub>CH<sub>2</sub>C(Br)(CH<sub>3</sub>)CH(Cl)CH<sub>2</sub>CH<sub>3</sub></span> &mdash; 3-bromo-4-chloro-3-methylhexane</li>
+</ul>
+`
+      },
+
+      {
+        id: "halogenoalkane-properties",
+        title: "Physical properties and bond strength",
+        html: `
+<h4>Physical properties</h4>
+<ul>
+  <li>Halogenoalkanes are colourless (the alkyl chlorides, bromides and iodides are mostly liquids or low-melting solids; chloromethane, bromomethane and chloroethane are gases). Many have a sweet smell.</li>
+  <li>They are <strong>insoluble in water</strong> (the molecule is largely non-polar, and they cannot form hydrogen bonds with water) but dissolve readily in organic solvents. They are denser than water.</li>
+  <li>Boiling points are <strong>higher than those of the corresponding alkanes</strong> because the polar C&ndash;X bond gives dipole&ndash;dipole attractions, and the molecules contain more electrons so London dispersion forces are also stronger.</li>
+  <li>Down the group (F &rarr; Cl &rarr; Br &rarr; I) the boiling point <strong>increases</strong>: the molecules have more electrons and become larger, so London dispersion forces get stronger. For example, iodomethane is a liquid at room temperature while chloromethane is a gas.</li>
+</ul>
+
+<h4>Bond strength and reactivity</h4>
+<p>Going down Group 7 the C&ndash;X bond becomes <strong>longer and weaker</strong>: the halogen atom is larger, so the overlap with the carbon orbital is less effective. The approximate bond enthalpies are:</p>
+<table class="data">
+  <caption>Table 5.1 &middot; Carbon&ndash;halogen bond strengths and reactivity</caption>
+  <thead>
+    <tr><th scope="col">Bond</th><th scope="col">Approximate bond enthalpy / kJ mol<sup>&minus;1</sup></th><th scope="col">Reactivity of the halogenoalkane</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">C&ndash;F</th><td>467</td><td>Least reactive &mdash; essentially unreactive</td></tr>
+    <tr><th scope="row">C&ndash;Cl</th><td>346</td><td>Reacts slowly</td></tr>
+    <tr><th scope="row">C&ndash;Br</th><td>290</td><td>Reacts readily</td></tr>
+    <tr><th scope="row">C&ndash;I</th><td>228</td><td>Most reactive</td></tr>
+  </tbody>
+</table>
+<p>Reactivity therefore <strong>increases down the group</strong>: iodo &gt; bromo &gt; chloro &gt; fluoro. The C&ndash;F bond is the strongest and the C&ndash;I bond the weakest, so the iodide releases its halide ion most easily in a nucleophilic substitution. The polarity of the bond is greatest for C&ndash;F, but bond strength outweighs polarity: the ease of breaking the C&ndash;X bond controls the rate.</p>
+
+<div class="tip"><p><strong>Exam tip.</strong> &ldquo;Reactivity increases down the group&rdquo; must always be justified by the <strong>decrease in C&ndash;X bond enthalpy</strong> (longer, weaker bonds). Mentioning that iodine is more polarisable or that the molecule has more electrons answers a question about boiling points &mdash; not about reactivity.</p></div>
+`
+      },
+
+      {
+        id: "halogenoalkane-from-alkane",
+        title: "From an alkane: free-radical substitution",
+        html: `
 <div class="eq">C<sub>2</sub>H<sub>6</sub> + Cl<sub>2</sub> &rarr; C<sub>2</sub>H<sub>5</sub>Cl + HCl</div>
 <ul>
   <li><strong>Reagents:</strong> chlorine or bromine, Cl<sub>2</sub> or Br<sub>2</sub>, with the alkane (ethane is the example).</li>
-  <li><strong>Conditions:</strong> ultraviolet light at room temperature; or heat to about 520&ndash;670 K in the dark.</li>
+  <li><strong>Conditions:</strong> ultraviolet light at room temperature.</li>
   <li><strong>Observation:</strong> the colour of the halogen fades; a white mist of hydrogen halide forms; colourless oily droplets of the halogenoalkane condense.</li>
   <li><strong>Limitation:</strong> with an alkane longer than ethane, hydrogen atoms in different positions can be replaced, so a <strong>mixture of isomers</strong> forms, and further substitution gives di- and polyhalogeno compounds. For example, ethane with chlorine gives chloroethane, then 1,1-dichloroethane and 1,2-dichloroethane, and so on. The reaction is difficult to stop at a single product.</li>
 </ul>
+`
+      },
 
-<h4>(b) From an alkene: electrophilic addition</h4>
+      {
+        id: "halogenoalkane-from-alkene",
+        title: "From an alkene: electrophilic addition",
+        html: `
 <div class="eq">CH<sub>2</sub>=CH<sub>2</sub> + Br<sub>2</sub> &rarr; CH<sub>2</sub>BrCH<sub>2</sub>Br<br>
 CH<sub>3</sub>CH=CH<sub>2</sub> + HBr &rarr; CH<sub>3</sub>CHBrCH<sub>3</sub> (major) + CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>Br (minor)</div>
 <ul>
@@ -163,8 +178,13 @@ CH<sub>3</sub>CH=CH<sub>2</sub> + HBr &rarr; CH<sub>3</sub>CHBrCH<sub>3</sub> (m
   <li><strong>Observation:</strong> with bromine the orange-brown colour is discharged and a colourless liquid forms; with HX(g) the colourless gas is absorbed and white fumes of HX appear with moist air.</li>
   <li><strong>Note:</strong> addition of HX to an unsymmetrical alkene gives the Markovnikov product as the major product (see the alkene chapter). Only one product is formed from a given alkene with X<sub>2</sub> if the alkene is symmetrical (ethene &rarr; 1,2-dibromoethane).</li>
 </ul>
+`
+      },
 
-<h4>(c) From an alcohol: substitution of the OH group</h4>
+      {
+        id: "halogenoalkane-from-alcohol",
+        title: "From an alcohol: substitution of the OH group",
+        html: `
 <p>An alcohol reacts with a hydrogen halide or with a halogenating agent; the &ndash;OH group is replaced by a halogen atom. The common methods are collected in Table 5.2; the equations and observations are:</p>
 <div class="eq">CH<sub>3</sub>CH<sub>2</sub>OH + HBr &rarr; CH<sub>3</sub>CH<sub>2</sub>Br + H<sub>2</sub>O</div>
 <ul>
@@ -178,10 +198,9 @@ CH<sub>3</sub>CH=CH<sub>2</sub> + HBr &rarr; CH<sub>3</sub>CHBrCH<sub>3</sub> (m
 `
       },
 
-      /* ------------------------------------------------------------------ */
       {
-        id: 'nucleophilic-substitution',
-        title: 'Nucleophilic substitution reactions of halogenoalkanes',
+        id: "halogenoalkane-hydrolysis",
+        title: "Hydrolysis with aqueous sodium hydroxide",
         html: `
 <p>The characteristic reaction of a halogenoalkane is <span class="term">nucleophilic substitution</span>. A nucleophile, Nu<sup>&minus;</sup>, uses its lone pair to attack the partially positive carbon; the C&ndash;Nu bond forms as the C&ndash;X bond breaks heterolytically and the halide ion leaves:</p>
 <div class="eq">R&ndash;X + Nu<sup>&minus;</sup> &rarr; R&ndash;Nu + X<sup>&minus;</sup></div>
@@ -197,8 +216,13 @@ CH<sub>3</sub>CH=CH<sub>2</sub> + HBr &rarr; CH<sub>3</sub>CHBrCH<sub>3</sub> (m
   <li><strong>Reflux:</strong> heating under reflux lets the mixture boil for a long time without loss of the volatile organic compound: the vapour condenses back into the flask.</li>
 </ul>
 <p>Water itself can act as a nucleophile, but the reaction is much slower: a neutral water molecule is a weaker nucleophile than the negatively charged hydroxide ion.</p>
+`
+      },
 
-<h4>(b) With cyanide: a nitrile (chain extension by one carbon)</h4>
+      {
+        id: "halogenoalkane-cyanide",
+        title: "Reaction with cyanide: chain extension",
+        html: `
 <div class="eq">CH<sub>3</sub>CH<sub>2</sub>Br + KCN &rarr; CH<sub>3</sub>CH<sub>2</sub>CN + KBr</div>
 <ul>
   <li><strong>Reagents:</strong> potassium cyanide (or sodium cyanide) <strong>dissolved in ethanol</strong> &mdash; an ethanolic cyanide solution &mdash; with the halogenoalkane.</li>
@@ -208,8 +232,13 @@ CH<sub>3</sub>CH=CH<sub>2</sub> + HBr &rarr; CH<sub>3</sub>CHBrCH<sub>3</sub> (m
   <li><strong>Chain extension:</strong> bromoethane (2 C) gives propanenitrile (3 C). The nitrile can then be hydrolysed to a carboxylic acid or reduced to an amine, so this is a useful way to add one carbon to a chain.</li>
 </ul>
 <p>Full detail of the nitrile product and its further reactions is in the chapter on nitriles and amines.</p>
+`
+      },
 
-<h4>(c) With ammonia: a primary amine</h4>
+      {
+        id: "halogenoalkane-ammonia",
+        title: "Reaction with ammonia: making a primary amine",
+        html: `
 <div class="eq">CH<sub>3</sub>CH<sub>2</sub>Br + 2NH<sub>3</sub> &rarr; CH<sub>3</sub>CH<sub>2</sub>NH<sub>2</sub> + NH<sub>4</sub>Br</div>
 <ul>
   <li><strong>Reagents:</strong> <strong>excess</strong> ammonia, NH<sub>3</sub>, dissolved in ethanol; the halogenoalkane.</li>
@@ -218,8 +247,13 @@ CH<sub>3</sub>CH=CH<sub>2</sub> + HBr &rarr; CH<sub>3</sub>CHBrCH<sub>3</sub> (m
   <li><strong>Nucleophile:</strong> NH<sub>3</sub>. A second ammonia molecule removes H<sup>+</sup> from the positively charged nitrogen, giving the ammonium salt NH<sub>4</sub>Br.</li>
   <li><strong>Why excess ammonia?</strong> the primary amine formed is itself a nucleophile that can attack more halogenoalkane, giving secondary and tertiary amines and ammonium salts. A large excess of ammonia makes ammonia overwhelmingly the most likely nucleophile, so the primary amine is the main product.</li>
 </ul>
+`
+      },
 
-<h4>(d) Identifying the halogen: aqueous silver nitrate in ethanol</h4>
+      {
+        id: "halogenoalkane-halide-test",
+        title: "Identifying the halogen: silver nitrate test",
+        html: `
 <p>When a halogenoalkane is warmed with <strong>aqueous silver nitrate in ethanol</strong>, the halogen is hydrolysed to a halide ion, which reacts with Ag<sup>+</sup> to give a precipitate of the silver halide. The <strong>colour</strong> of the precipitate identifies the halogen and the <strong>rate</strong> at which it forms indicates how readily the C&ndash;X bond breaks.</p>
 <div class="eq">CH<sub>3</sub>CH<sub>2</sub>Br + H<sub>2</sub>O &rarr; CH<sub>3</sub>CH<sub>2</sub>OH + HBr &nbsp;&nbsp;(hydrolysis)<br>
 Ag<sup>+</sup> + Br<sup>&minus;</sup> &rarr; AgBr(s)</div>
@@ -249,10 +283,9 @@ Ag<sup>+</sup> + Br<sup>&minus;</sup> &rarr; AgBr(s)</div>
 `
       },
 
-      /* ------------------------------------------------------------------ */
       {
-        id: 'sn1-sn2-mechanisms',
-        title: 'S_N1 and S_N2 mechanisms: which halogenoalkane uses which?',
+        id: "sn2-mechanism",
+        title: "The SN2 mechanism",
         html: `
 <p>There are two mechanisms of nucleophilic substitution: <span class="term">S<sub>N</sub>2</span> (bimolecular) and <span class="term">S<sub>N</sub>1</span> (unimolecular). Which one operates depends mainly on how many alkyl groups surround the carbon bearing the halogen.</p>
 
@@ -269,7 +302,13 @@ Ag<sup>+</sup> + Br<sup>&minus;</sup> &rarr; AgBr(s)</div>
   {{svg:sn2}}
   <figcaption>S<sub>N</sub>2 mechanism: hydroxide attacks the carbon from the side opposite the halogen, through a single five-coordinate transition state, giving inversion of configuration.</figcaption>
 </figure>
+`
+      },
 
+      {
+        id: "sn1-mechanism",
+        title: "The SN1 mechanism",
+        html: `
 <h4>The S<sub>N</sub>1 mechanism &mdash; two steps, unimolecular</h4>
 <p><strong>Step 1 (slow, rate-determining):</strong> the C&ndash;X bond breaks heterolytically on its own accord. The pair of electrons stays with the halogen, giving a halide ion and a <strong>carbocation</strong> intermediate.</p>
 <div class="eq">(CH<sub>3</sub>)<sub>3</sub>CBr &rarr; (CH<sub>3</sub>)<sub>3</sub>C<sup>+</sup> + Br<sup>&minus;</sup> &nbsp;(slow)</div>
@@ -295,7 +334,13 @@ Ag<sup>+</sup> + Br<sup>&minus;</sup> &rarr; AgBr(s)</div>
   {{svg:carbocation-stability}}
   <figcaption>Carbocation stability: the positive inductive effect of alkyl groups stabilises tertiary carbocations more than secondary or primary ones.</figcaption>
 </figure>
+`
+      },
 
+      {
+        id: "sn1-sn2-comparison",
+        title: "SN1 versus SN2: which and why",
+        html: `
 <h4>Why not the other way round?</h4>
 <ul>
   <li><strong>Primary halogenoalkanes do not go by S<sub>N</sub>1:</strong> the primary carbocation that would form is very unstable (only one alkyl group providing the inductive effect), so the slow step is too difficult.</li>
@@ -327,11 +372,11 @@ Ag<sup>+</sup> + Br<sup>&minus;</sup> &rarr; AgBr(s)</div>
 `
       },
 
-      /* ------------------------------------------------------------------ */
       {
-        id: 'elimination',
-        title: 'Elimination: making an alkene with ethanolic sodium hydroxide',
+        id: "elimination",
+        title: "Elimination: making an alkene with ethanolic sodium hydroxide",
         html: `
+
 <p>A halogenoalkane that is heated with <strong>sodium hydroxide dissolved in ethanol</strong> undergoes <span class="term">elimination</span> rather than substitution: hydrogen bromide is removed from the molecule and a C=C double bond is formed.</p>
 
 <div class="eq">CH<sub>3</sub>CH<sub>2</sub>Br + NaOH (in ethanol) &rarr; CH<sub>2</sub>=CH<sub>2</sub> + NaBr + H<sub>2</sub>O</div>
@@ -376,15 +421,14 @@ Ag<sup>+</sup> + Br<sup>&minus;</sup> &rarr; AgBr(s)</div>
 <p>If the carbon next to the C&ndash;X carbon carries hydrogen atoms on either side, more than one alkene can be produced. For example, 2-bromobutane with ethanolic NaOH can give but-2-ene or but-1-ene. The alkene that carries more alkyl groups on the C=C is usually the major product (Saytzeff's rule).</p>
 
 <div class="warn"><p><strong>Common mistakes.</strong> (1) Writing NaOH(aq) for the elimination &mdash; it gives the alcohol, not the alkene. (2) Saying OH<sup>&minus;</sup> is acting as a nucleophile in elimination &mdash; it is a base. (3) Forgetting the water and sodium bromide products: the equation balances only with NaBr and H<sub>2</sub>O included. (4) Drawing the mechanism with the H removed from the carbon that carries the halogen &mdash; it must be removed from the adjacent (&beta;) carbon.</p></div>
+
 `
       },
 
-      /* ------------------------------------------------------------------ */
       {
-        id: 'reactivity-and-testing',
-        title: 'Reactivity, the silver nitrate test and identifying halogenoalkanes',
+        id: "halogenoalkane-reactivity",
+        title: "Reactivity and the rate of hydrolysis",
         html: `
-<h4>Two factors that control the rate of hydrolysis</h4>
 <p>The rate at which a halogenoalkane is hydrolysed (for example in the silver nitrate test) depends on two factors.</p>
 
 <p><strong>1. The halogen present:</strong> the C&ndash;X bond gets weaker and longer down the group, so the rate of hydrolysis increases: iodo &gt; bromo &gt; chloro &gt; fluoro. The weaker the C&ndash;X bond, the more easily it breaks and the quicker the halide ion is released. Fluoroalkanes are essentially inert because the C&ndash;F bond is so strong.</p>
@@ -401,7 +445,13 @@ Ag<sup>+</sup> + Br<sup>&minus;</sup> &rarr; AgBr(s)</div>
     <tr><th scope="row">Different classes (same halogen)</th><td>tertiary &gt; secondary &gt; primary</td><td>S<sub>N</sub>1 through a stabilised 3&deg; carbocation is faster than S<sub>N</sub>2; the positive inductive effect of more alkyl groups stabilises the carbocation</td></tr>
   </tbody>
 </table>
+`
+      },
 
+      {
+        id: "halogenoalkane-testing",
+        title: "The silver nitrate test and other tests",
+        html: `
 <h4>Identifying a halogenoalkane: the silver nitrate test</h4>
 <p>Warm the compound with <strong>aqueous silver nitrate in ethanol</strong> in a water bath. A haloalkane gives a precipitate of a silver halide:</p>
 <table class="data">
@@ -431,11 +481,11 @@ Ag<sup>+</sup> + Br<sup>&minus;</sup> &rarr; AgBr(s)</div>
 `
       },
 
-      /* ------------------------------------------------------------------ */
       {
-        id: 'halogenoalkane-summary',
-        title: 'Halogenoalkane reactions: summary and check',
+        id: "halogenoalkane-summary",
+        title: "Halogenoalkane reactions: summary and check",
         html: `
+
 <table class="data">
   <caption>Table 5.8 &middot; All the halogenoalkane reactions for 9701</caption>
   <thead>
@@ -461,6 +511,7 @@ Ag<sup>+</sup> + Br<sup>&minus;</sup> &rarr; AgBr(s)</div>
 </ol>
 
 <div class="note"><p><strong>Answers.</strong> 1. (a) primary; (b) tertiary; (c) secondary. 2. Sodium hydroxide dissolved in ethanol, heated under reflux; a colourless gas is evolved which decolourises bromine water. 3. The C&ndash;I bond is longer and weaker than the C&ndash;Cl bond (bond enthalpies about 228 compared with 346 kJ mol<sup>&minus;1</sup>), so it breaks more easily. 4. A tertiary carbocation is stabilised by the positive inductive effect of three alkyl groups so the S<sub>N</sub>1 slow step is feasible; a primary carbon has little steric hindrance, allowing back-side attack in the one-step S<sub>N</sub>2 mechanism (and a primary carbocation would be too unstable). 5. Iodine. 6. rate = k[halogenoalkane]; the slow step is the heterolytic breaking of the C&ndash;X bond to form the carbocation.</p></div>
+
 `
       }
     ]
