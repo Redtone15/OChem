@@ -77,8 +77,42 @@
     sections: [
       {
         id: "carbonyl-group",
+        title: "The carbonyl group",
+        html: `
+<p><span class="term">Aldehydes</span> and <span class="term">ketones</span> both contain the <strong>carbonyl group</strong>, a carbon&ndash;oxygen double bond, <span class="chem">C=O</span>. Saturated, acyclic aldehydes and ketones are isomers with the general formula <span class="chem">C<sub>n</sub>H<sub>2n</sub>O</span>.</p>
+
+<h4>Aldehyde versus ketone</h4>
+<ul>
+  <li><strong>Aldehyde:</strong> the carbonyl carbon is bonded to at least one hydrogen atom, <span class="chem">R&ndash;CHO</span>, so the carbonyl group is at the <em>end</em> of the chain. Methanal is <span class="chem">HCHO</span>; ethanal is <span class="chem">CH<sub>3</sub>CHO</span>.</li>
+  <li><strong>Ketone:</strong> the carbonyl carbon is bonded to two carbon atoms, <span class="chem">R&ndash;CO&ndash;R&prime;</span>, so the carbonyl group is <em>inside</em> the chain. Propanone is <span class="chem">CH<sub>3</sub>COCH<sub>3</sub></span>.</li>
+</ul>
+
+<h4>Bonding and polarity</h4>
+<ul>
+  <li>The carbonyl carbon is <strong>sp<sup>2</sup> hybridised</strong> and bonded to three atoms, so the carbonyl group is <strong>trigonal planar</strong> with bond angles of about <strong>120°</strong>.</li>
+  <li>The <span class="chem">C=O</span> double bond is one σ bond plus one π bond. Oxygen is more electronegative than carbon, so the bond is strongly polar: <span class="chem">C<sup>&delta;+</sup>=O<sup>&delta;&minus;</sup></span>.</li>
+  <li>The electron-deficient carbonyl carbon is the site of attack by <strong>nucleophiles</strong>, which is why aldehydes and ketones undergo nucleophilic addition (for example with HCN, NaBH<sub>4</sub> or LiAlH<sub>4</sub>).</li>
+</ul>
+
+<div class="note"><p><strong>Exam point.</strong> Aldehydes and ketones have the same functional group; the difference is what is attached to the carbonyl carbon &mdash; one H and one alkyl group in an aldehyde, two alkyl groups in a ketone. Propanal and propanone are functional-group isomers, both <span class="chem">C<sub>3</sub>H<sub>6</sub>O</span>.</p></div>
+`
+      },
+
+      {
+        id: "carbonyl-naming",
         title: "Naming aldehydes and ketones",
         html: `
+<div class="note"><p><strong>Naming rule.</strong> Aldehydes end in <span class="chem">&ndash;al</span>; ketones end in <span class="chem">&ndash;one</span>. Both replace the <span class="chem">&ndash;ane</span> ending of the alkane name: propane gives propanal (an aldehyde) or propanone (a ketone).</p></div>
+
+<table class="data">
+<caption>Suffixes, position and examples for aldehydes and ketones</caption>
+<thead><tr><th>Class</th><th>Suffix</th><th>Position of the C=O</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><th scope="row">Aldehyde</th><td><span class="chem">&ndash;al</span></td><td>At the end of the chain; the carbonyl carbon is always C1, so no number is needed.</td><td>methanal, <span class="chem">HCHO</span>; ethanal, <span class="chem">CH<sub>3</sub>CHO</span>; propanal, <span class="chem">CH<sub>3</sub>CH<sub>2</sub>CHO</span></td></tr>
+<tr><th scope="row">Ketone</th><td><span class="chem">&ndash;one</span></td><td>Inside the chain; number to give the C=O the lowest locant, written before the suffix.</td><td>propanone, <span class="chem">CH<sub>3</sub>COCH<sub>3</sub></span>; butanone, <span class="chem">CH<sub>3</sub>COCH<sub>2</sub>CH<sub>3</sub></span>; pentan-2-one, <span class="chem">CH<sub>3</sub>COCH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub></span></td></tr>
+</tbody>
+</table>
+
 <ul>
   <li><strong>Aldehydes:</strong> find the longest carbon chain that contains the carbonyl carbon. That chain includes C1; no number is needed because the <span class="chem">&ndash;CHO</span> carbon is always C1. Ethanal has two carbons; propanal has three; 2-methylpropanal has a branched chain.</li>
   <li><strong>Ketones:</strong> the suffix is <span class="chem">&ndash;one</span>. Number the chain from the end nearer the carbonyl carbon. Propanone is symmetrical; pentan-2-one and pentan-3-one are position isomers. For a five-carbon ketone the carbonyl position must be stated because the chain is long enough for two different positions.</li>

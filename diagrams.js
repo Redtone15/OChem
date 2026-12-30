@@ -1332,6 +1332,141 @@
       'Mass spectrum isotope pattern: a bromine-containing compound shows M and M plus 2 peaks of equal height because bromine is about 50:50 79Br and 81Br, while chlorine gives a 3:1 M to M plus 2 pattern.', b);
   })();
 
+  /* =====================================================================
+   * 27. alcohol-classification
+   * ===================================================================== */
+  (function () {
+    var b = '';
+    b += T(24, 28, 'Classifying alcohols — primary, secondary and tertiary', { s: 15, f: ACC, w: '700' });
+    b += T(24, 50, 'Look at the carbon that carries the –OH group and count the R groups bonded directly to it.', { s: 13.5, f: MUTE });
+
+    var CW = 224, CY = 66, CH = 320;
+    var cards = [
+      { x: 18,  title: 'PRIMARY (1°)',   count: '1 R group attached',  formula: 'RCH₂OH' },
+      { x: 258, title: 'SECONDARY (2°)', count: '2 R groups attached', formula: 'R₂CHOH' },
+      { x: 498, title: 'TERTIARY (3°)',  count: '3 R groups attached', formula: 'R₃COH' }
+    ];
+
+    cards.forEach(function (c) {
+      b += R(c.x, CY, CW, CH, { so: 0.28, rx: 9 });
+      b += R(c.x + 10, CY + 10, CW - 20, 30, { f: ACC, fo: 0.10, s: null, rx: 6 });
+      b += T(c.x + CW / 2, CY + 30, c.title, { a: 'middle', s: 13.5, w: '700', f: ACC });
+      b += L(c.x + 16, 272, c.x + CW - 16, 272, { w: 1, o: 0.25 });
+      b += T(c.x + CW / 2, 296, c.count, { a: 'middle', s: 13.5, w: '700', f: ACC });
+      b += T(c.x + CW / 2, 314, 'to the carbinol carbon', { a: 'middle', s: 11.5, f: MUTE });
+      b += T(c.x + CW / 2, 344, c.formula, { a: 'middle', s: 18, w: '600' });
+      b += T(c.x + CW / 2, 367, 'R = alkyl group', { a: 'middle', s: 11.5, f: MUTE });
+    });
+
+    /* Primary — R–C(H)₂–OH: one R group on the carbinol carbon */
+    var pC  = lab(131, 190, 'C', { a: 'middle', s: 20, w: '700' });
+    var pR  = lab(64, 190, 'R', { a: 'middle', s: 20, w: '700' });
+    var pO  = lab(190, 190, 'OH', { a: 'middle', s: 19, w: '600' });
+    var pHt = lab(131, 144, 'H', { a: 'middle', s: 17, w: '600' });
+    var pHb = lab(131, 240, 'H', { a: 'middle', s: 17, w: '600' });
+    b += pC.svg + pR.svg + pO.svg + pHt.svg + pHb.svg;
+    b += bond(pC, pR) + bond(pC, pO) + bond(pC, pHt) + bond(pC, pHb);
+
+    /* Secondary — R₂C(H)–OH: two R groups on the carbinol carbon */
+    var sC  = lab(370, 190, 'C', { a: 'middle', s: 20, w: '700' });
+    var sR1 = lab(304, 190, 'R', { a: 'middle', s: 20, w: '700' });
+    var sR2 = lab(436, 190, 'R', { a: 'middle', s: 20, w: '700' });
+    var sO0 = lab(370, 138, 'OH', { a: 'middle', s: 19, w: '600' });
+    var sO  = lab(370 + (370 - sO0.ax), 138, 'OH', { a: 'middle', s: 19, w: '600' }); /* O sits directly above C */
+    var sH  = lab(370, 244, 'H', { a: 'middle', s: 17, w: '600' });
+    b += sC.svg + sR1.svg + sR2.svg + sO.svg + sH.svg;
+    b += bond(sC, sR1) + bond(sC, sR2) + bond(sC, sO) + bond(sC, sH);
+
+    /* Tertiary — R₃C–OH: three R groups on the carbinol carbon */
+    var tC  = lab(610, 190, 'C', { a: 'middle', s: 20, w: '700' });
+    var tR1 = lab(544, 190, 'R', { a: 'middle', s: 20, w: '700' });
+    var tR2 = lab(676, 190, 'R', { a: 'middle', s: 20, w: '700' });
+    var tR3 = lab(610, 242, 'R', { a: 'middle', s: 20, w: '700' });
+    var tO0 = lab(610, 138, 'OH', { a: 'middle', s: 19, w: '600' });
+    var tO  = lab(610 + (610 - tO0.ax), 138, 'OH', { a: 'middle', s: 19, w: '600' }); /* O sits directly above C */
+    b += tC.svg + tR1.svg + tR2.svg + tR3.svg + tO.svg;
+    b += bond(tC, tR1) + bond(tC, tR2) + bond(tC, tR3) + bond(tC, tO);
+
+    b += L(24, 402, 716, 402, { w: 1, o: 0.25 });
+    b += T(24, 424, 'R = an alkyl group (H in methanol). Count only R groups bonded directly to the carbinol carbon.', { s: 13 });
+    b += T(24, 444, 'If a molecule has several –OH groups, classify each OH-bearing carbon separately.', { s: 12.5, f: MUTE });
+
+    window.OCHEM.svg['alcohol-classification'] = wrap('alcohol-classification', 740, 460,
+      'Classification of alcohols using R groups: a primary alcohol has one R group bonded to the carbinol carbon (RCH2OH), a secondary alcohol has two (R2CHOH), and a tertiary alcohol has three (R3COH); the carbinol carbon carries the OH group.', b);
+  })();
+
+  /* =====================================================================
+   * 28. amine-classification
+   * ===================================================================== */
+  (function () {
+    var b = '';
+    b += T(24, 28, 'Classifying amines — primary, secondary, tertiary and quaternary', { s: 15, f: ACC, w: '700' });
+    b += T(24, 50, 'Count the R groups bonded directly to the nitrogen atom; hydrogens and lone pairs are not counted.', { s: 13.5, f: MUTE });
+
+    var CW = 167, CY = 66, CH = 320;
+    var cards = [
+      { x: 18,  title: 'PRIMARY (1°)',   count: '1 R group attached',  formula: 'RNH₂',  note: 'R = alkyl group' },
+      { x: 197, title: 'SECONDARY (2°)', count: '2 R groups attached', formula: 'R₂NH',  note: 'R = alkyl group' },
+      { x: 376, title: 'TERTIARY (3°)',  count: '3 R groups attached', formula: 'R₃N',   note: 'R = alkyl group' },
+      { x: 555, title: 'QUATERNARY (4°)', count: '4 R groups attached', formula: 'R₄N⁺', note: 'quaternary ammonium ion' }
+    ];
+
+    cards.forEach(function (c) {
+      b += R(c.x, CY, CW, CH, { so: 0.28, rx: 9 });
+      b += R(c.x + 8, CY + 10, CW - 16, 30, { f: ACC, fo: 0.10, s: null, rx: 6 });
+      b += T(c.x + CW / 2, CY + 30, c.title, { a: 'middle', s: 12.5, w: '700', f: ACC });
+      b += L(c.x + 14, 272, c.x + CW - 14, 272, { w: 1, o: 0.25 });
+      b += T(c.x + CW / 2, 296, c.count, { a: 'middle', s: 12.5, w: '700', f: ACC });
+      b += T(c.x + CW / 2, 314, 'to the nitrogen atom', { a: 'middle', s: 11.5, f: MUTE });
+      b += T(c.x + CW / 2, 344, c.formula, { a: 'middle', s: 18, w: '600' });
+      b += T(c.x + CW / 2, 367, c.note, { a: 'middle', s: 11.5, f: MUTE });
+    });
+
+    /* Primary — R–NH₂: one R group on N, with a lone pair (blue dots) */
+    var n1  = lab(101.5, 188, 'N', { a: 'middle', s: 21, w: '700' });
+    var r1a = lab(57, 188, 'R', { a: 'middle', s: 20, w: '700' });
+    var h1a = lab(101.5, 142, 'H', { a: 'middle', s: 17, w: '600' });
+    var h1b = lab(101.5, 238, 'H', { a: 'middle', s: 17, w: '600' });
+    b += n1.svg + r1a.svg + h1a.svg + h1b.svg;
+    b += bond(n1, r1a) + bond(n1, h1a) + bond(n1, h1b);
+    b += C(127, 181, 2.3, { f: ACC }) + C(134, 181, 2.3, { f: ACC });
+
+    /* Secondary — R₂NH: two R groups on N, one H, lone pair below */
+    var n2  = lab(280.5, 188, 'N', { a: 'middle', s: 21, w: '700' });
+    var r2a = lab(236, 188, 'R', { a: 'middle', s: 20, w: '700' });
+    var r2b = lab(325, 188, 'R', { a: 'middle', s: 20, w: '700' });
+    var h2  = lab(280.5, 142, 'H', { a: 'middle', s: 17, w: '600' });
+    b += n2.svg + r2a.svg + r2b.svg + h2.svg;
+    b += bond(n2, r2a) + bond(n2, r2b) + bond(n2, h2);
+    b += C(277.3, 210, 2.3, { f: ACC }) + C(283.7, 210, 2.3, { f: ACC });
+
+    /* Tertiary — R₃N: three R groups on N, lone pair above */
+    var n3  = lab(459.5, 188, 'N', { a: 'middle', s: 21, w: '700' });
+    var r3a = lab(415, 188, 'R', { a: 'middle', s: 20, w: '700' });
+    var r3b = lab(504, 188, 'R', { a: 'middle', s: 20, w: '700' });
+    var r3c = lab(459.5, 238, 'R', { a: 'middle', s: 20, w: '700' });
+    b += n3.svg + r3a.svg + r3b.svg + r3c.svg;
+    b += bond(n3, r3a) + bond(n3, r3b) + bond(n3, r3c);
+    b += C(456.3, 156, 2.3, { f: ACC }) + C(462.7, 156, 2.3, { f: ACC });
+
+    /* Quaternary ammonium ion — R₄N⁺: four R groups on N, no lone pair */
+    var n4  = lab(638.5, 188, 'N', { a: 'middle', s: 21, w: '700' });
+    var r4a = lab(594, 188, 'R', { a: 'middle', s: 20, w: '700' });
+    var r4b = lab(683, 188, 'R', { a: 'middle', s: 20, w: '700' });
+    var r4c = lab(638.5, 142, 'R', { a: 'middle', s: 20, w: '700' });
+    var r4d = lab(638.5, 238, 'R', { a: 'middle', s: 20, w: '700' });
+    b += n4.svg + r4a.svg + r4b.svg + r4c.svg + r4d.svg;
+    b += bond(n4, r4a) + bond(n4, r4b) + bond(n4, r4c) + bond(n4, r4d);
+    b += T(654.5, 166, '+', { a: 'middle', s: 16, w: '700', f: ACC });
+
+    b += L(24, 402, 716, 402, { w: 1, o: 0.25 });
+    b += T(24, 424, 'R = an alkyl group. Count only the R groups attached directly to N — not the hydrogens or the lone pair (blue).', { s: 13 });
+    b += T(24, 444, 'The first three classes have a lone pair on N; the quaternary ion has four R groups and no lone pair.', { s: 12.5, f: MUTE });
+
+    window.OCHEM.svg['amine-classification'] = wrap('amine-classification', 740, 460,
+      'Classification of amines by the number of R groups bonded to nitrogen: primary amine RNH2 (one R), secondary amine R2NH (two R), tertiary amine R3N (three R), and the quaternary ammonium ion R4N+ (four R). Lone pairs are shown in blue.', b);
+  })();
+
   /* aliases kept for chapter authors who use the shorter names */
   window.OCHEM.svg['nucleophilic-substitution'] = window.OCHEM.svg['sn2'];
   window.OCHEM.svg['elimination-e2'] = window.OCHEM.svg['elimination'];

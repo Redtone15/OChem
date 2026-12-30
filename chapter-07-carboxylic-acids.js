@@ -24,14 +24,61 @@
     sections: [
       {
         id: "carboxyl-group",
-        title: "The carboxyl group and naming",
+        title: "The carboxyl group",
         html: `
+<p>A <span class="term">carboxylic acid</span> contains the <strong>carboxyl group</strong>, <span class="chem">&ndash;COOH</span>: a carbonyl group (<span class="chem">C=O</span>) and a hydroxyl group (<span class="chem">&ndash;OH</span>) attached to the <em>same</em> carbon atom. The two groups act together, not separately, so a carboxylic acid is not simply &ldquo;an alcohol plus a carbonyl compound&rdquo;.</p>
+
+<h4>Structure and bonding</h4>
 <ul>
-  <li>The suffix is <span class="chem">&ndash;oic acid</span>, added to the stem for the number of carbons <em>including the carboxyl carbon</em>: methanoic acid, HCOOH; ethanoic acid, CH<sub>3</sub>COOH; propanoic acid, CH<sub>3</sub>CH<sub>2</sub>COOH; butanoic acid, CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>COOH.</li>
-  <li>The carboxyl carbon is always C1, so no position number is needed for the &ndash;COOH group itself. Number substituents from that end: 2-methylpropanoic acid is <span class="chem">(CH<sub>3</sub>)<sub>2</sub>CHCOOH</span>.</li>
-  <li>A molecule with two carboxyl groups is a dioic acid: ethanedioic acid, HOOC&ndash;COOH; propane-1,3-dioic acid, HOOC&ndash;CH<sub>2</sub>&ndash;COOH. The two ends are numbered from the carboxyl carbons.</li>
-  <li>Common names you may see: formic acid (methanoic), acetic acid (ethanoic), propionic acid (propanoic), butyric acid (butanoic). In exams, use the systematic names.</li>
+  <li><strong>The carboxyl carbon:</strong> it is bonded to one oxygen by a double bond, to a second oxygen by a single bond (this oxygen carries the H of the OH group), and to one alkyl group or hydrogen atom: <span class="chem">R&ndash;COOH</span>.</li>
+  <li><strong>Shape:</strong> the carboxyl carbon is sp<sup>2</sup> hybridised, so the group around it is trigonal planar with bond angles of about 120°.</li>
+  <li><strong>Polarity:</strong> the <span class="chem">C=O</span> bond is polar (<span class="chem">C<sup>&delta;+</sup>=O<sup>&delta;&minus;</sup></span>) and the <span class="chem">O&ndash;H</span> bond is strongly polar (<span class="chem">O<sup>&delta;&minus;</sup>&ndash;H<sup>&delta;+</sup></span>). The O&ndash;H hydrogen is the acidic hydrogen.</li>
+  <li><strong>General formula:</strong> a saturated monocarboxylic acid is <span class="chem">C<sub>n</sub>H<sub>2n+1</sub>COOH</span> (or <span class="chem">C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub></span> when the carboxyl carbon is counted as one of the n carbons). The simplest is methanoic acid, <span class="chem">HCOOH</span>.</li>
 </ul>
+
+<div class="note"><p><strong>Exam point.</strong> In a carboxylic acid the C=O and the O&ndash;H are on the <em>same</em> carbon. That is what makes the O&ndash;H hydrogen acidic: the carboxylate ion left behind, <span class="chem">RCOO<sup>&minus;</sup></span>, has its negative charge delocalised over both oxygen atoms.</p></div>
+`
+      },
+
+      {
+        id: "carboxyl-naming",
+        title: "Naming carboxylic acids",
+        html: `
+<div class="note"><p><strong>Naming rule.</strong> The suffix is <span class="chem">&ndash;oic acid</span>: change the <span class="chem">&ndash;ane</span> ending of the alkane to <span class="chem">&ndash;oic acid</span> (ethane &rarr; ethanoic acid). The carboxyl carbon is always C1, so the <span class="chem">&ndash;COOH</span> group itself needs no position number.</p></div>
+<ul>
+  <li><strong>Stem + <span class="chem">&ndash;oic acid</span>:</strong> count the carbons <em>including the carboxyl carbon</em>: methanoic acid, <span class="chem">HCOOH</span>; ethanoic acid, <span class="chem">CH<sub>3</sub>COOH</span>; propanoic acid, <span class="chem">CH<sub>3</sub>CH<sub>2</sub>COOH</span>; butanoic acid, <span class="chem">CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>COOH</span>.</li>
+  <li><strong>Numbering:</strong> the carboxyl carbon is always C1, so no position number is needed for the <span class="chem">&ndash;COOH</span> group itself. Number substituents from that end: 2-methylpropanoic acid is <span class="chem">(CH<sub>3</sub>)<sub>2</sub>CHCOOH</span>.</li>
+  <li><strong>Two carboxyl groups:</strong> a dioic acid &mdash; ethanedioic acid, <span class="chem">HOOC&ndash;COOH</span>; propane-1,3-dioic acid, <span class="chem">HOOC&ndash;CH<sub>2</sub>&ndash;COOH</span>. The two ends are numbered from the carboxyl carbons.</li>
+  <li><strong>Common names</strong> you may see: formic acid (methanoic), acetic acid (ethanoic), propionic acid (propanoic), butyric acid (butanoic). In exams, use the systematic names.</li>
+</ul>
+`
+      },
+
+      {
+        id: "ester-naming",
+        title: "Naming esters",
+        html: `
+<p>Esters are named from the two molecules that make them: the name has an <strong>alkyl</strong> group (from the alcohol) followed by the <strong>acid part</strong> (from the carboxylic acid). The acid loses the <span class="chem">&ndash;oic acid</span> ending and takes <span class="chem">&ndash;oate</span>; the alcohol becomes an alkyl prefix such as <span class="chem">methyl</span>, <span class="chem">ethyl</span> or <span class="chem">propyl</span>.</p>
+
+<table class="data">
+<caption>Building an ester name from an alcohol and a carboxylic acid</caption>
+<thead><tr><th>Alcohol part (alkyl prefix)</th><th>Acid part (stem + &ndash;oate)</th><th>Ester name and formula</th></tr></thead>
+<tbody>
+<tr><td>methanol &rarr; methyl</td><td>methanoic acid &rarr; methanoate</td><td><strong>methyl methanoate</strong>, <span class="chem">HCOOCH<sub>3</sub></span></td></tr>
+<tr><td>ethanol &rarr; ethyl</td><td>ethanoic acid &rarr; ethanoate</td><td><strong>ethyl ethanoate</strong>, <span class="chem">CH<sub>3</sub>COOCH<sub>2</sub>CH<sub>3</sub></span></td></tr>
+<tr><td>methanol &rarr; methyl</td><td>ethanoic acid &rarr; ethanoate</td><td><strong>methyl ethanoate</strong>, <span class="chem">CH<sub>3</sub>COOCH<sub>3</sub></span></td></tr>
+<tr><td>propan-1-ol &rarr; propyl</td><td>ethanoic acid &rarr; ethanoate</td><td><strong>propyl ethanoate</strong>, <span class="chem">CH<sub>3</sub>COOCH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub></span></td></tr>
+<tr><td>ethanol &rarr; ethyl</td><td>butanoic acid &rarr; butanoate</td><td><strong>ethyl butanoate</strong>, <span class="chem">CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>COOCH<sub>2</sub>CH<sub>3</sub></span></td></tr>
+</tbody>
+</table>
+
+<ul>
+  <li><strong>First word = alcohol part.</strong> The alkyl group is attached to the <em>single-bonded</em> oxygen of the <span class="chem">&ndash;COO&ndash;</span> linkage: &ldquo;ethyl&rdquo; means the alcohol was ethanol.</li>
+  <li><strong>Second word = acid part.</strong> This contains the carbonyl carbon: &ldquo;ethanoate&rdquo; means the acid was ethanoic acid. Split the name at the space to identify the two starting materials.</li>
+  <li><strong>Decoding example:</strong> <strong>ethyl propanoate</strong>, <span class="chem">CH<sub>3</sub>CH<sub>2</sub>COOCH<sub>2</sub>CH<sub>3</sub></span>, is made from ethanol (the ethyl group) and propanoic acid (the propanoate part).</li>
+</ul>
+
+<div class="tip"><p><strong>Exam tip.</strong> Naming the ester the wrong way round is a common mistake: the first part of the name comes from the <em>alcohol</em>, not the acid. &ldquo;Ethyl ethanoate&rdquo; is ethanol + ethanoic acid; &ldquo;methyl propanoate&rdquo; is methanol + propanoic acid.</p></div>
 `
       },
 
@@ -217,15 +264,8 @@
   <li><strong>Type:</strong> condensation / esterification. The reaction is reversible: it reaches an equilibrium, so the yield is less than 100 %.</li>
 </ul>
 
-<h4>Naming esters</h4>
-<p>The first part of the name is the <em>alkyl</em> group from the alcohol; the second part is the <em>alkanoate</em> from the acid (the acid name with <span class="chem">&ndash;oic acid</span> replaced by <span class="chem">&ndash;oate</span>):</p>
-<ul>
-  <li>ethanol + ethanoic acid &rarr; <strong>ethyl ethanoate</strong>, CH<sub>3</sub>COOCH<sub>2</sub>CH<sub>3</sub>.</li>
-  <li>methanol + ethanoic acid &rarr; methyl ethanoate, CH<sub>3</sub>COOCH<sub>3</sub>.</li>
-  <li>propan-1-ol + ethanoic acid &rarr; propyl ethanoate, CH<sub>3</sub>COOCH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>.</li>
-  <li>ethanol + butanoic acid &rarr; ethyl butanoate, CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>COOCH<sub>2</sub>CH<sub>3</sub>.</li>
-  <li>methanol + methanoic acid &rarr; methyl methanoate, HCOOCH<sub>3</sub>.</li>
-</ul>
+<h4>Naming the ester</h4>
+<p>The ester takes its name from the two reactants: the alcohol gives the alkyl prefix and the acid gives the <span class="chem">&ndash;oate</span> ending (ethanoic acid &rarr; ethanoate). Ethanol + ethanoic acid therefore gives <strong>ethyl ethanoate</strong>, <span class="chem">CH<sub>3</sub>COOCH<sub>2</sub>CH<sub>3</sub></span>. The full rules and worked examples are in <em>Naming esters</em> under Properties.</p>
 
 <h4>Where the atoms go</h4>
 <p>In the condensation the acid loses its &ndash;OH group and the alcohol loses the H of its &ndash;OH group; together they form water. The oxygen atom that remains in the ester, linking the carbonyl carbon to the alkyl group, is the oxygen of the <em>alcohol</em>. The carbonyl oxygen of the ester comes from the acid. This can be shown with an isotopically labelled alcohol (e.g. CH<sub>3</sub>CH<sub>2</sub><sup>18</sup>OH): the <sup>18</sup>O is found in the ester.</p>

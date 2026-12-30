@@ -189,9 +189,10 @@ H - C - C - H
 </table>
 
 <table class="data">
-<caption>Suffixes and prefixes for the functional groups</caption>
+<caption>Suffixes and prefixes for each family of organic compounds</caption>
 <thead><tr><th>Class</th><th>Part of the name</th><th>Example</th></tr></thead>
 <tbody>
+<tr><th scope="row">Alkane</th><td>–ane</td><td>ethane, CH<sub>3</sub>CH<sub>3</sub></td></tr>
 <tr><th scope="row">Alkene</th><td>–ene</td><td>but-1-ene, CH<sub>2</sub>=CHCH<sub>2</sub>CH<sub>3</sub></td></tr>
 <tr><th scope="row">Halogenoalkane</th><td>prefix: fluoro-, chloro-, bromo-, iodo-</td><td>2-bromopropane, CH<sub>3</sub>CHBrCH<sub>3</sub></td></tr>
 <tr><th scope="row">Alcohol</th><td>–ol</td><td>propan-2-ol, CH<sub>3</sub>CH(OH)CH<sub>3</sub></td></tr>

@@ -97,19 +97,11 @@
       },
 
       {
-        id: "halogenoalkane-classification",
-        title: "Classification and naming of halogenoalkanes",
+        id: "halogenoalkane-naming",
+        title: "Naming halogenoalkanes",
         html: `
-<h4>Classification: primary, secondary and tertiary</h4>
-<ul>
-  <li><strong>Primary (1&deg;):</strong> the carbon bonded to the halogen is joined to <em>one</em> other carbon atom. Example: 1-bromopropane, <span class="chem">CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>Br</span>; chloromethane, CH<sub>3</sub>Cl, is also classed as primary (the carbon is bonded to no other carbon).</li>
-  <li><strong>Secondary (2&deg;):</strong> the carbon bonded to the halogen is joined to <em>two</em> other carbon atoms. Example: 2-bromopropane, <span class="chem">CH<sub>3</sub>CHBrCH<sub>3</sub></span>; 2-chlorobutane.</li>
-  <li><strong>Tertiary (3&deg;):</strong> the carbon bonded to the halogen is joined to <em>three</em> other carbon atoms. Example: 2-bromo-2-methylpropane, <span class="chem">(CH<sub>3</sub>)<sub>3</sub>CBr</span>.</li>
-</ul>
-<p>The classification looks only at the carbon that carries the halogen. If a molecule contains more than one halogen atom, each one can be classified separately.</p>
-
-<h4>Naming halogenoalkanes</h4>
-<p>Halogenoalkanes are named as alkanes with a prefix for each halogen: <span class="chem">fluoro-</span>, <span class="chem">chloro-</span>, <span class="chem">bromo-</span> or <span class="chem">iodo-</span>. Number the chain so that the halogen atoms get the lowest possible numbers, and list the prefixes alphabetically (bromo before chloro before iodo).</p>
+<div class="note"><p><strong>Naming rule.</strong> Halogenoalkanes are named as <strong>alkanes with a halogen prefix</strong> &mdash; there is no suffix for the halogen, so the ending stays <span class="chem">&ndash;ane</span>. Build the name as halogen prefix + stem + <span class="chem">&ndash;ane</span>: <span class="chem">CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>Cl</span> is chloro- + prop- + &ndash;ane = <strong>1-chloropropane</strong>.</p></div>
+<p>The prefixes are <span class="chem">fluoro-</span>, <span class="chem">chloro-</span>, <span class="chem">bromo-</span> or <span class="chem">iodo-</span>. Number the chain so that the halogen atoms get the lowest possible numbers, and list the prefixes alphabetically (bromo before chloro before iodo).</p>
 <ul>
   <li><span class="chem">CH<sub>3</sub>CH<sub>2</sub>Br</span> &mdash; bromoethane</li>
   <li><span class="chem">CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>Cl</span> &mdash; 1-chloropropane</li>
@@ -117,6 +109,20 @@
   <li><span class="chem">CH<sub>2</sub>ClCH<sub>2</sub>Br</span> &mdash; 1-bromo-2-chloroethane</li>
   <li><span class="chem">CH<sub>3</sub>CH<sub>2</sub>C(Br)(CH<sub>3</sub>)CH(Cl)CH<sub>2</sub>CH<sub>3</sub></span> &mdash; 3-bromo-4-chloro-3-methylhexane</li>
 </ul>
+`
+      },
+
+      {
+        id: "halogenoalkane-classification",
+        title: "Classification of halogenoalkanes",
+        html: `
+<h4>Primary, secondary and tertiary</h4>
+<ul>
+  <li><strong>Primary (1&deg;):</strong> the carbon bonded to the halogen is joined to <em>one</em> other carbon atom. Example: 1-bromopropane, <span class="chem">CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>Br</span>; chloromethane, CH<sub>3</sub>Cl, is also classed as primary (the carbon is bonded to no other carbon).</li>
+  <li><strong>Secondary (2&deg;):</strong> the carbon bonded to the halogen is joined to <em>two</em> other carbon atoms. Example: 2-bromopropane, <span class="chem">CH<sub>3</sub>CHBrCH<sub>3</sub></span>; 2-chlorobutane.</li>
+  <li><strong>Tertiary (3&deg;):</strong> the carbon bonded to the halogen is joined to <em>three</em> other carbon atoms. Example: 2-bromo-2-methylpropane, <span class="chem">(CH<sub>3</sub>)<sub>3</sub>CBr</span>.</li>
+</ul>
+<p>The classification looks only at the carbon that carries the halogen. If a molecule contains more than one halogen atom, each one can be classified separately.</p>
 `
       },
 

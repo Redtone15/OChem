@@ -50,6 +50,34 @@
       },
 
       {
+        id: "polymer-naming",
+        title: "Naming addition polymers",
+        html: `
+<p>An addition polymer is named by writing <strong>poly</strong> in front of the name of its monomer, with the monomer name in brackets: the monomer <em>ethene</em> gives <strong>poly(ethene)</strong>. The brackets keep the prefix separate from the monomer name, so any substituent prefix stays inside them: chloroethene gives <strong>poly(chloroethene)</strong>, not &ldquo;polychloroethene&rdquo; as separate words.</p>
+
+<table class="data">
+<caption>Monomer names and polymer names</caption>
+<thead><tr><th>Monomer</th><th>Polymer</th><th>Repeat unit</th></tr></thead>
+<tbody>
+<tr><td>ethene, <span class="chem">CH<sub>2</sub>=CH<sub>2</sub></span></td><td><strong>poly(ethene)</strong></td><td><span class="chem">&ndash;CH<sub>2</sub>&ndash;CH<sub>2</sub>&ndash;</span></td></tr>
+<tr><td>propene, <span class="chem">CH<sub>2</sub>=CHCH<sub>3</sub></span></td><td><strong>poly(propene)</strong></td><td><span class="chem">&ndash;CH<sub>2</sub>&ndash;CH(CH<sub>3</sub>)&ndash;</span></td></tr>
+<tr><td>chloroethene, <span class="chem">CH<sub>2</sub>=CHCl</span></td><td><strong>poly(chloroethene)</strong> (PVC)</td><td><span class="chem">&ndash;CH<sub>2</sub>&ndash;CHCl&ndash;</span></td></tr>
+<tr><td>tetrafluoroethene, <span class="chem">CF<sub>2</sub>=CF<sub>2</sub></span></td><td><strong>poly(tetrafluoroethene)</strong> (PTFE)</td><td><span class="chem">&ndash;CF<sub>2</sub>&ndash;CF<sub>2</sub>&ndash;</span></td></tr>
+<tr><td>phenylethene (styrene), <span class="chem">C<sub>6</sub>H<sub>5</sub>CH=CH<sub>2</sub></span></td><td><strong>poly(phenylethene)</strong> (polystyrene)</td><td><span class="chem">&ndash;CH<sub>2</sub>&ndash;CH(C<sub>6</sub>H<sub>5</sub>)&ndash;</span></td></tr>
+</tbody>
+</table>
+
+<ul>
+  <li><strong>Ending:</strong> the monomer name ends in <span class="chem">&ndash;ene</span>. In the polymer the C=C has opened into single bonds, but the name is simply poly + (monomer name), so the written ending stays <span class="chem">&ndash;ene</span>.</li>
+  <li><strong>Repeat unit:</strong> the part of the chain inside the square brackets. The subscript <em>n</em> counts how many monomer units are joined together.</li>
+  <li><strong>From polymer name to monomer:</strong> remove the brackets and <em>poly</em>, and put back the C=C between the two carbon atoms that carried the open bonds. Poly(chloroethene) comes from chloroethene, <span class="chem">CH<sub>2</sub>=CHCl</span>.</li>
+</ul>
+
+<div class="tip"><p><strong>Exam tip.</strong> Write the bracketed form: poly(ethene), poly(chloroethene). The repeat unit must show two open bonds passing through the brackets, and every atom of the monomer must be present &mdash; nothing is added or lost in addition polymerisation.</p></div>
+`
+      },
+
+      {
         id: "polyethene",
         title: "Poly(ethene)",
         html: `

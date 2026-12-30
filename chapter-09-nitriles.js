@@ -23,13 +23,32 @@
     sections: [
       {
         id: "nitrile-group",
+        title: "The nitrile group",
+        html: `
+<p>A <span class="term">nitrile</span> contains the <strong>nitrile group</strong>, <span class="chem">&ndash;C&equiv;N</span>: a carbon atom triply bonded to a nitrogen atom and singly bonded to the rest of the molecule, <span class="chem">R&ndash;C&equiv;N</span>.</p>
+
+<h4>Structure and bonding</h4>
+<ul>
+  <li><strong>Linear group:</strong> the nitrile carbon is sp hybridised, so the atoms of <span class="chem">R&ndash;C&equiv;N</span> lie in a straight line with a bond angle of 180° at the nitrile carbon.</li>
+  <li><strong>Triple bond:</strong> the <span class="chem">C&equiv;N</span> bond is made of one σ bond and two π bonds. It is shorter and stronger than a C&ndash;C single bond.</li>
+  <li><strong>Polarity:</strong> nitrogen is more electronegative than carbon, so the bond is strongly polar, <span class="chem">C<sup>&delta;+</sup>&equiv;N<sup>&delta;&minus;</sup></span>. The electron-deficient nitrile carbon is attacked by <strong>nucleophiles</strong> such as water and hydroxide &mdash; the reason nitriles can be hydrolysed.</li>
+  <li><strong>General formula:</strong> a saturated acyclic mononitrile is <span class="chem">C<sub>n</sub>H<sub>2n&minus;1</sub>N</span>, counting the nitrile carbon as one of the n carbons. Ethanenitrile is <span class="chem">CH<sub>3</sub>CN</span>; propanenitrile is <span class="chem">CH<sub>3</sub>CH<sub>2</sub>CN</span>.</li>
+  <li><strong>Hydroxynitriles</strong> (cyanohydrins) have both <span class="chem">&ndash;OH</span> and <span class="chem">&ndash;CN</span> on the same carbon, <span class="chem">R<sub>2</sub>C(OH)CN</span>. They are made by nucleophilic addition of HCN to an aldehyde or ketone.</li>
+</ul>
+
+<div class="note"><p><strong>Exam point.</strong> The nitrile carbon is part of the carbon chain: it is counted as one of the carbons and becomes C1 when the compound is named. The triple bond also makes the <span class="chem">&ndash;C&equiv;N</span> group linear and gives it its polarity.</p></div>
+`
+      },
+
+      {
+        id: "nitrile-naming",
         title: "Naming nitriles",
         html: `
+<div class="note"><p><strong>Naming rule.</strong> The suffix is <span class="chem">&ndash;nitrile</span>, added to the stem for the <strong>total</strong> number of carbons <em>including the nitrile carbon</em>: <span class="chem">CH<sub>3</sub>CN</span> is ethanenitrile (two carbons &mdash; the CH<sub>3</sub> carbon and the nitrile carbon). The nitrile carbon is always C1.</p></div>
 <ul>
-  <li>The suffix is <span class="chem">-nitrile</span>, and the name includes <strong>the nitrile carbon as C1</strong> of the chain. Ethanenitrile is <span class="chem">CH<sub>3</sub>CN</span>: the nitrile carbon plus the methyl carbon makes a two-carbon chain.</li>
-  <li>Count the total number of carbons including the nitrile carbon: propanenitrile is <span class="chem">CH<sub>3</sub>CH<sub>2</sub>CN</span>, butanenitrile is <span class="chem">CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CN</span>.</li>
-  <li>No position number is needed for a simple nitrile, because the nitrile carbon can only be at the end of a chain: it has a single bond to just one other carbon. Branched chains are still possible &mdash; 2-methylpropanenitrile is <span class="chem">(CH<sub>3</sub>)<sub>2</sub>CHCN</span> &mdash; but the <span class="chem">&ndash;C&equiv;N</span> group itself is always terminal.</li>
-  <li>Hydroxynitriles (cyanohydrins) carry both <span class="chem">&ndash;OH</span> and <span class="chem">&ndash;CN</span> on the same carbon: name the chain as a nitrile and add <em>hydroxy</em> with its position, e.g. <span class="chem">CH<sub>3</sub>CH(OH)CN</span> is 2-hydroxypropanenitrile.</li>
+  <li><strong>Count every carbon:</strong> propanenitrile is <span class="chem">CH<sub>3</sub>CH<sub>2</sub>CN</span> (three carbons) and butanenitrile is <span class="chem">CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CN</span> (four carbons). The <span class="chem">&ndash;CN</span> carbon is written separately at the end of the formula, but it is counted in the name.</li>
+  <li><strong>No position number</strong> is needed for a simple nitrile, because the nitrile carbon can only be at the end of a chain: it has a single bond to just one other carbon. Branched chains are still possible &mdash; 2-methylpropanenitrile is <span class="chem">(CH<sub>3</sub>)<sub>2</sub>CHCN</span> &mdash; but the <span class="chem">&ndash;C&equiv;N</span> group itself is always terminal.</li>
+  <li><strong>Hydroxynitriles</strong> (cyanohydrins) carry both <span class="chem">&ndash;OH</span> and <span class="chem">&ndash;CN</span> on the same carbon: name the chain as a nitrile and add <em>hydroxy</em> with its position &mdash; <span class="chem">CH<sub>3</sub>CH(OH)CN</span> is 2-hydroxypropanenitrile and <span class="chem">(CH<sub>3</sub>)<sub>2</sub>C(OH)CN</span> is 2-hydroxy-2-methylpropanenitrile.</li>
 </ul>
 `
       },
@@ -45,6 +64,33 @@
 <p>Small nitriles such as ethanenitrile mix with water in all proportions, because the lone pairs on the nitrile nitrogen can form hydrogen bonds with water molecules. As the alkyl chain lengthens the solubility falls, for the same reason as in the alcohol and carbonyl homologous series.</p>
 
 <div class="tip"><p><strong>Exam tip.</strong> A saturated acyclic nitrile fits the general formula <span class="chem">C<sub>n</sub>H<sub>2n&minus;1</sub>N</span>, so you can use a molecular formula to rule a nitrile in or out. <span class="chem">C<sub>3</sub>H<sub>5</sub>N</span> fits (2n &minus; 1 = 5) and is propanenitrile; <span class="chem">C<sub>3</sub>H<sub>7</sub>N</span> does not fit any nitrile, because 2n &minus; 1 would have to be 7 &mdash; that formula belongs to the amine propylamine. Count the nitrile carbon as part of the chain every time.</p></div>
+`
+      },
+
+      {
+        id: "amine-naming",
+        title: "Naming amines",
+        html: `
+<p>A primary amine is named from the alkyl chain plus the suffix <span class="chem">&ndash;amine</span>, with a number for the position of the <span class="chem">&ndash;NH<sub>2</sub></span> group where one is needed.</p>
+
+<table class="data">
+<caption>Naming primary amines</caption>
+<thead><tr><th>Formula</th><th>Systematic name</th><th>Common name</th></tr></thead>
+<tbody>
+<tr><td><span class="chem">CH<sub>3</sub>NH<sub>2</sub></span></td><td><strong>methanamine</strong></td><td>methylamine</td></tr>
+<tr><td><span class="chem">CH<sub>3</sub>CH<sub>2</sub>NH<sub>2</sub></span></td><td><strong>ethanamine</strong></td><td>ethylamine</td></tr>
+<tr><td><span class="chem">CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>NH<sub>2</sub></span></td><td><strong>propan-1-amine</strong></td><td>propylamine</td></tr>
+<tr><td><span class="chem">CH<sub>3</sub>CH(NH<sub>2</sub>)CH<sub>3</sub></span></td><td><strong>propan-2-amine</strong></td><td>isopropylamine</td></tr>
+</tbody>
+</table>
+
+<ul>
+  <li><strong>Suffix <span class="chem">&ndash;amine</span>:</strong> added to the stem for the number of carbons in the chain: methanamine, ethanamine, propan-1-amine.</li>
+  <li><strong>Position:</strong> number the chain to give the carbon carrying the <span class="chem">&ndash;NH<sub>2</sub></span> group the lowest possible number. Methanamine and ethanamine need no number because the group can only be on C1; propan-2-amine needs the locant 2.</li>
+  <li><strong>Common names:</strong> amines are also named as <em>alkyl</em>amines &mdash; methylamine, ethylamine, propylamine. Both styles are used in 9701: ethylamine and ethanamine name the same compound, <span class="chem">CH<sub>3</sub>CH<sub>2</sub>NH<sub>2</sub></span>.</li>
+</ul>
+
+<div class="tip"><p><strong>Exam tip.</strong> Match the ending to the family: <span class="chem">&ndash;amine</span> for an amine (<span class="chem">&ndash;NH<sub>2</sub></span>), <span class="chem">&ndash;nitrile</span> for a nitrile (<span class="chem">&ndash;C&equiv;N</span>) and <span class="chem">&ndash;ol</span> for an alcohol (<span class="chem">&ndash;OH</span>). A primary amine has the formula <span class="chem">R&ndash;NH<sub>2</sub></span>: two hydrogen atoms on the nitrogen.</p></div>
 `
       },
 
@@ -179,6 +225,11 @@ CH<sub>3</sub>COCH<sub>3</sub> + HCN &rarr; (CH<sub>3</sub>)<sub>2</sub>C(OH)CN 
 <p>giving first the secondary amine, then the tertiary amine, and finally a quaternary ammonium salt. Using a large excess of ammonia makes it overwhelmingly likely that the halogenoalkane is attacked by an ammonia molecule rather than by an amine molecule, so the <strong>primary amine</strong> is the main product.</p>
 
 <div class="note"><p><strong>Classification.</strong> The 9701 syllabus states that the classification of amines (primary, secondary, tertiary, quaternary) <em>will not be tested at AS Level</em>. You need the preparation and the reason for using excess ammonia. The terms are still worth knowing: in a primary amine the nitrogen is attached to one carbon group (and two hydrogens), in a secondary amine to two, and in a tertiary amine to three.</p></div>
+
+<figure class="diagram">
+  {{svg:amine-classification}}
+  <figcaption>Amines are classified by how many R groups are bonded directly to the nitrogen atom: one in a primary amine, two in a secondary amine and three in a tertiary amine. Four R groups give the quaternary ammonium ion, R<sub>4</sub>N<sup>+</sup>.</figcaption>
+</figure>
 
 <h4>Properties of the primary amines</h4>
 <p>Like ammonia, amines are <strong>bases</strong>: the lone pair on nitrogen accepts a proton, so they neutralise acids and form salts. Ethylamine gives the ionic salt ethylammonium chloride with HCl:</p>

@@ -96,56 +96,56 @@
     intro: { direct: true },
 
     alkanes: {
-      properties: ['alkane-structure', 'alkane-properties', 'alkane-reactivity'],
+      properties: ['alkane-structure', 'alkane-naming', 'alkane-properties', 'alkane-reactivity'],
       production: ['fractional-distillation', 'cracking', 'hydrogenation'],
       reaction: ['combustion', 'environment', 'free-radical-substitution', 'mechanism', 'summary'],
       determination: ['alkane-tests', 'alkane-identification']
     },
 
     alkenes: {
-      properties: ['alkene-structure', 'alkene-reactivity', 'alkene-properties', 'alkene-structural-isomerism', 'alkene-geometric-isomerism'],
+      properties: ['alkene-structure', 'alkene-naming', 'alkene-reactivity', 'alkene-properties', 'alkene-structural-isomerism', 'alkene-geometric-isomerism'],
       production: ['alkene-elimination', 'alkene-dehydration', 'alkene-cracking'],
       reaction: ['alkene-addition-hydrogen', 'alkene-addition-steam', 'alkene-addition-hx', 'alkene-addition-halogens', 'alkene-mechanism-hbr', 'alkene-mechanism-br2', 'markovnikov', 'oxidation', 'polymerisation', 'summary'],
       determination: ['bromine-test']
     },
 
     polymerisation: {
-      properties: ['polyethene', 'pvc', 'other-polymers', 'disposal'],
-      production: ['what-is-polymerisation'],
+      properties: ['what-is-polymerisation', 'polymer-naming', 'polyethene', 'pvc', 'other-polymers', 'disposal'],
+      production: [],
       reaction: ['summary'],
       determination: ['repeat-units-from-monomer', 'repeat-units-from-polymer']
     },
 
     halogenoalkanes: {
-      properties: ['halogenoalkane-group', 'halogenoalkane-classification', 'halogenoalkane-properties'],
+      properties: ['halogenoalkane-group', 'halogenoalkane-naming', 'halogenoalkane-classification', 'halogenoalkane-properties'],
       production: ['halogenoalkane-from-alkane', 'halogenoalkane-from-alkene', 'halogenoalkane-from-alcohol'],
       reaction: ['halogenoalkane-hydrolysis', 'halogenoalkane-cyanide', 'halogenoalkane-ammonia', 'halogenoalkane-halide-test', 'sn2-mechanism', 'sn1-mechanism', 'sn1-sn2-comparison', 'elimination', 'halogenoalkane-summary'],
       determination: ['halogenoalkane-reactivity', 'halogenoalkane-testing']
     },
 
     alcohols: {
-      properties: ['alcohol-group', 'alcohol-properties', 'alcohol-acidity'],
+      properties: ['alcohol-group', 'alcohol-naming', 'alcohol-properties', 'alcohol-acidity'],
       production: ['alcohol-from-alkene-hydration', 'alcohol-from-alkene-diol', 'alcohol-from-halogenoalkane', 'alcohol-from-carbonyl', 'alcohol-from-carboxylic-acid', 'alcohol-from-ester'],
       reaction: ['oxidation-of-alcohols', 'alcohol-reaction-hx', 'alcohol-reaction-pcl3', 'alcohol-reaction-pcl5', 'alcohol-reaction-socl2', 'alcohol-reaction-sodium', 'alcohol-dehydration', 'alcohol-combustion', 'esterification-of-alcohols', 'alcohols-summary'],
       determination: ['iodoform-test']
     },
 
     'carboxylic-acids': {
-      properties: ['carboxyl-group', 'carboxyl-properties', 'carboxyl-acidity'],
+      properties: ['carboxyl-group', 'carboxyl-naming', 'ester-naming', 'carboxyl-properties', 'carboxyl-acidity'],
       production: ['acid-from-oxidation', 'acid-from-nitrile', 'acid-from-ester'],
       reaction: ['acid-with-metals', 'acid-with-alkali', 'acid-with-carbonates', 'acid-with-ammonia', 'acid-alcohol-carbonyl-comparison', 'esterification', 'ester-hydrolysis', 'acid-reduction-lialh4', 'acid-interconversions', 'acids-and-esters-summary'],
       determination: ['acid-tests', 'acid-test-interpretation']
     },
 
     carbonyls: {
-      properties: ['carbonyl-group', 'carbonyl-properties'],
+      properties: ['carbonyl-group', 'carbonyl-naming', 'carbonyl-properties'],
       production: ['carbonyl-from-primary-alcohol', 'carbonyl-from-secondary-alcohol', 'carbonyl-from-alkene'],
       reaction: ['carbonyl-reduction-nabh4', 'carbonyl-reduction-lialh4', 'nucleophilic-addition-hcn'],
       determination: ['test-24-dnph', 'test-fehling-tollens', 'test-iodoform-carbonyl', 'identifying-an-unknown']
     },
 
     nitriles: {
-      properties: ['nitrile-group', 'nitrile-properties'],
+      properties: ['nitrile-group', 'nitrile-naming', 'nitrile-properties', 'amine-naming'],
       production: ['making-nitriles', 'hydroxynitriles', 'amines-from-halogenoalkanes'],
       reaction: ['nitrile-acid-hydrolysis', 'nitrile-alkaline-hydrolysis', 'nitrogen-compound-summary'],
       determination: ['nitrile-determination']
@@ -438,11 +438,9 @@
     var statsEl = document.getElementById('landing-stats');
     var indexEl = document.getElementById('landing-index');
     if (!statsEl && !indexEl) return;
-    var sections = 0;
     var diagrams = 0;
     var tables = 0;
     for (var i = 0; i < chapters.length; i++) {
-      sections += chapters[i].sections.length;
       for (var j = 0; j < chapters[i].sections.length; j++) {
         var html = chapters[i].sections[j].html;
         diagrams += (html.match(/<svg\b/g) || []).length;
@@ -457,7 +455,6 @@
     if (statsEl) {
       var stats = [
         [chapters.length, 'chapters'],
-        [sections, 'topics'],
         [diagrams, 'mechanism diagrams'],
         [tables, 'tables']
       ];
@@ -474,7 +471,6 @@
         cards += '<button class="landing-card" type="button" data-chapter-index="' + c + '">' +
           '<span class="landing-card-num" aria-hidden="true">' + escapeHtml(displayNumber(chapters[c])) + '</span>' +
           '<span class="landing-card-title">' + escapeHtml(chapters[c].title) + '</span>' +
-          '<span class="landing-card-count" aria-hidden="true">' + chapters[c].sections.length + ' topics</span>' +
           '</button>';
       }
       indexEl.innerHTML = cards;
@@ -952,15 +948,14 @@
     }
   });
 
-  function scrollToElement(el, block) {
-    if (!el || typeof el.getBoundingClientRect !== 'function') return;
+  /* Animated scroll to an absolute document position. Shared by chapter/topic
+     jumps (scrollToElement) and the header title's "back to top". */
+  function scrollToPosition(target) {
     cancelScrollAnim();
     var y = window.scrollY || window.pageYOffset || 0;
     var vh = window.innerHeight || document.documentElement.clientHeight || 0;
     var maxY = Math.max(0, Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - vh);
-    var rect = el.getBoundingClientRect();
-    var offset = block === 'center' ? (vh - rect.height) / 2 : scrollPaddingTop();
-    var target = Math.max(0, Math.min(maxY, y + rect.top - offset));
+    target = Math.max(0, Math.min(maxY, target));
     var distance = Math.abs(target - y);
     if (distance < 2 || reduceMotion()) {
       window.scrollTo({ top: target, behavior: 'instant' });
@@ -1005,6 +1000,74 @@
       }
     }
     scrollAnimFrame = window.requestAnimationFrame(step);
+  }
+
+  function scrollToElement(el, block) {
+    if (!el || typeof el.getBoundingClientRect !== 'function') return;
+    var y = window.scrollY || window.pageYOffset || 0;
+    var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    var rect = el.getBoundingClientRect();
+    var offset = block === 'center' ? (vh - rect.height) / 2 : scrollPaddingTop();
+    scrollToPosition(y + rect.top - offset);
+  }
+
+  var pageVeil = null;
+  var veilActive = false;
+  var veilJumpTimer = 0;
+  var veilLiftTimer = 0;
+
+  function ensureVeil() {
+    if (!pageVeil) {
+      pageVeil = document.createElement('div');
+      pageVeil.className = 'page-veil';
+      pageVeil.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(pageVeil);
+    }
+    return pageVeil;
+  }
+
+  function goToTop() {
+    if (drawerOpen) closeDrawer();
+    if (veilActive) return;
+    var y = window.scrollY || window.pageYOffset || 0;
+    var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    lastTopicPinnedChapter = -1;
+    if (y < 2) return;
+    /* A short hop still glides. From further away the page dips to black,
+       jumps to the top in one step, then fades back in, so every chapter in
+       between is skipped instead of streaking past. */
+    if (reduceMotion() || y <= vh * 1.25) {
+      scrollToPosition(0);
+      return;
+    }
+    var veil = ensureVeil();
+    veilActive = true;
+    cancelScrollAnim();
+    suspendSpy(900);
+    veil.classList.add('is-active');
+    window.clearTimeout(veilJumpTimer);
+    window.clearTimeout(veilLiftTimer);
+    veilJumpTimer = window.setTimeout(function () {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      lastTopicPinnedChapter = -1;
+      applyActive(-1);
+      veilLiftTimer = window.setTimeout(function () {
+        veil.classList.remove('is-active');
+        veilActive = false;
+      }, 70);
+    }, 170);
+  }
+
+  /* The header title always returns to the very top of the page. Intercepting
+     the anchor also makes repeated clicks work (a plain #top link is a no-op
+     once the URL already ends in #top). */
+  var titleLink = document.querySelector('.site-title a');
+  if (titleLink) {
+    titleLink.addEventListener('click', function (event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+      event.preventDefault();
+      goToTop();
+    });
   }
 
   function goToChapter(index) {

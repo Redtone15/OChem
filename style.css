@@ -1017,14 +1017,6 @@ html[data-theme="dark"] .icon-moon {
   min-width: 0;
 }
 
-.landing-card-count {
-  flex: none;
-  color: var(--text-faint);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-}
-
 
 /* 6. Chapter typography --------------------------------------------------- */
 
@@ -2047,9 +2039,28 @@ html[data-theme="dark"] .diagram-missing code {
   text-decoration-style: solid;
 }
 
+/* Fade curtain for long "back to top" jumps from the header title: the page
+   fades to black, scrolls to the top instantly, then fades back in, so the
+   chapters in between are never flown past. */
+.page-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: #000000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease;
+}
+
+.page-veil.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
 @media print {
   .search-trigger,
-  .search-overlay {
+  .search-overlay,
+  .page-veil {
     display: none !important;
   }
 }
@@ -2692,8 +2703,7 @@ html.sidebar-collapsed .sidebar-reopen {
   box-shadow: 0 0 20px rgba(59, 140, 255, 0.2);
 }
 
-.landing-card:hover .landing-card-num,
-.landing-card:hover .landing-card-count {
+.landing-card:hover .landing-card-num {
   color: var(--neon-blue);
 }
 
@@ -2703,8 +2713,7 @@ html.sidebar-collapsed .sidebar-reopen {
   box-shadow: 0 0 20px rgba(255, 51, 77, 0.2);
 }
 
-.landing-card:nth-child(even):hover .landing-card-num,
-.landing-card:nth-child(even):hover .landing-card-count {
+.landing-card:nth-child(even):hover .landing-card-num {
   color: var(--neon-red);
 }
 

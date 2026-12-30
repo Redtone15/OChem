@@ -40,8 +40,10 @@
     sections: [
       {
         id: "alcohol-group",
-        title: "The alcohol group, classification and naming",
+        title: "The alcohol group and classification",
         html: `
+<p><span class="term">Alcohols</span> contain the <strong>hydroxyl group</strong>, <span class="chem">&ndash;OH</span>, attached to a saturated carbon atom. A saturated alcohol with one OH group has the general formula <span class="chem">C<sub>n</sub>H<sub>2n+1</sub>OH</span> (also written <span class="chem">C<sub>n</sub>H<sub>2n+2</sub>O</span>). The O&ndash;H bond is polar and the oxygen atom carries two lone pairs, which is why alcohols can hydrogen-bond with each other and with water.</p>
+
 <h4>Primary, secondary and tertiary alcohols</h4>
 <p>Alcohols are classified by the number of carbon atoms attached to the <strong>carbon that carries the OH group</strong> (the carbinol carbon):</p>
 <ul>
@@ -49,13 +51,24 @@
   <li><strong>Secondary (2&deg;):</strong> two carbons attached: <span class="chem">R<sub>2</sub>CHOH</span>. Examples: propan-2-ol <span class="chem">CH<sub>3</sub>CH(OH)CH<sub>3</sub></span>, butan-2-ol.</li>
   <li><strong>Tertiary (3&deg;):</strong> three carbons attached: <span class="chem">R<sub>3</sub>COH</span>. Example: 2-methylpropan-2-ol <span class="chem">(CH<sub>3</sub>)<sub>3</sub>COH</span>.</li>
 </ul>
-<p>A molecule can contain more than one OH group. These are named as diols, triols and so on: ethane-1,2-diol <span class="chem">HOCH<sub>2</sub>CH<sub>2</sub>OH</span> (made from ethene with cold dilute KMnO<sub>4</sub>) and propane-1,2,3-triol (glycerol) <span class="chem">HOCH<sub>2</sub>CH(OH)CH<sub>2</sub>OH</span>. Each OH group in a diol is classified separately: in propane-1,2,3-triol the middle OH is secondary and the two end OH groups are primary.</p>
+<p>A molecule can contain more than one OH group: ethane-1,2-diol, <span class="chem">HOCH<sub>2</sub>CH<sub>2</sub>OH</span> (made from ethene with cold dilute KMnO<sub>4</sub>), and propane-1,2,3-triol (glycerol), <span class="chem">HOCH<sub>2</sub>CH(OH)CH<sub>2</sub>OH</span>. Each OH group is classified separately: in propane-1,2,3-triol the middle OH is secondary and the two end OH groups are primary.</p>
 
-<h4>Naming alcohols</h4>
+<figure class="diagram">
+  {{svg:alcohol-classification}}
+  <figcaption>The three classes of alcohol, decided by how many R groups are bonded directly to the carbinol carbon (the carbon carrying the &ndash;OH group).</figcaption>
+</figure>
+`
+      },
+
+      {
+        id: "alcohol-naming",
+        title: "Naming alcohols",
+        html: `
+<div class="note"><p><strong>Naming rule.</strong> The suffix is <span class="chem">&ndash;ol</span>: change the <span class="chem">&ndash;ane</span> ending of the alkane to <span class="chem">&ndash;ol</span> (ethane &rarr; ethanol) and number the longest chain so that the carbon carrying the OH group gets the lowest possible number.</p></div>
 <ul>
-  <li>The suffix is <span class="chem">&ndash;ol</span>. Number the longest chain so that the OH group gets the lowest possible number: butan-1-ol, butan-2-ol.</li>
-  <li>With two or more OH groups the suffix is <span class="chem">&ndash;diol</span> or <span class="chem">&ndash;triol</span>, and a number is needed for each: ethane-1,2-diol; propane-1,2,3-triol.</li>
-  <li>Branches are named as prefixes: 2-methylpropan-2-ol is <span class="chem">(CH<sub>3</sub>)<sub>3</sub>COH</span> &mdash; the longest chain containing the OH carbon has three carbons, and there is a methyl group on C2.</li>
+  <li><strong>One OH group:</strong> methanol (<span class="chem">CH<sub>3</sub>OH</span>) and ethanol (<span class="chem">CH<sub>3</sub>CH<sub>2</sub>OH</span>) need no number because the OH must be on C1; for longer chains the position goes before the suffix: propan-1-ol (<span class="chem">CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>OH</span>), propan-2-ol (<span class="chem">CH<sub>3</sub>CH(OH)CH<sub>3</sub></span>), butan-2-ol.</li>
+  <li><strong>Two or more OH groups:</strong> the suffix is <span class="chem">&ndash;diol</span> or <span class="chem">&ndash;triol</span>, and a number is needed for each OH group: ethane-1,2-diol (<span class="chem">HOCH<sub>2</sub>CH<sub>2</sub>OH</span>); propane-1,2,3-triol (<span class="chem">HOCH<sub>2</sub>CH(OH)CH<sub>2</sub>OH</span>).</li>
+  <li><strong>Branches:</strong> are named as prefixes: 2-methylpropan-2-ol is <span class="chem">(CH<sub>3</sub>)<sub>3</sub>COH</span> &mdash; the longest chain containing the OH carbon has three carbons, and there is a methyl group on C2.</li>
 </ul>
 `
       },

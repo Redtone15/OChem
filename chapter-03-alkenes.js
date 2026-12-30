@@ -50,6 +50,37 @@
       },
 
       {
+        id: "alkene-naming",
+        title: "Naming alkenes",
+        html: `
+<p>Alkenes are named like alkanes, but the ending changes from <span class="chem">&ndash;ane</span> to <span class="chem">&ndash;ene</span> to show the C=C double bond: ethene, propene, but-1-ene. The double bond takes priority for numbering: number the chain from the end nearer the C=C so that the two double-bonded carbons get the lowest possible numbers.</p>
+
+<table class="data">
+<caption>Naming straight-chain alkenes</caption>
+<thead><tr><th>Formula</th><th>Name</th><th>Why this name</th></tr></thead>
+<tbody>
+<tr><td><span class="chem">CH<sub>2</sub>=CH<sub>2</sub></span></td><td><strong>ethene</strong></td><td>Two carbons; the C=C can only be between C1 and C2, so no number is needed.</td></tr>
+<tr><td><span class="chem">CH<sub>3</sub>CH=CH<sub>2</sub></span></td><td><strong>propene</strong></td><td>Three carbons; the double bond can only be at the end, so no number is needed.</td></tr>
+<tr><td><span class="chem">CH<sub>2</sub>=CHCH<sub>2</sub>CH<sub>3</sub></span></td><td><strong>but-1-ene</strong></td><td>Four carbons; the C=C starts at C1 (number from the left).</td></tr>
+<tr><td><span class="chem">CH<sub>3</sub>CH=CHCH<sub>3</sub></span></td><td><strong>but-2-ene</strong></td><td>Four carbons; the C=C starts at C2 (numbering from either end gives 2).</td></tr>
+<tr><td><span class="chem">CH<sub>2</sub>=CHCH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub></span></td><td><strong>pent-1-ene</strong></td><td>Five carbons; the C=C starts at C1.</td></tr>
+</tbody>
+</table>
+
+<h4>Rules for naming alkenes</h4>
+<ul>
+  <li><strong>Position number:</strong> the number goes immediately before <span class="chem">&ndash;ene</span> &mdash; write <strong>but-1-ene</strong>, not &ldquo;1-butene&rdquo;. The C=C gets the lowest possible locant, even if that means a branch gets a higher one: <span class="chem">CH<sub>2</sub>=CHCH(CH<sub>3</sub>)CH<sub>3</sub></span> is <strong>3-methylbut-1-ene</strong> (double bond at C1, not C2).</li>
+  <li><strong>Branches:</strong> name them as prefixes with their positions after the double bond has been numbered: <span class="chem">(CH<sub>3</sub>)<sub>2</sub>C=CH<sub>2</sub></span> is <strong>2-methylpropene</strong>; <span class="chem">(CH<sub>3</sub>)<sub>2</sub>C=CHCH<sub>3</sub></span> is <strong>2-methylbut-2-ene</strong>.</li>
+  <li><strong>Two double bonds:</strong> keep the <em>a</em> of the stem and use <span class="chem">&ndash;diene</span>, with a locant for each double bond: <span class="chem">CH<sub>2</sub>=CHCH=CH<sub>2</sub></span> is <strong>buta-1,3-diene</strong>.</li>
+  <li><strong>Ring alkenes:</strong> a ring containing a C=C is named as a <strong>cyclo</strong>alkene, with the two carbons of the double bond numbered C1 and C2: cyclohexene, <span class="chem">C<sub>6</sub>H<sub>10</sub></span>.</li>
+  <li><strong>cis and trans:</strong> when each carbon of the C=C carries two different groups, put <em>cis-</em> or <em>trans-</em> in front of the name: cis-but-2-ene and trans-but-2-ene.</li>
+</ul>
+
+<div class="tip"><p><strong>From name to structure.</strong> Decode the name in three steps: the <strong>stem</strong> gives the length of the chain, <span class="chem">&ndash;ene</span> gives the C=C, and the <strong>number</strong> before <span class="chem">&ndash;ene</span> tells you which carbon the double bond starts at. For hex-2-ene, draw a six-carbon chain and place the double bond between C2 and C3.</p></div>
+`
+      },
+
+      {
         id: "alkene-reactivity",
         title: "Why alkenes are reactive",
         html: `

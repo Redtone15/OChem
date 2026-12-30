@@ -24,6 +24,42 @@
       },
 
       {
+        id: "alkane-naming",
+        title: "Naming alkanes",
+        html: `
+<p>Alkanes are named from the <strong>stem</strong> for the number of carbon atoms in the longest chain plus the suffix <span class="chem">&ndash;ane</span>. Because alkanes have no functional group, no position number is needed for a straight-chain alkane &mdash; the ending <span class="chem">&ndash;ane</span> alone tells you the compound is a saturated hydrocarbon.</p>
+
+<table class="data">
+<caption>Stems and names of the first six straight-chain alkanes</caption>
+<thead><tr><th>Number of carbons</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
+<tbody>
+<tr><th scope="row">Stem</th><td>meth-</td><td>eth-</td><td>prop-</td><td>but-</td><td>pent-</td><td>hex-</td></tr>
+<tr><th scope="row">Alkane (stem + <span class="chem">&ndash;ane</span>)</th><td>methane<br><span class="chem">CH<sub>4</sub></span></td><td>ethane<br><span class="chem">C<sub>2</sub>H<sub>6</sub></span></td><td>propane<br><span class="chem">C<sub>3</sub>H<sub>8</sub></span></td><td>butane<br><span class="chem">C<sub>4</sub>H<sub>10</sub></span></td><td>pentane<br><span class="chem">C<sub>5</sub>H<sub>12</sub></span></td><td>hexane<br><span class="chem">C<sub>6</sub>H<sub>14</sub></span></td></tr>
+</tbody>
+</table>
+
+<h4>Branched alkanes</h4>
+<ol>
+<li>Find the <strong>longest continuous carbon chain</strong>; its length gives the stem, and the ending is still <span class="chem">&ndash;ane</span>.</li>
+<li>Name each branch as an <strong>alkyl group</strong>: <span class="chem">CH<sub>3</sub>&ndash;</span> is <strong>methyl</strong> and <span class="chem">CH<sub>3</sub>CH<sub>2</sub>&ndash;</span> is <strong>ethyl</strong>.</li>
+<li><strong>Number the chain</strong> from the end that gives the branches the lowest possible numbers.</li>
+<li>Write the position number before the branch name. Use <strong>di-</strong> or <strong>tri-</strong> for two or three identical branches, and list different branches <strong>alphabetically</strong> (ethyl before methyl). Use hyphens between numbers and letters and commas between numbers.</li>
+</ol>
+<ul>
+  <li><span class="chem">CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub></span> &mdash; <strong>2-methylbutane</strong> (a four-carbon chain with a methyl branch on C2).</li>
+  <li><span class="chem">(CH<sub>3</sub>)<sub>4</sub>C</span> &mdash; <strong>2,2-dimethylpropane</strong> (a three-carbon chain with two methyl branches on C2).</li>
+  <li><span class="chem">CH<sub>3</sub>CH<sub>2</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub></span> &mdash; <strong>3-methylpentane</strong>.</li>
+  <li><span class="chem">CH<sub>3</sub>CH(CH<sub>3</sub>)CH(CH<sub>2</sub>CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub></span> &mdash; <strong>3-ethyl-2-methylpentane</strong> (ethyl before methyl in alphabetical order).</li>
+</ul>
+
+<h4>Cyclic alkanes</h4>
+<p>A ring of carbon atoms is named by adding the prefix <strong>cyclo-</strong> before the stem and keeping the <span class="chem">&ndash;ane</span> ending: cyclopropane, C<sub>3</sub>H<sub>6</sub>; cyclobutane, C<sub>4</sub>H<sub>8</sub>; cyclohexane, C<sub>6</sub>H<sub>12</sub>. A cyclic alkane with one ring has the general formula <span class="chem">C<sub>n</sub>H<sub>2n</sub></span>.</p>
+
+<div class="tip"><p><strong>Exam tip.</strong> Read the name in two parts: the <strong>ending</strong> tells you the family (<span class="chem">&ndash;ane</span> = alkane, saturated, no functional group) and the <strong>stem</strong> tells you the number of carbons in the longest chain. If a name ends in <span class="chem">&ndash;ane</span>, the compound contains only C&ndash;C and C&ndash;H single bonds.</p></div>
+`
+      },
+
+      {
         id: "alkane-properties",
         title: "Physical properties of alkanes",
         html: `
