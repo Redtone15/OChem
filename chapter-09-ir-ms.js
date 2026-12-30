@@ -1,5 +1,5 @@
-/* chapter-10-ir-ms.js — CIE 9701 Organic Chemistry revision notes
- * Chapter 10: Infrared and mass spectrometry (Topics 22.1 and 22.2)
+/* chapter-09-ir-ms.js — CIE 9701 Organic Chemistry revision notes
+ * Chapter 9: Infrared and mass spectrometry (Topics 22.1 and 22.2)
  * Plain script. Pushes one chapter onto window.OCHEM.chapters.
  */
 (function () {
@@ -10,7 +10,7 @@
 
   window.OCHEM.chapters.push({
     id: 'ir-ms',
-    number: 10,
+    number: 9,
     title: 'Infrared & Mass Spectrometry',
     sections: [
 
@@ -60,7 +60,7 @@
 <p>These are the bonds and ranges given in the Data section of the syllabus. Learn the ranges together with their shapes: shape is often the quickest way to tell an alcohol from a carboxylic acid, and both contain an O&ndash;H bond.</p>
 
 <table class="data">
-  <caption>Table 10.1 &middot; Characteristic infrared absorption frequencies for selected bonds</caption>
+  <caption>Table 9.1 &middot; Characteristic infrared absorption frequencies for selected bonds</caption>
   <thead>
     <tr><th scope="col">Bond</th><th scope="col">Functional groups containing the bond</th><th scope="col">Range / cm<sup>&minus;1</sup></th><th scope="col">Appearance</th><th scope="col">How to use it</th></tr>
   </thead>
@@ -163,7 +163,7 @@
 <p>Work through a spectrum in a fixed order. Read the high-wavenumber region first (is there an O&ndash;H or an N&ndash;H?), then the 2200&ndash;2250 region (is there a C&equiv;N?), then the carbonyl region (is there a C=O?), and finally the C&ndash;O region. Then decide which functional group the combination fits.</p>
 
 <table class="data">
-  <caption>Table 10.2 &middot; A decision path for an infrared spectrum</caption>
+  <caption>Table 9.2 &middot; A decision path for an infrared spectrum</caption>
   <thead>
     <tr><th scope="col">Step</th><th scope="col">Look for</th><th scope="col">If present</th><th scope="col">If absent</th></tr>
   </thead>
@@ -238,7 +238,7 @@
 <p>Every peak in the spectrum can be accounted for as some fragment or rearrangement ion. The molecular ion may be very small (or may not be observed at all) if the molecule fragments easily.</p>
 
 <table class="data">
-  <caption>Table 10.3 &middot; Common fragment ions to recognise</caption>
+  <caption>Table 9.3 &middot; Common fragment ions to recognise</caption>
   <thead>
     <tr><th scope="col">m/z</th><th scope="col">Fragment ion</th><th scope="col">Typical origin</th></tr>
   </thead>
@@ -300,7 +300,7 @@
 <p>Bromine and chlorine each have two isotopes whose masses differ by 2 units. A compound containing one of these atoms therefore shows a peak two mass units above the molecular ion: the <strong>[M + 2] peak</strong>. The relative heights of M and [M + 2] reveal which halogen is present.</p>
 
 <table class="data">
-  <caption>Table 10.4 &middot; Isotope patterns for chlorine and bromine</caption>
+  <caption>Table 9.4 &middot; Isotope patterns for chlorine and bromine</caption>
   <thead>
     <tr><th scope="col">Halogen atom(s)</th><th scope="col">Natural isotopes and abundance</th><th scope="col">M : [M + 2] height ratio</th><th scope="col">What the pattern shows</th></tr>
   </thead>
@@ -374,7 +374,7 @@
 
 <h4>Summary of key facts</h4>
 <table class="data">
-  <caption>Table 10.5 &middot; Infrared spectroscopy and mass spectrometry at a glance</caption>
+  <caption>Table 9.5 &middot; Infrared spectroscopy and mass spectrometry at a glance</caption>
   <thead>
     <tr><th scope="col">Technique</th><th scope="col">What it gives</th><th scope="col">Key points to remember</th></tr>
   </thead>

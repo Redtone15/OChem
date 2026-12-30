@@ -532,10 +532,9 @@
     if (persist) {
       try { window.localStorage.setItem(SIDEBAR_KEY, sidebarCollapsed ? '1' : '0'); } catch (error) { /* storage unavailable */ }
     }
-    /* Widths change, so chapter offsets must be re-measured once the
-       transition has settled (and once more immediately, for reduced motion). */
+    /* The reading column reflows in one step (no width transition), so one
+       deferred measurement is enough; a trailing timer would only repeat it. */
     scheduleMeasure();
-    window.setTimeout(scheduleMeasure, 380);
   }
 
   function initSidebarCollapse() {
@@ -1211,7 +1210,7 @@
       var mid = '<mark>' + escapeHtml(it.text.slice(hits[h].pos, hits[h].pos + query.length)) + '</mark>';
       var post = escapeHtml(it.text.slice(hits[h].pos + query.length, end)) + (end < it.text.length ? '…' : '');
       var where = chapters[it.chapterIndex].title + (it.groupTitle ? ' · ' + it.groupTitle : '') + ' · ' + it.title;
-      out += '<li><button class="search-result" type="button" role="option" aria-selected="false" data-hit="' + h + '">' +
+      out += '<li style="--i:' + Math.min(h, 9) + '"><button class="search-result" type="button" role="option" aria-selected="false" data-hit="' + h + '">' +
         '<span class="search-result-where">' + escapeHtml(where) + '</span>' +
         '<span class="search-result-snippet">' + pre + mid + post + '</span>' +
         '</button></li>';
@@ -1292,8 +1291,19 @@
     }
   }
 
+  var searchCloseTimer = 0;
+
+  function prefersReducedMotion() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
   function openSearch() {
     if (!searchOverlay) return;
+    if (searchCloseTimer) {
+      window.clearTimeout(searchCloseTimer);
+      searchCloseTimer = 0;
+    }
+    searchOverlay.classList.remove('is-closing');
     searchReturnFocus = document.activeElement;
     searchOverlay.hidden = false;
     searchOpen = true;
@@ -1308,12 +1318,24 @@
 
   function closeSearch(restoreFocus) {
     if (!searchOverlay || !searchOpen) return;
-    searchOverlay.hidden = true;
     searchOpen = false;
     root.classList.remove('search-open');
     if (restoreFocus !== false && searchReturnFocus && typeof searchReturnFocus.focus === 'function') {
       focusWithoutScroll(searchReturnFocus);
     }
+    var finishClose = function () {
+      searchCloseTimer = 0;
+      searchOverlay.hidden = true;
+      searchOverlay.classList.remove('is-closing');
+    };
+    if (prefersReducedMotion()) {
+      finishClose();
+      return;
+    }
+    /* Let the dialog float up and fade before hiding it; pointer-events are
+       switched off by .is-closing so it cannot be clicked mid-transition. */
+    searchOverlay.classList.add('is-closing');
+    searchCloseTimer = window.setTimeout(finishClose, 180);
   }
 
   if (searchTrigger) searchTrigger.addEventListener('click', openSearch);

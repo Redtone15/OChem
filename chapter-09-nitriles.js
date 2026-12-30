@@ -198,7 +198,7 @@ CH<sub>3</sub>COCH<sub>3</sub> + HCN &rarr; (CH<sub>3</sub>)<sub>2</sub>C(OH)CN 
 <p>Every AS reaction of nitriles and amines in one table. Learn the reagents and conditions together, because the conditions carry as many marks as the reagents.</p>
 
 <table class="data">
-  <caption>Table 9.1 &middot; Nitrogen compounds: all AS reactions</caption>
+  <caption>Table S.1 &middot; Nitrogen compounds: all AS reactions</caption>
   <thead>
     <tr><th scope="col">Conversion</th><th scope="col">Reagents</th><th scope="col">Conditions</th><th scope="col">Observation / note</th></tr>
   </thead>
