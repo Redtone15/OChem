@@ -15,3 +15,14 @@ pdf-dump*.txt
 # Diagram linter + rendered check images (scratch)
 _*.html
 _*.png
+
+# AI agent state, memory and task logs
+.workbuddy/
+.workbuddy-ai/
+*.miora
+AGENTS.md
+AGENT.md
+agent.md
+CLAUDE.md
+.claude/
+.miora/
