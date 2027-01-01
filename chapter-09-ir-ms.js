@@ -19,15 +19,13 @@
         id: 'ir-basics',
         title: 'How infrared spectroscopy identifies functional groups',
         html: `
-<p class="note"><strong>Topics 22.1 and 22.2 coverage.</strong> This chapter covers the whole of the analytical techniques topic: analysing an infrared spectrum to identify functional groups (22.1.1); analysing mass spectra in terms of m/e values and isotopic abundances (22.2.1); calculating relative atomic mass from isotopic abundances or from a mass spectrum (22.2.2); deducing the molecular mass from the molecular ion peak (22.2.3); suggesting the identity of molecules formed by simple fragmentation (22.2.4); deducing the number of carbon atoms from the [M + 1]<sup>+</sup> peak (22.2.5); and detecting bromine and chlorine from the [M + 2]<sup>+</sup> peak (22.2.6).</p>
-
 <p>Infrared (IR) spectroscopy is used to identify <strong>functional groups</strong>. A covalent bond is not rigid: it behaves like a spring and vibrates at a frequency that depends on the masses of the two atoms and on the strength of the bond. When infrared radiation of exactly that frequency passes through the sample, the bond absorbs it and the vibration becomes more energetic.</p>
 
 <h4>What an infrared spectrum looks like</h4>
 <ul>
   <li>The <strong>x-axis is wavenumber</strong>, measured in cm<sup>&minus;1</sup>. It is plotted from about 4000 cm<sup>&minus;1</sup> on the left down to about 500 cm<sup>&minus;1</sup> on the right, so the numbers <em>decrease</em> to the right.</li>
   <li>The <strong>y-axis is percentage transmittance</strong>, from 0 % at the bottom to 100 % at the top. A bond that absorbs infrared radiation lets less radiation through, so an absorption appears as a <strong>trough</strong> pointing downwards.</li>
-  <li>An absorption is described by its <strong>position</strong> (wavenumber), its <strong>shape</strong> (broad or sharp) and its <strong>intensity</strong> (strong or weak). All three carry information, and examiners award marks for the shape as well as the position.</li>
+  <li>An absorption is described by its <strong>position</strong> (wavenumber), its <strong>shape</strong> (broad or sharp) and its <strong>intensity</strong> (strong or weak). All three carry information.</li>
 </ul>
 
 <h4>The two regions of the spectrum</h4>
@@ -45,10 +43,9 @@
   <li>Confirming that a particular functional group is present (or, from the <em>absence</em> of its absorption, that it is not).</li>
   <li>Following the progress of a reaction, for example watching the broad O&ndash;H absorption of an alcohol disappear and the sharp C=O absorption of a carbonyl compound appear.</li>
   <li>Checking the purity of a sample: an impure sample shows extra absorptions that are not in the reference spectrum.</li>
-  <li>Identifying gases, such as carbon monoxide and carbon dioxide, in the atmosphere or in breath.</li>
 </ul>
 
-<div class="tip"><p><strong>Exam tip.</strong> Quote the wavenumber from the spectrum, then name the bond and the functional group. &ldquo;A broad absorption at about 3350 cm<sup>&minus;1</sup> shows an O&ndash;H bond, so the compound is an alcohol&rdquo; scores; &ldquo;the spectrum shows an alcohol&rdquo; does not.</p></div>
+<div class="tip"><p><strong>Exam tip.</strong> Quote the wavenumber from the spectrum, then name the bond and the functional group. For example: &ldquo;A broad absorption at about 3350 cm<sup>&minus;1</sup> shows an O&ndash;H bond, so the compound is an alcohol.&rdquo;</p></div>
 `
       },
 
@@ -141,14 +138,6 @@
 <h4>Broad versus sharp &mdash; and why it matters</h4>
 <p>Hydrogen bonding spreads an absorption over a range of frequencies, because the molecules in a sample are hydrogen-bonded to different extents, so the O&ndash;H and N&ndash;H bonds are not all identical. The result is a <strong>broad</strong> absorption. Bonds that do not take part in hydrogen bonding &mdash; C=O, C&equiv;N, C&ndash;O, C=C, C&ndash;H &mdash; vibrate at a well-defined frequency and give <strong>sharp</strong> absorptions.</p>
 
-<p>Shape is therefore a chemical clue, not a cosmetic detail:</p>
-<ul>
-  <li><strong>Broad at 3200&ndash;3600 cm<sup>&minus;1</sup>:</strong> an alcohol.</li>
-  <li><strong>Very broad hump spreading over 2500&ndash;3000 cm<sup>&minus;1</sup>, overlapping the C&ndash;H absorption:</strong> a carboxylic acid.</li>
-  <li><strong>Sharp and strong at 1670&ndash;1740 cm<sup>&minus;1</sup>:</strong> a C=O bond. Sharp and weak at 2200&ndash;2250 cm<sup>&minus;1</sup>: a C&equiv;N bond.</li>
-  <li><strong>Sharp, medium absorption at 3300&ndash;3500 cm<sup>&minus;1</sup> without a broad O&ndash;H:</strong> an N&ndash;H bond, so an amine or an amide.</li>
-</ul>
-
 <p>The precise position inside a range also carries information about the rest of the molecule (extension): conjugation lowers the C=O wavenumber, and hydrogen bonding lowers it further, while ring strain raises it. At AS you only need the ranges in the table and their shapes.</p>
 
 <div class="warn"><p><strong>Common mistakes.</strong> (1) Reporting the C&ndash;H absorption at about 2900 cm<sup>&minus;1</sup> as the proof of a functional group &mdash; almost everything organic has it. (2) Reading the broad O&ndash;H of an alcohol as the very broad acid O&ndash;H &mdash; check the width and the exact centre, and look for the C=O. (3) Confusing the C&equiv;N absorption at about 2250 cm<sup>&minus;1</sup> with a C=C absorption, which is at 1500&ndash;1680 cm<sup>&minus;1</sup>. (4) Forgetting that the x-axis runs <em>downwards</em> to the right, so a peak drawn to the left of another is at a <em>higher</em> wavenumber.</p></div>
@@ -200,9 +189,6 @@
   <li>If an amide is present, the N&ndash;H absorption at 3300&ndash;3500 cm<sup>&minus;1</sup> appears together with a C=O absorption at 1640&ndash;1690 cm<sup>&minus;1</sup>.</li>
 </ul>
 
-<h4>Put it in one sentence</h4>
-<p>The exam answer always has the same shape: <strong>wavenumber &rarr; bond &rarr; functional group</strong>. For example: &ldquo;A sharp, strong absorption at 1715 cm<sup>&minus;1</sup> is due to a C=O bond; since there is no broad O&ndash;H absorption, the compound contains a carbonyl group but is not a carboxylic acid.&rdquo;</p>
-
 <div class="tip"><p><strong>Exam tip.</strong> Do not list every absorption in the spectrum. Pick the two or three that identify the functional group, and make the link from wavenumber to bond to functional group explicit.</p></div>
 `
       },
@@ -221,7 +207,6 @@
   <li>The ions are accelerated by an electric field and pass through a magnetic field. The magnetic field deflects them along a curved path; at a given field, the amount of deflection depends on the mass-to-charge ratio, <strong>m/z</strong> (also written m/e).</li>
   <li>Ions of different m/z reach the detector at different field settings; the detector records their relative abundance.</li>
 </ol>
-<p>The syllabus requires you to <em>analyse</em> mass spectra, not to describe the workings of the instrument; the outline above helps you remember where the peaks come from.</p>
 
 <h4>Reading a mass spectrum</h4>
 <ul>
@@ -270,7 +255,6 @@
 <p><strong>Another example:</strong> gallium has <sup>69</sup>Ga (60.1 %) and <sup>71</sup>Ga (39.9 %): A<sub>r</sub> = (60.1 &times; 69 + 39.9 &times; 71) &divide; 100 = 69.8.</p>
 <p>For an organic compound, the main peak of each cluster of peaks is due to the most abundant isotope of every element. Its m/z value is the relative molecular mass quoted to the nearest whole number.</p>
 
-<div class="note"><p><strong>Key definition.</strong> The molecular ion peak is the peak with an m/z value equal to the relative molecular mass (Mr) of the compound; it is formed by removing one electron from the molecule. The base peak is simply the tallest peak in the spectrum and is usually a fragment ion.</p></div>
 `
       },
 
@@ -344,7 +328,7 @@
   <li>If the isotope pattern shows M, M + 2 and M + 4 in about a 1 : 2 : 1 ratio, the compound contains <strong>two bromine atoms</strong>; about 9 : 6 : 1 indicates <strong>two chlorine atoms</strong>.</li>
 </ul>
 
-<div class="warn"><p><strong>Common mistakes.</strong> (1) Treating the [M + 2] peak of a bromo compound as a small ordinary isotope peak &mdash; it is as tall as M, which is the exam observation to quote. (2) Confusing Br and Cl: <strong>Br</strong> is the roughly <strong>1 : 1</strong> doublet, <strong>Cl</strong> is the roughly <strong>3 : 1</strong> doublet. (3) Using the distance between the peaks to identify the element: the spacing is 2 units in both cases; it is the <em>heights</em> that identify the halogen. (4) Neglecting [M + 2] contributions from two <sup>13</sup>C atoms or from <sup>18</sup>O (about 0.2 %) &mdash; these are tiny compared with the pattern of a halogen, but remember an [M + 2] of ordinary size can arise from oxygen-18 or two <sup>13</sup>C atoms in a compound that contains no halogen.</p></div>
+<div class="warn"><p><strong>Common mistakes.</strong> (1) Treating the [M + 2] peak of a bromo compound as a small ordinary isotope peak &mdash; it is as tall as M. (2) Confusing Br and Cl: <strong>Br</strong> is the roughly <strong>1 : 1</strong> doublet, <strong>Cl</strong> is the roughly <strong>3 : 1</strong> doublet. (3) Using the distance between the peaks to identify the element: the spacing is 2 units in both cases; it is the <em>heights</em> that identify the halogen. (4) Neglecting [M + 2] contributions from two <sup>13</sup>C atoms or from <sup>18</sup>O (about 0.2 %) &mdash; these are tiny compared with the pattern of a halogen, but remember an [M + 2] of ordinary size can arise from oxygen-18 or two <sup>13</sup>C atoms in a compound that contains no halogen.</p></div>
 `
       },
 
@@ -353,7 +337,7 @@
         id: 'ir-ms-summary',
         title: 'Putting IR and MS together: summary and check',
         html: `
-<p>Infrared spectroscopy and mass spectrometry complement each other. Mass spectrometry gives the <strong>relative molecular mass</strong> (and sometimes the halogen and carbon count); infrared spectroscopy shows which <strong>functional group</strong> the molecule contains. Exam questions usually give both spectra and ask you to identify the compound.</p>
+<p>Infrared spectroscopy and mass spectrometry complement each other. Mass spectrometry gives the <strong>relative molecular mass</strong> (and sometimes the halogen and carbon count); infrared spectroscopy shows which <strong>functional group</strong> the molecule contains.</p>
 
 <h4>A combined identification</h4>
 <p><strong>Compound X</strong> has the molecular ion at m/z 88. Its infrared spectrum shows a sharp, strong absorption at 1715 cm<sup>&minus;1</sup>, a sharp C&ndash;O absorption at about 1200 cm<sup>&minus;1</sup>, a C&ndash;H absorption at 2900 cm<sup>&minus;1</sup> and no broad absorption near 3300 cm<sup>&minus;1</sup>. Its [M + 1] peak has a relative abundance of 4.4 % (M = 100 %).</p>

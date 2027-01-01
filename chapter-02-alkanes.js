@@ -1,6 +1,5 @@
 /* ==========================================================================
    CIE 9701 · AS Organic Chemistry — Chapter 2: Alkanes
-   Plain script: pushes one chapter object onto window.OCHEM.chapters.
    ========================================================================== */
 (function () {
   'use strict';
@@ -55,7 +54,7 @@
 <h4>Cyclic alkanes</h4>
 <p>A ring of carbon atoms is named by adding the prefix <strong>cyclo-</strong> before the stem and keeping the <span class="chem">&ndash;ane</span> ending: cyclopropane, C<sub>3</sub>H<sub>6</sub>; cyclobutane, C<sub>4</sub>H<sub>8</sub>; cyclohexane, C<sub>6</sub>H<sub>12</sub>. A cyclic alkane with one ring has the general formula <span class="chem">C<sub>n</sub>H<sub>2n</sub></span>.</p>
 
-<div class="tip"><p><strong>Exam tip.</strong> Read the name in two parts: the <strong>ending</strong> tells you the family (<span class="chem">&ndash;ane</span> = alkane, saturated, no functional group) and the <strong>stem</strong> tells you the number of carbons in the longest chain. If a name ends in <span class="chem">&ndash;ane</span>, the compound contains only C&ndash;C and C&ndash;H single bonds.</p></div>
+<div class="tip"><p><strong>Exam tip.</strong> The <strong>ending</strong> tells you the family (<span class="chem">&ndash;ane</span> = saturated, no functional group) and the <strong>stem</strong> tells you the number of carbons in the longest chain.</p></div>
 `
       },
 
@@ -77,7 +76,7 @@
         id: "alkane-reactivity",
         title: "Why alkanes are unreactive",
         html: `
-<p>Alkanes are sometimes called paraffins ("little affinity") because they react only under fairly forcing conditions. The reasons are:</p>
+<p>Alkanes react only under fairly forcing conditions. The reasons are:</p>
 <ul>
 <li>The <strong>C–C and C–H bonds are strong</strong>, so a large activation energy is needed to break them.</li>
 <li>The C–H bond is essentially <strong>non-polar</strong>: carbon (electronegativity 2.5) and hydrogen (2.1) have similar electronegativities, so there are no significant δ+ or δ− charges.</li>
@@ -129,16 +128,6 @@
 <strong>Conditions:</strong> a <strong>platinum or nickel catalyst</strong>, heated.<br>
 <strong>Observation:</strong> no colour change is seen (both gases are colourless); the reaction is exothermic and the alkene is converted into the alkane. The process is used industrially to convert unsaturated vegetable oils into harder fats such as margarine.</p>
 
-<table class="data">
-<caption>Preparation of alkanes — summary</caption>
-<thead><tr><th>Reaction</th><th>Reagents</th><th>Conditions</th><th>Observation</th></tr></thead>
-<tbody>
-<tr><td>Cracking</td><td>Long-chain alkane</td><td>Heat with Al<sub>2</sub>O<sub>3</sub> catalyst (or high temperature and pressure)</td><td>Gas evolved that decolourises bromine water (alkene); liquid vapourises</td></tr>
-<tr><td>Hydrogenation</td><td>Alkene + H<sub>2</sub>(g)</td><td>Pt or Ni catalyst, heat</td><td>No visible change; exothermic; alkene converted to alkane</td></tr>
-</tbody>
-</table>
-
-<div class="tip"><p><strong>Tip.</strong> In 9701, link "heat with Al<sub>2</sub>O<sub>3</sub>" with the catalytic cracking of a longer-chain alkane. Remember that cracking produces a shorter alkane and an alkene — the alkene is the valuable feedstock for polymers.</p></div>
 `
       },
 
@@ -170,21 +159,7 @@
 <strong>Conditions:</strong> ignition, restricted air supply.<br>
 <strong>Observation:</strong> the flame is yellow and smoky; black soot (carbon) is deposited; carbon monoxide is formed, which is colourless and odourless.</p>
 
-<h4>Carbon monoxide — the silent hazard</h4>
-<p>Carbon monoxide is poisonous because it binds strongly to the haemoglobin in red blood cells, forming carboxyhaemoglobin. Haemoglobin can then no longer carry oxygen around the body, leading to oxygen starvation, unconsciousness and death. CO is especially dangerous because it has no colour and no smell. Incomplete combustion of any carbon-containing fuel in a poorly ventilated space can produce it.</p>
-
-<table class="data">
-<caption>Complete versus incomplete combustion</caption>
-<thead><tr><th></th><th>Complete</th><th>Incomplete</th></tr></thead>
-<tbody>
-<tr><th scope="row">Oxygen supply</th><td>Excess</td><td>Limited</td></tr>
-<tr><th scope="row">Products</th><td>CO<sub>2</sub> and H<sub>2</sub>O</td><td>CO and/or C, with H<sub>2</sub>O</td></tr>
-<tr><th scope="row">Flame</th><td>Clean blue</td><td>Yellow, smoky</td></tr>
-<tr><th scope="row">Energy released</th><td>More</td><td>Less</td></tr>
-</tbody>
-</table>
-
-<div class="note"><p><strong>Balance the equation by inspection.</strong> In the incomplete combustion equation for methane with CO, put 2 in front of CH<sub>4</sub> and 2 in front of CO, then balance H and finally O: 2CH<sub>4</sub> + 3O<sub>2</sub> → 2CO + 4H<sub>2</sub>O.</p></div>
+<p>Carbon monoxide is poisonous because it binds strongly to haemoglobin, forming carboxyhaemoglobin, so the blood can no longer carry oxygen. It is colourless and odourless, so incomplete combustion in a poorly ventilated space is especially dangerous.</p>
 
 `
       },
@@ -261,18 +236,6 @@
 </ul>
 
 <div class="note"><p><strong>Why UV light?</strong> The Cl–Cl bond is relatively weak. A photon of ultraviolet light provides enough energy to break it homolytically into two chlorine radicals. In the dark at room temperature, nothing happens.</p></div>
-
-<table class="data">
-<caption>Free-radical substitution — the key facts</caption>
-<thead><tr><th>Feature</th><th>Detail</th></tr></thead>
-<tbody>
-<tr><th scope="row">Reaction type</th><td>Substitution (a hydrogen atom is replaced, not added)</td></tr>
-<tr><th scope="row">Reagents</th><td>Cl<sub>2</sub> or Br<sub>2</sub>, with an alkane such as methane or ethane</td></tr>
-<tr><th scope="row">Conditions</th><td>UV light at room temperature</td></tr>
-<tr><th scope="row">Mechanism</th><td>Free-radical: initiation → propagation → termination</td></tr>
-<tr><th scope="row">Observation</th><td>Halogen colour fades; white mist of HCl; oily product droplets</td></tr>
-</tbody>
-</table>
 
 `
       },

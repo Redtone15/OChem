@@ -44,7 +44,6 @@
   <figcaption>Addition polymerisation: the C=C π bonds open and the monomer units join end to end into a long saturated chain.</figcaption>
 </figure>
 
-<div class="note"><p><strong>Key contrast.</strong> In addition polymerisation, no by-product is formed. The π bond of the monomer is simply replaced by two new σ bonds in the chain. (Condensation polymerisation, met later, loses a small molecule such as water.)</p></div>
 
 `
       },
@@ -68,7 +67,6 @@
 </table>
 
 <ul>
-  <li><strong>Ending:</strong> the monomer name ends in <span class="chem">&ndash;ene</span>. In the polymer the C=C has opened into single bonds, but the name is simply poly + (monomer name), so the written ending stays <span class="chem">&ndash;ene</span>.</li>
   <li><strong>Repeat unit:</strong> the part of the chain inside the square brackets. The subscript <em>n</em> counts how many monomer units are joined together.</li>
   <li><strong>From polymer name to monomer:</strong> remove the brackets and <em>poly</em>, and put back the C=C between the two carbon atoms that carried the open bonds. Poly(chloroethene) comes from chloroethene, <span class="chem">CH<sub>2</sub>=CHCl</span>.</li>
 </ul>
@@ -100,16 +98,6 @@
 <li><strong>High-density poly(ethene), HDPE:</strong> made at lower temperature and pressure with a Ziegler–Natta catalyst. The chains are more linear and pack closely. It is rigid and is used for bottles, pipes, crates and containers.</li>
 </ul>
 
-<p>The difference between LDPE and HDPE is a good example of how the arrangement of polymer chains affects the properties of a material: linear chains pack better and give a harder, denser plastic.</p>
-
-<h4>Uses of poly(ethene)</h4>
-<ul>
-<li>Plastic bags and packaging film</li>
-<li>Bottles and containers</li>
-<li>Pipes and cable insulation</li>
-<li>Water tanks and toys</li>
-</ul>
-
 <div class="tip"><p><strong>Exam tip.</strong> When you write the equation, include the <em>n</em> on both sides and show the repeat unit in brackets with a subscript n. The two open bonds through the brackets show that the chain continues.</p></div>
 
 `
@@ -135,22 +123,9 @@
 <ul>
 <li>Rigid PVC: pipes, gutters, window frames, doors and electrical conduit.</li>
 <li>Plasticised PVC (with added plasticisers): cable insulation, flooring, raincoats and upholstery.</li>
-<li>Because PVC is resistant to water and rot, it is widely used for outdoor and plumbing applications.</li>
 </ul>
 
 <div class="warn"><p><strong>Environmental note.</strong> PVC contains chlorine. When it is burned, hydrogen chloride, HCl, is released — a corrosive, toxic gas that contributes to acid rain. Burning PVC can also produce very toxic chlorinated compounds. This makes the disposal of PVC more difficult than that of poly(ethene).</p></div>
-
-<table class="data">
-<caption>Poly(ethene) and PVC compared</caption>
-<thead><tr><th></th><th>Poly(ethene)</th><th>PVC</th></tr></thead>
-<tbody>
-<tr><th scope="row">Monomer</th><td>ethene, CH<sub>2</sub>=CH<sub>2</sub></td><td>chloroethene, CH<sub>2</sub>=CHCl</td></tr>
-<tr><th scope="row">Repeat unit</th><td>–CH<sub>2</sub>–CH<sub>2</sub>–</td><td>–CH<sub>2</sub>–CHCl–</td></tr>
-<tr><th scope="row">Properties</th><td>Flexible (LDPE) or rigid (HDPE); waxy; non-polar</td><td>Rigid unless plasticised; polar C–Cl bond</td></tr>
-<tr><th scope="row">Uses</th><td>Bags, bottles, film, pipes</td><td>Pipes, window frames, cable insulation, flooring</td></tr>
-<tr><th scope="row">Combustion product</th><td>CO<sub>2</sub>, H<sub>2</sub>O (and CO if incomplete)</td><td>Also HCl from the chlorine content</td></tr>
-</tbody>
-</table>
 
 `
       },
@@ -177,7 +152,7 @@
 
 <p>Notice that the polymer chain is always built from a <strong>two-carbon repeat unit</strong>, because the monomer is an alkene. All the atoms of the monomer — including substituents such as –CH<sub>3</sub>, –Cl, –F or a benzene ring — stay attached to the chain.</p>
 
-<div class="note"><p><strong>Exam scope.</strong> The syllabus requires poly(ethene) and poly(chloroethene) (PVC) in detail. The other polymers are useful examples of how to apply the same repeat-unit rules to a substituted alkene.</p></div>
+<div class="note"><p><strong>Exam scope.</strong> The syllabus requires poly(ethene) and poly(chloroethene) (PVC) in detail.</p></div>
 
 `
       },
@@ -198,7 +173,6 @@
 <p><strong>Propene:</strong> CH<sub>2</sub>=CHCH<sub>3</sub> → –(CH<sub>2</sub>–CH(CH<sub>3</sub>))<sub>n</sub>–</p>
 <p><strong>Chloroethene:</strong> CH<sub>2</sub>=CHCl → –(CH<sub>2</sub>–CHCl)<sub>n</sub>–</p>
 
-<p>Draw the repeat unit as a two-carbon fragment in square brackets, with the two bonds extending through the brackets. The open bonds show that the chain continues in both directions.</p>
 `
       },
 
@@ -206,7 +180,6 @@
         id: "repeat-units-from-polymer",
         title: "From polymer to monomer",
         html: `
-<h4>From polymer to monomer</h4>
 <ol>
 <li>Find the repeating unit inside the brackets.</li>
 <li>Ignore the brackets and the open bonds; they represent links to neighbouring units.</li>
@@ -246,7 +219,7 @@
         title: "Disposal of polymers and the environment",
         html: `
 
-<p>Poly(alkenes) are widely used because they are cheap, strong, lightweight, waterproof and unreactive. The very properties that make them useful also make them difficult to dispose of.</p>
+<p>Poly(alkenes) are cheap, strong, lightweight, waterproof and unreactive, which also makes them difficult to dispose of.</p>
 
 <h4>Why poly(alkenes) are non-biodegradable</h4>
 <ul>
@@ -254,7 +227,7 @@
 <li>They contain no functional groups that can be hydrolysed (no ester, amide or –OH groups), and they are insoluble in water.</li>
 <li>Micro-organisms do not have enzymes that can break these bonds, so the plastics are not broken down by bacteria or fungi.</li>
 </ul>
-<p>As a result, discarded plastic persists in the environment for many decades. Landfill sites fill up, plastic litter spoils the landscape, and plastic waste in the oceans harms marine life — animals can become entangled in it or mistake it for food.</p>
+<p>As a result, discarded plastic persists in the environment for decades: landfill sites fill up and plastic waste harms marine life.</p>
 
 <h4>Problems with burning</h4>
 <ul>
@@ -275,14 +248,6 @@
 <tr><th scope="row">Biodegradable polymers</th><td>Use polymers that are broken down by microorganisms (e.g. polylactic acid, starch-based plastics)</td><td>Reduce persistence of waste</td><td>May need composting conditions; often more expensive; some are not fully biodegradable</td></tr>
 </tbody>
 </table>
-
-<h4>What can be done?</h4>
-<ul>
-<li><strong>Reduce, reuse, recycle:</strong> use less plastic, reuse containers, and recycle where facilities exist.</li>
-<li><strong>Design for recycling:</strong> use a single polymer type and avoid mixed materials that are hard to separate.</li>
-<li><strong>Develop alternatives:</strong> biodegradable polymers and plastics made from renewable resources.</li>
-<li><strong>Energy recovery:</strong> incinerate with modern scrubbing equipment, so that HCl and other acidic gases are removed.</li>
-</ul>
 
 <div class="note"><p><strong>Exam point.</strong> "Non-biodegradable" means that micro-organisms cannot break the polymer down. Always link this to the <strong>strong C–C and C–H bonds</strong> and the <strong>lack of hydrolysable functional groups</strong> in the hydrocarbon chain.</p></div>
 

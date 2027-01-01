@@ -1,5 +1,6 @@
 /* diagrams.js — CIE 9701 AS-Level Organic Chemistry
- * 21 self-contained inline SVG mechanism diagrams.
+ * Self-contained inline SVG diagrams (mechanisms, structures and the three
+ * ethane formula views used by the section 1.2 tab insert).
  * Sets window.OCHEM.svg = { key: '<svg ...>...</svg>', ... }.
  * Plain (non-module) script. No external references, no scripts, no images.
  * Colours: currentColor / CSS custom properties (--ink, --muted, --accent) so
@@ -245,7 +246,6 @@
     b += markers([['ri-ink', INK]]);
     b += halfMarkers([['ri-half', ACC]]);
     b += T(24, 28, 'Initiation — UV light breaks the Cl–Cl bond homolytically', { s: 15, f: ACC, w: '700' });
-    b += T(24, 50, 'Homolytic fission: one electron from the bond goes to each chlorine atom.', { s: 13.5, f: MUTE });
     var clA = lab(112, 145, 'Cl', { a: 'middle', s: 34, w: '600' });
     var clB = lab(234, 145, 'Cl', { a: 'middle', s: 34, w: '600' });
     b += clA.svg + clB.svg;
@@ -255,13 +255,10 @@
     b += A('M168 128 Q 132 96 122 116', 'ri-half', { c: ACC });
     b += A('M178 134 Q 206 170 214 158', 'ri-half', { c: ACC });
     b += T(171, 190, 'homolytic fission', { a: 'middle', s: 15, f: ACC, w: '700' });
-    b += T(171, 211, 'one electron stays on each atom', { a: 'middle', s: 13.5, f: MUTE });
     b += RA(300, 127, 360, 127, 'ri-ink');
     b += T(474, 148, '2 Cl•', { a: 'middle', s: 36, w: '600' });
     b += T(474, 179, 'two chlorine radicals', { a: 'middle', s: 15, w: '600' });
-    b += T(474, 200, 'each has an unpaired electron', { a: 'middle', s: 13.5, f: MUTE });
-    b += T(24, 233, 'Initiation starts the chain reaction: UV supplies the energy to break the bond.', { s: 13, f: MUTE });
-    window.OCHEM.svg['radical-initiation'] = wrap('radical-initiation', 640, 242,
+    window.OCHEM.svg['radical-initiation'] = wrap('radical-initiation', 640, 204,
       'Radical initiation: UV light breaks chlorine, Cl2, homolytically into two chlorine radicals, Cl•.', b);
   })();
 
@@ -312,8 +309,7 @@
     b += T(489, 252, 'Cl•', { a: 'middle', s: 24, w: '600' });
     b += T(393, 277, 'chloromethane', { a: 'middle', s: 12.5, f: MUTE });
     b += T(490, 277, 'chlorine radical', { a: 'middle', s: 12.5, f: MUTE });
-    b += T(24, 317, 'Both propagation steps are fast. A radical is regenerated each time, so the chain continues.', { s: 13.5, f: MUTE });
-    window.OCHEM.svg['radical-propagation'] = wrap('radical-propagation', 640, 328,
+    window.OCHEM.svg['radical-propagation'] = wrap('radical-propagation', 640, 306,
       'Radical propagation: Cl• reacts with methane to give •CH3 and HCl; •CH3 then reacts with Cl2 to give CH3Cl and a new Cl•.', b);
   })();
 
@@ -324,7 +320,6 @@
     var b = '';
     b += markers([['rt-ink', INK]]);
     b += T(24, 28, 'Termination — two radicals pair up, so the chain stops', { s: 15, f: ACC, w: '700' });
-    b += T(24, 50, 'The two unpaired electrons form a covalent bond. No new radical is produced.', { s: 13.5, f: MUTE });
     /* row 1: Cl• + Cl• */
     b += T(53, 102, 'Cl', { a: 'middle', s: 26, w: '600' });
     b += C(73, 92, 2.8, { f: INK });
@@ -352,8 +347,7 @@
     b += RA(190, 232, 246, 232, 'rt-ink');
     b += T(321, 242, 'H₃C–CH₃', { a: 'middle', s: 24, w: '600' });
     b += T(420, 240, 'ethane, C₂H₆', { s: 14.5 });
-    b += T(24, 285, 'Termination is much less frequent than propagation, but it ends the chain.', { s: 13.5, f: MUTE });
-    window.OCHEM.svg['radical-termination'] = wrap('radical-termination', 640, 298,
+    window.OCHEM.svg['radical-termination'] = wrap('radical-termination', 640, 260,
       'Radical termination: two radicals combine to form Cl2, CH3Cl or ethane (C2H6), removing the chain carriers.', b);
   })();
 
@@ -415,8 +409,7 @@
     /* notes */
     b += L(24, 351, 696, 351, { w: 1, o: 0.25 });
     b += T(24, 371, 'Markovnikov: H adds to the carbon with more H atoms (CH₂) → the more stable secondary carbocation forms.', { s: 13.5 });
-    b += T(24, 391, 'Minor product: 1-bromopropane, formed via the less stable primary carbocation.', { s: 13.5, f: MUTE });
-    window.OCHEM.svg['electrophilic-addition-hbr'] = wrap('electrophilic-addition-hbr', 720, 402,
+    window.OCHEM.svg['electrophilic-addition-hbr'] = wrap('electrophilic-addition-hbr', 720, 386,
       'Electrophilic addition of HBr to propene: the alkene pi bond attacks H delta plus, forming a secondary carbocation; bromide attacks to give 2-bromopropane, the Markovnikov major product.', b);
   })();
 
@@ -442,8 +435,6 @@
     b += T(435, 94, 'δ⁻', { a: 'middle', s: 14, f: ACC, w: '700' });
     b += A('M180 129 Q 250 62 337 108', 'br2-acc');
     b += A('M393 124 Q 407 146 423 136', 'br2-acc');
-    b += T(24, 168, 'Electron-rich C=C repels electrons in Br–Br: the nearer Br becomes δ⁺ and the far Br becomes δ⁻.', { s: 13.5, f: MUTE });
-    b += T(24, 188, 'The π bond then attacks the δ⁺ Br, and the Br–Br bond breaks.', { s: 13.5, f: MUTE });
     /* Step 2 */
     b += T(24, 216, 'Step 2 — a cyclic bromonium ion forms; Br⁻ then attacks from the opposite face', { s: 14, w: '700', f: ACC });
     /* bromonium ion */
@@ -471,9 +462,8 @@
     b += wedgeTo(r1(pe1.ax), r1(pe1.cy + 2), peBr1, 7.5);
     b += hashTo(r1(pe2.ax), r1(pe2.cy + 2), peBr2, 8);
     b += T(492, 375, '1,2-dibromoethane', { a: 'middle', s: 14, w: '600' });
-    b += T(24, 402, 'Anti addition: the two Br atoms add on opposite faces of the C=C bond.', { s: 13.5 });
-    b += T(24, 422, 'The bromonium ion is a cyclic intermediate, not a free carbocation.', { s: 13.5, f: MUTE });
-    window.OCHEM.svg['electrophilic-addition-br2'] = wrap('electrophilic-addition-br2', 720, 434,
+    b += T(24, 402, 'The bromonium ion is a cyclic intermediate, not a free carbocation.', { s: 13.5, f: MUTE });
+    window.OCHEM.svg['electrophilic-addition-br2'] = wrap('electrophilic-addition-br2', 720, 416,
       'Electrophilic addition of bromine to ethene: an induced dipole in Br2 leads to a cyclic bromonium ion; bromide attacks from the opposite face giving anti addition of two bromine atoms.', b);
   })();
 
@@ -484,7 +474,6 @@
     var b = '';
     b += markers([['ox-ink', INK], ['ox-acc', ACC], ['ox-grn', GREEN]]);
     b += T(24, 28, 'Oxidation of alcohols — K₂Cr₂O₇/H₂SO₄ (acidified dichromate), heat', { s: 15, f: ACC, w: '700' });
-    b += T(24, 52, 'Primary alcohols: aldehyde under distillation → carboxylic acid under reflux.', { s: 13.5 });
     /* Row 1: primary, distil */
     b += T(24, 92, 'Primary + limited oxidation (distil)', { s: 14, w: '700', f: ACC });
     b += T(80, 138, 'CH₃CH₂OH', { s: 19, w: '600' });
@@ -525,15 +514,9 @@
     b += L(216, 466, 330, 466, { w: 2.4, d: '7 5' });
     b += T(273, 444, 'no reaction', { a: 'middle', s: 13, f: MUTE, i: 'italic' });
     b += T(278, 486, 'no H on the carbon bearing OH', { a: 'middle', s: 12, f: MUTE });
-    b += T(430, 476, 'resistant to oxidation', { s: 14, f: MUTE, i: 'italic' });
     /* colour notes */
     b += L(24, 522, 616, 522, { w: 1, o: 0.25 });
     b += T(24, 542, 'Observation: orange Cr₂O₇²⁻ → green Cr³⁺ when an alcohol is oxidised.', { s: 13.5 });
-    b += C(470, 532, 5, { f: ORANGE });
-    b += T(480, 537, 'orange', { s: 12.5, f: MUTE });
-    b += RA(524, 532, 542, 532, 'ox-ink');
-    b += C(550, 532, 5, { f: GREEN });
-    b += T(560, 537, 'green', { s: 12.5, f: MUTE });
     b += T(24, 562, 'Aldehydes reduce dichromate (green); ketones do not — the standard distinguishing test.', { s: 13.5, f: MUTE });
     window.OCHEM.svg['oxidation-alcohol-k2cr2o7'] = wrap('oxidation-alcohol-k2cr2o7', 640, 574,
       'Oxidation of alcohols with acidified dichromate: primary alcohols give aldehydes then carboxylic acids, secondary alcohols give ketones, tertiary alcohols resist oxidation; orange dichromate turns green.', b);
@@ -546,7 +529,6 @@
     var b = '';
     b += markers([['es-ink', INK], ['es-acc', ACC]]);
     b += T(24, 28, 'Esterification — carboxylic acid + alcohol, conc. H₂SO₄ catalyst', { s: 15, f: ACC, w: '700' });
-    b += T(24, 50, 'A condensation: the two molecules join and a molecule of water is eliminated.', { s: 13.5, f: MUTE });
     /* overall */
     b += R(18, 64, 684, 152, { so: 0.28 });
     b += T(34, 88, 'Overall reaction (reversible)', { s: 14, w: '700', f: ACC });
@@ -594,9 +576,8 @@
     b += T(34, 360, 'After the attack a tetrahedral intermediate forms; proton transfer and loss of water give the ester.', { s: 12.5, f: MUTE });
     /* notes */
     b += L(24, 388, 696, 388, { w: 1, o: 0.25 });
-    b += T(24, 408, 'The acid catalyst is regenerated, not used up. Esters are named alkyl alkanoate: ethyl ethanoate.', { s: 13 });
-    b += T(24, 428, 'Esterification is slow, so heat with reflux; the reaction stops at equilibrium unless water is removed.', { s: 13, f: MUTE });
-    window.OCHEM.svg['esterification'] = wrap('esterification', 720, 440,
+    b += T(24, 408, 'The acid catalyst is regenerated, not used up.', { s: 13 });
+    window.OCHEM.svg['esterification'] = wrap('esterification', 720, 422,
       'Esterification of ethanoic acid with ethanol: the alcohol oxygen attacks the carbonyl carbon and water is eliminated, giving ethyl ethanoate; the reaction is reversible and catalysed by concentrated sulfuric acid.', b);
   })();
 
@@ -607,7 +588,6 @@
     var b = '';
     b += markers([['eh-ink', INK], ['eh-base', GREEN]]);
     b += T(24, 28, 'Hydrolysis of esters — acid gives the acid, alkali gives the salt', { s: 15, f: ACC, w: '700' });
-    b += T(24, 50, 'Both reactions are the reverse of esterification: the ester is split by water.', { s: 13.5, f: MUTE });
     /* acid hydrolysis */
     b += R(18, 64, 684, 148, { so: 0.28 });
     b += T(34, 90, 'Acid hydrolysis — dilute H₂SO₄ or dilute HCl, heat', { s: 14, w: '700', f: ACC });
@@ -642,7 +622,6 @@
     var b = '';
     b += markers([['nit-ink', INK], ['nit-acc', ACC]]);
     b += T(24, 28, 'Hydrolysis of nitriles — R–CN to R–COOH, via the amide', { s: 15, f: ACC, w: '700' });
-    b += T(24, 50, 'The nitrile carbon is δ⁺; water adds to the C≡N bond and the amide is hydrolysed further.', { s: 13.5, f: MUTE });
     b += R(18, 64, 684, 132, { so: 0.28 });
     b += T(34, 88, 'Acid conditions — dilute H₂SO₄ or dilute HCl, heat (reflux)', { s: 14, w: '700', f: ACC });
     b += T(78, 144, 'R–C≡N', { a: 'middle', s: 20, w: '600' });
@@ -697,13 +676,10 @@
     b += R(r1(ioBh.x1 - 6), r1(ioBh.yT - 4), r1(ioBh.x2 - ioBh.x1 + 12), r1(ioBh.yB - ioBh.yT + 8), { f: ACC, fo: 0.12, s: ACC, d: '5 4', rx: 6, w: 1.6 });
     b += ioB.svg;
     b += T(r1((ioBh.x1 + ioBh.x2) / 2), 180, 'secondary alcohol with CH₃ next to CH(OH)', { a: 'middle', s: 12, f: MUTE });
-    b += T(640, 140, 'CH₃CO–', { a: 'middle', s: 16, w: '600', f: ACC });
-    b += T(640, 162, 'highlighted part', { a: 'middle', s: 11.5, f: MUTE });
     /* equations */
     b += R(18, 194, 684, 150, { so: 0.28 });
     b += T(34, 218, 'Equations', { s: 13.5, w: '700', f: ACC });
     b += T(34, 246, 'CH₃COCH₃ + 3I₂ + 4NaOH → CHI₃ + CH₃COONa + 3NaI + 3H₂O', { s: 14, w: '600' });
-    b += T(34, 266, 'ethanal / ethanol / methyl ketones all give CHI₃', { s: 12, f: MUTE });
     b += T(34, 300, 'CH₃CH(OH)CH₃ + 4I₂ + 6NaOH →', { s: 14, w: '600' });
     b += T(48, 320, 'CHI₃ + CH₃COONa + 5NaI + 5H₂O', { s: 14, w: '600' });
     b += T(34, 338, 'The alcohol is first oxidised in situ to the methyl ketone, then iodinated.', { s: 12, f: MUTE });
@@ -732,7 +708,6 @@
     var b = '';
     b += markers([['cs-ink', INK], ['cs-acc', ACC]]);
     b += T(24, 30, 'Carbocation stability — alkyl groups push electron density towards C⁺', { s: 15, f: ACC, w: '700' });
-    b += T(24, 52, 'Positive inductive effect: alkyl groups release electrons along the σ bonds, spreading the positive charge.', { s: 13.5, f: MUTE });
     function box(x, title, carb, sub, ind) {
       var s = R(x, 72, 208, 150, { so: 0.3 });
       s += T(x + 104, 94, title, { a: 'middle', s: 13.5, w: '700', f: ACC });
@@ -764,8 +739,7 @@
     b += C(462, 382, 4, { f: INK });
     b += T(462, 368, '3°', { a: 'middle', s: 12, w: '700' });
     b += T(80, 464, 'A more stable carbocation forms faster, so it is the one that leads to the major product (Markovnikov’s rule).', { s: 13 });
-    b += T(80, 484, 'Benzyl and allyl carbocations are also stabilised, by delocalisation of the positive charge over the ring / π system.', { s: 12.5, f: MUTE });
-    window.OCHEM.svg['carbocation-stability'] = wrap('carbocation-stability', 720, 496,
+    window.OCHEM.svg['carbocation-stability'] = wrap('carbocation-stability', 720, 482,
       'Carbocation stability: primary, secondary and tertiary carbocations, showing the positive inductive effect of alkyl groups and the energy order 3 > 2 > 1.', b);
   })();
 
@@ -776,7 +750,6 @@
     var b = '';
     b += markers([['sn2-ink', INK], ['sn2-acc', ACC], ['sn2-mut', MUTE]]);
     b += T(24, 28, 'SN2 — one step, bimolecular, backside attack gives inversion', { s: 15, f: ACC, w: '700' });
-    b += T(24, 50, 'A nucleophile attacks from the side opposite the leaving group; both happen at the same time.', { s: 13.5, f: MUTE });
     /* OH- */
     b += T(56, 196, 'HO⁻', { a: 'middle', s: 21, w: '600' });
     b += C(80, 178, 2.2, { f: ACC });
@@ -795,14 +768,13 @@
     b += wedgeTo(r1(sC.x2 + 4), r1(sC.yB - 1), sMe, 7.5);
     b += bond(sC, sBr);
     b += T(286, 180, 'δ⁻', { s: 12, f: ACC, w: '700' });
-    b += T(180, 286, 'chiral carbon: H, C₂H₅, CH₃, Br', { a: 'middle', s: 12, f: MUTE });
+    b += T(180, 286, 'chiral carbon', { a: 'middle', s: 12, f: MUTE });
     /* arrow from C-Br */
     b += A('M214 206 Q 240 228 262 214', 'sn2-acc');
     b += T(256, 232, 'Br⁻ leaves', { s: 12, f: MUTE });
     /* transition state */
     b += R(340, 118, 220, 198, { d: '5 4', so: 0.45, rx: 12 });
     b += T(450, 144, 'transition state', { a: 'middle', s: 13, w: '700', f: ACC });
-    b += T(450, 162, '(one step, no intermediate)', { a: 'middle', s: 11.5, f: MUTE });
     b += T(372, 214, 'HO', { a: 'middle', s: 17, w: '600' });
     b += L(394, 208, 432, 208, { d: '4 4', w: 2 });
     b += T(450, 214, 'C', { a: 'middle', s: 18, w: '600' });
@@ -810,8 +782,6 @@
     b += T(524, 214, 'Br', { a: 'middle', s: 17, w: '600' });
     b += T(450, 188, 'δ⁻', { a: 'middle', s: 12, f: ACC, w: '700' });
     b += T(450, 248, 'five groups, planar-ish', { a: 'middle', s: 11.5, f: MUTE });
-    b += T(450, 266, 'partial bonds shown dashed', { a: 'middle', s: 11.5, f: MUTE });
-    b += T(450, 292, 'peak = rate-determining step', { a: 'middle', s: 11.5, f: MUTE });
     /* product — inverted configuration: C₂H₅ now on a solid wedge, CH₃ hashed */
     b += RA(566, 196, 592, 196, 'sn2-ink');
     var pC = lab(680, 196, 'C', { a: 'middle', s: 20, w: '600' });
@@ -840,7 +810,6 @@
     var b = '';
     b += markers([['sn1-ink', INK], ['sn1-acc', ACC]]);
     b += T(24, 28, 'SN1 — two steps, unimolecular, via a planar carbocation → racemisation', { s: 15, f: ACC, w: '700' });
-    b += T(24, 50, 'Step 1 is the slow, rate-determining heterolytic fission of the C–X bond.', { s: 13.5, f: MUTE });
     /* step 1 */
     b += R(18, 64, 330, 210, { so: 0.28 });
     b += T(32, 88, 'Step 1 — slow, rate-determining', { s: 13, w: '700', f: ACC });
@@ -895,8 +864,7 @@
     b += T(24, 486, 'Rate = k[halogenoalkane]: only the halogenoalkane appears → unimolecular, first order. Step 1 controls the rate.', { s: 12.5, f: MUTE });
     b += L(24, 502, 716, 502, { w: 1, o: 0.25 });
     b += T(24, 522, 'Favoured by tertiary halogenoalkanes (stable carbocation), weak nucleophiles and polar protic solvents (water/ethanol).', { s: 13 });
-    b += T(24, 542, 'Because the carbocation is planar, OH⁻ can attack both sides equally → a 50 : 50 mixture of the two enantiomers.', { s: 13, f: MUTE });
-    window.OCHEM.svg['sn1'] = wrap('sn1', 740, 556,
+    window.OCHEM.svg['sn1'] = wrap('sn1', 740, 540,
       'SN1 mechanism: slow heterolytic fission of 2-bromopropane gives a planar carbocation, which is attacked from either face giving a racemic mixture of two enantiomers.', b);
   })();
 
@@ -908,14 +876,12 @@
     b += markers([['el-ink', INK], ['el-acc', ACC], ['el-grn', GREEN]]);
     b += T(24, 28, 'Elimination (E2) — bromoethane + NaOH in ethanol, heat → ethene', { s: 15, f: ACC, w: '700' });
     b += T(24, 50, 'OH⁻ acts as a base, not a nucleophile: it removes an H⁺ from the carbon next to the one carrying Br.', { s: 13.5, f: MUTE });
-    b += T(24, 70, 'Aqueous OH⁻ gives substitution; ethanolic, concentrated OH⁻ and heat give elimination.', { s: 13.5, f: MUTE });
     /* OH- */
     b += T(80, 148, 'HO⁻', { a: 'middle', s: 22, w: '600' });
     b += C(98, 138, 2.4, { f: ACC });
     b += C(103, 144, 2.4, { f: ACC });
     b += A('M108 160 Q 60 190 102 214', 'el-acc');
     b += T(60, 200, 'base', { a: 'middle', s: 12, f: MUTE });
-    b += T(60, 216, 'attacks H', { a: 'middle', s: 12, f: MUTE });
     /* H attached to the β-carbon (the CH₃), Br on the α-carbon (CH₂) */
     var elH = lab(113, 230, 'H', { a: 'middle', s: 19, w: '600' });
     var elC1 = lab(100, 272, 'H₃C', { a: 'middle', s: 19, w: '600' });
@@ -930,8 +896,7 @@
     b += T(268, 246, 'δ⁻', { s: 11.5, f: ACC, w: '700' });
     /* arrows: C-H electrons form the pi bond, C-Br electrons go to Br */
     b += A('M120 246 Q 150 234 146 258', 'el-grn', { c: GREEN });
-    b += T(300, 232, 'electrons from the C–H bond', { s: 11.5, f: MUTE });
-    b += T(300, 248, 'swing in to form the π bond', { s: 11.5, f: MUTE });
+    b += T(300, 240, 'C–H bond electrons form the π bond', { s: 11.5, f: MUTE });
     b += A('M212 258 Q 228 240 244 256', 'el-acc');
     /* product */
     b += RA(60, 322, 110, 322, 'el-ink');
@@ -940,12 +905,10 @@
     b += T(288, 330, 'H₂O', { a: 'middle', s: 19, w: '600' });
     b += T(338, 330, '+', { a: 'middle', s: 19 });
     b += T(384, 330, 'Br⁻', { a: 'middle', s: 19, w: '600' });
-    b += T(182, 350, 'ethene', { a: 'middle', s: 13, f: ACC, w: '700' });
     b += L(24, 372, 606, 372, { w: 1, o: 0.25 });
-    b += T(24, 392, 'The C–H bond breaks and the C–Br bond breaks at the same time — a concerted, one-step mechanism.', { s: 13 });
-    b += T(24, 412, 'Water is a product: H from the β-carbon and the leaving group combine with the base’s proton.', { s: 13, f: MUTE });
-    b += T(24, 432, 'If the halogenoalkane is unsymmetrical, the more substituted (more stable) alkene is the major product.', { s: 12.5, f: MUTE });
-    window.OCHEM.svg['elimination'] = wrap('elimination', 630, 442,
+    b += T(24, 392, 'The C–H and C–Br bonds break at the same time — a concerted, one-step mechanism.', { s: 13 });
+    b += T(24, 412, 'If the halogenoalkane is unsymmetrical, the more substituted (more stable) alkene is the major product.', { s: 12.5, f: MUTE });
+    window.OCHEM.svg['elimination'] = wrap('elimination', 630, 426,
       'E2 elimination: hydroxide in ethanol removes a beta hydrogen from bromoethane while bromide leaves, forming ethene, water and bromide.', b);
   })();
 
@@ -956,7 +919,6 @@
     var b = '';
     b += markers([['hcn-ink', INK], ['hcn-acc', ACC]]);
     b += T(24, 28, 'Nucleophilic addition of HCN to ethanal — the C=O π bond breaks', { s: 15, f: ACC, w: '700' });
-    b += T(24, 50, 'The carbonyl carbon is δ⁺ and planar (sp²); CN⁻ is the nucleophile. NaCN + dilute HCl supplies HCN.', { s: 13.5, f: MUTE });
     /* step 1 */
     b += R(18, 70, 404, 190, { so: 0.28 });
     b += T(34, 94, 'Step 1 — CN⁻ attacks the δ⁺ carbon', { s: 14, w: '700', f: ACC });
@@ -996,7 +958,6 @@
     b += A('M620 118 Q 592 118 566 118', 'hcn-acc');
     b += T(628, 120, 'H⁺ from HCN', { s: 11.5, f: MUTE });
     b += T(540, 234, 'alkoxide intermediate', { a: 'middle', s: 11, f: MUTE });
-    b += T(540, 250, '(a strong base)', { a: 'middle', s: 11, f: MUTE });
     /* product */
     b += T(24, 300, 'Overall:', { s: 13, w: '700', f: ACC });
     b += RA(96, 296, 146, 296, 'hcn-ink');
@@ -1004,7 +965,7 @@
     b += T(240, 326, '2-hydroxypropanenitrile (a hydroxynitrile)', { a: 'middle', s: 12, f: MUTE });
     b += L(24, 348, 696, 348, { w: 1, o: 0.25 });
     b += T(24, 368, 'The carbon with the new –OH and –CN is attacked from either face → a racemic mixture of two enantiomers.', { s: 13 });
-    b += T(24, 388, 'Important: the C=O π bond is broken, not the σ bond. The aldehyde hydrogen stays on the carbon.', { s: 13, f: MUTE });
+    b += T(24, 388, 'Only the C=O π bond breaks — the aldehyde H stays on the carbon.', { s: 13, f: MUTE });
     b += T(24, 408, 'Synthetic value: hydrolyse the –CN to –COOH to build a bigger carboxylic acid (e.g. lactic acid).', { s: 13, f: MUTE });
     window.OCHEM.svg['nucleophilic-addition-hcn'] = wrap('nucleophilic-addition-hcn', 740, 424,
       'Nucleophilic addition of HCN to ethanal: cyanide attacks the delta-plus carbonyl carbon while the C=O pi electrons move to oxygen, giving an alkoxide that is protonated to 2-hydroxypropanenitrile.', b);
@@ -1016,7 +977,6 @@
   (function () {
     var b = '';
     b += T(24, 30, 'Addition polymerisation of ethene and chloroethene', { s: 15, f: ACC, w: '700' });
-    b += T(24, 52, 'The π bond opens; each carbon forms two new σ bonds to the neighbouring repeat units. No other product.', { s: 13.5, f: MUTE });
     b += markers([['ap-ink', INK], ['ap-acc', ACC]]);
     /* ethene -> poly(ethene) */
     b += T(60, 96, 'n  CH₂=CH₂', { s: 20, w: '600' });
@@ -1050,14 +1010,12 @@
     b += L(402, 246, 412, 246, { w: 1.6 });
     b += L(402, 306, 412, 306, { w: 1.6 });
     b += T(422, 286, 'n', { s: 17, w: '600' });
-    b += T(540, 274, 'CH₂=CHCl', { a: 'middle', s: 15, w: '600' });
     b += T(540, 296, 'Cl hangs off every other C', { a: 'middle', s: 11.5, f: MUTE });
     /* chain-growth note */
     b += L(24, 336, 716, 336, { w: 1, o: 0.25 });
     b += T(24, 356, 'Why it is addition: the C=C opens and no small molecule is eliminated — compare with condensation polymerisation.', { s: 13 });
     b += T(24, 376, 'n = the number of repeat units (degree of polymerisation); an addition polymer keeps the same empirical formula per unit.', { s: 13, f: MUTE });
-    b += T(24, 396, 'In the repeat unit draw single bonds only, with the substituents on the correct carbons, and always put the brackets and n.', { s: 12.5, f: MUTE });
-    window.OCHEM.svg['addition-polymerisation'] = wrap('addition-polymerisation', 740, 408,
+    window.OCHEM.svg['addition-polymerisation'] = wrap('addition-polymerisation', 740, 390,
       'Addition polymerisation: ethene forms poly(ethene) and chloroethene forms PVC, with the repeat unit in brackets and the subscript n marking the number of repeating units.', b);
   })();
 
@@ -1068,7 +1026,6 @@
     var b = '';
     b += markers([['oi-ink', INK], ['oi-acc', ACC], ['oi-mut', MUTE]]);
     b += T(24, 30, 'Optical isomerism — a chiral carbon has four different groups', { s: 15, f: ACC, w: '700' });
-    b += T(24, 52, 'The two isomers are non-superimposable mirror images and rotate plane-polarised light in opposite directions.', { s: 13.5, f: MUTE });
     /* left: chiral carbon */
     var oC = lab(190, 178, 'C', { a: 'middle', s: 20, w: '600' });
     var oH = lab(190, 122, 'H', { a: 'middle', s: 18, w: '600' });
@@ -1081,8 +1038,6 @@
     b += hashTo(r1(oC.ax - 4), r1(oC.yB + 3), oOH, 6);
     b += wedgeTo(r1(oC.x2 + 3), r1(oC.cy - 1), oEtR, 7);
     b += T(190, 88, 'four different groups', { a: 'middle', s: 11.5, f: ACC, w: '700' });
-    b += T(190, 288, 'starred carbon = stereocentre', { a: 'middle', s: 12, f: MUTE });
-    b += T(190, 306, '(chiral centre)', { a: 'middle', s: 12, f: MUTE });
     /* mirror plane */
     b += L(340, 100, 340, 320, { d: '6 5', w: 1.6, o: 0.6 });
     b += T(340, 336, 'plane mirror', { a: 'middle', s: 11.5, f: MUTE });
@@ -1099,7 +1054,6 @@
     b += hashTo(r1(mC.ax + 4), r1(mC.yB + 3), mOH, 6.5);
     b += wedgeTo(r1(mC.x1 - 3), r1(mC.cy - 1), mEtL, 8);
     b += T(490, 288, 'mirror image = the other enantiomer', { a: 'middle', s: 12, f: MUTE });
-    b += T(490, 306, 'H above; CH₃ and C₂H₅ have swapped sides', { a: 'middle', s: 11.5, f: MUTE });
     /* rotation note */
     b += R(18, 348, 724, 104, { so: 0.28 });
     b += T(34, 372, 'They rotate the plane of plane-polarised light in opposite directions', { s: 13, w: '700', f: ACC });
@@ -1114,8 +1068,7 @@
     b += T(470, 372, '(+)-isomer rotates it clockwise', { s: 12, f: MUTE });
     b += T(470, 390, '(–)-isomer rotates it anticlockwise', { s: 12, f: MUTE });
     b += T(470, 408, 'equal amounts = racemic mixture: no rotation', { s: 12, f: ACC, w: '700' });
-    b += T(24, 476, 'A racemic mixture is optically inactive because the rotations cancel out.', { s: 13 });
-    window.OCHEM.svg['optical-isomers'] = wrap('optical-isomers', 760, 492,
+    window.OCHEM.svg['optical-isomers'] = wrap('optical-isomers', 760, 464,
       'Optical isomerism: a carbon with four different groups has two non-superimposable mirror images, the enantiomers, which rotate plane-polarised light in opposite directions.', b);
   })();
 
@@ -1125,7 +1078,6 @@
   (function () {
     var b = '';
     b += T(24, 28, 'Stereoisomerism about C=C — restricted rotation gives cis and trans forms', { s: 15, f: ACC, w: '700' });
-    b += T(24, 50, 'The π bond locks the carbons in place: rotating about C=C would break the π bond.', { s: 13.5, f: MUTE });
     /* one but-2-ene skeleton, true sp² geometry: each carbon has two bonds at
        120° to the C=C axis. cx is the midpoint of the C=C bond. */
     function ene(cx, isTrans) {
@@ -1147,16 +1099,13 @@
     b += T(190, 78, 'cis-but-2-ene', { a: 'middle', s: 14, w: '700', f: ACC });
     b += ene(190, false);
     b += T(190, 242, 'groups on the SAME side of C=C', { a: 'middle', s: 12, f: MUTE });
-    b += T(190, 262, '(cis = identical groups together)', { a: 'middle', s: 11.5, f: MUTE });
     b += T(470, 78, 'trans-but-2-ene', { a: 'middle', s: 14, w: '700', f: ACC });
     b += ene(470, true);
     b += T(470, 242, 'groups on OPPOSITE sides of C=C', { a: 'middle', s: 12, f: MUTE });
-    b += T(470, 262, '(trans = identical groups apart)', { a: 'middle', s: 11.5, f: MUTE });
     b += L(24, 286, 696, 286, { w: 1, o: 0.25 });
     b += T(24, 306, 'Conditions for cis–trans: a C=C bond and two different groups on each of the two sp² carbons.', { s: 13 });
     b += T(24, 326, 'But-1-ene has two H on C1, so it cannot show cis–trans isomerism — always check both ends.', { s: 13, f: MUTE });
-    b += T(24, 346, 'Cis and trans forms have different physical properties (e.g. boiling point, dipole moment) and behave differently biologically.', { s: 12.5, f: MUTE });
-    window.OCHEM.svg['cis-trans'] = wrap('cis-trans', 740, 356,
+    window.OCHEM.svg['cis-trans'] = wrap('cis-trans', 740, 340,
       'Cis-trans isomerism in but-2-ene: restricted rotation about the C=C bond leaves the identical methyl groups on the same side (cis) or on opposite sides (trans).', b);
   })();
 
@@ -1167,7 +1116,6 @@
     var b = '';
     b += markers([['sp-ink', INK], ['sp-acc', ACC]]);
     b += T(24, 28, 'σ and π bonding in ethene — sp² hybridisation, planar 120° geometry', { s: 15, f: ACC, w: '700' });
-    b += T(24, 50, 'Each carbon uses three sp² orbitals for the σ framework and keeps one unhybridised p orbital for the π bond.', { s: 13.5, f: MUTE });
     /* skeleton */
     var spC1 = lab(210, 262, 'C', { a: 'middle', s: 20, w: '600' });
     var spC2 = lab(370, 262, 'C', { a: 'middle', s: 20, w: '600' });
@@ -1192,23 +1140,24 @@
     b += T(384, 220, 'σ', { a: 'end', s: 12, w: '700' });
     b += T(384, 300, 'σ', { a: 'end', s: 12, w: '700' });
     b += T(248, 252, 'σ', { a: 'middle', s: 12, w: '700' });
-    /* p orbitals above and below */
-    b += '<ellipse cx="210" cy="110" rx="4" ry="44" fill="' + ACC + '" fill-opacity="0.18" stroke="' + ACC + '" stroke-width="1.6"/>';
-    b += '<ellipse cx="370" cy="110" rx="4" ry="44" fill="' + ACC + '" fill-opacity="0.18" stroke="' + ACC + '" stroke-width="1.6"/>';
-    b += '<ellipse cx="210" cy="410" rx="4" ry="44" fill="' + ACC + '" fill-opacity="0.18" stroke="' + ACC + '" stroke-width="1.6"/>';
-    b += '<ellipse cx="370" cy="410" rx="4" ry="44" fill="' + ACC + '" fill-opacity="0.18" stroke="' + ACC + '" stroke-width="1.6"/>';
+    /* π electron clouds: sideways overlap merges the two p orbitals into one
+       continuous ellipse above the σ framework and one below it */
+    function piCloud(cy) {
+      return '<ellipse cx="290" cy="' + cy + '" rx="92" ry="42" fill="' + ACC + '" fill-opacity="0.16" stroke="' + ACC + '" stroke-width="1.8"/>' +
+        T(290, cy + 6, 'π', { a: 'middle', s: 18, w: '700', f: ACC });
+    }
+    b += piCloud(110);
+    b += piCloud(410);
     b += T(24, 92, 'unhybridised p orbitals', { s: 11.5, f: ACC, w: '700' });
     b += T(24, 110, 'one on each carbon', { s: 11, f: MUTE });
     b += T(424, 96, 'sideways overlap → π bond', { s: 12, f: ACC, w: '700' });
-    b += T(424, 114, '(electron cloud above and below the σ framework)', { s: 11, f: MUTE });
     /* sigma framework note */
     b += L(24, 486, 716, 486, { w: 1, o: 0.25 });
     b += T(24, 506, 'σ bonds: end-to-end overlap of sp² orbitals (C–C and 6 × C–H). Strong, so alkenes are stable.', { s: 13 });
     b += T(24, 526, 'π bond: sideways overlap of the two p orbitals. It is weaker and electron-rich — this is why alkenes attract electrophiles.', { s: 13, f: MUTE });
-    b += T(24, 546, 'Planarity comes from sp² hybridisation: all six atoms of ethene lie in one plane with ~120° bond angles.', { s: 12.5, f: MUTE });
     b += T(672, 262, 'C=C', { a: 'middle', s: 18, w: '600' });
     b += T(672, 284, '134 pm', { a: 'middle', s: 11.5, f: MUTE });
-    window.OCHEM.svg['sigma-pi-bond'] = wrap('sigma-pi-bond', 740, 560,
+    window.OCHEM.svg['sigma-pi-bond'] = wrap('sigma-pi-bond', 740, 540,
       'Sigma and pi bonding in ethene: each sp2 carbon keeps one unhybridised p orbital, and sideways overlap of these p orbitals forms the pi bond above and below the planar sigma framework; bond angles are about 120 degrees.', b);
   })();
 
@@ -1219,7 +1168,6 @@
     var b = '';
     b += markers([['am-ink', INK], ['am-acc', ACC]]);
     b += T(24, 28, 'Making ethylamine from bromoethane — NH₃ in ethanol, heat under pressure', { s: 15, f: ACC, w: '700' });
-    b += T(24, 50, 'Ammonia is the nucleophile; the reaction is nucleophilic substitution (SN2) on the primary halogenoalkane.', { s: 13.5, f: MUTE });
     /* overall equation */
     b += R(18, 62, 684, 76, { so: 0.28 });
     b += T(70, 96, 'CH₃CH₂Br', { a: 'middle', s: 19, w: '600' });
@@ -1272,8 +1220,7 @@
     b += T(34, 506, 'CH₃CH₂NH₂ + CH₃CH₂Br → (CH₃CH₂)₂NH  →  (CH₃CH₂)₃N  →  (CH₃CH₂)₄N⁺Br⁻', { s: 12.5, w: '600' });
     b += T(34, 524, 'secondary amine, then tertiary amine, then a quaternary ammonium salt. Use excess NH₃ to favour the primary amine.', { s: 12, f: MUTE });
     b += T(24, 556, 'Why ethanol as the solvent? It dissolves both the halogenoalkane and NH₃; water would compete as a nucleophile.', { s: 13 });
-    b += T(24, 576, 'Why pressure? NH₃ is a gas; a sealed tube keeps it dissolved at the temperature needed.', { s: 13, f: MUTE });
-    window.OCHEM.svg['amine-formation'] = wrap('amine-formation', 720, 588,
+    window.OCHEM.svg['amine-formation'] = wrap('amine-formation', 720, 570,
       'Formation of ethylamine: ammonia attacks bromoethane in ethanol under heat and pressure, ammonium bromide is formed, and further substitution can give secondary and tertiary amines.', b);
   })();
 
@@ -1284,7 +1231,6 @@
     var b = '';
     b += markers([['ms-ink', INK], ['ms-acc', ACC]]);
     b += T(24, 28, 'Mass spectrum of a bromine-containing compound — M and M+2 in a 1 : 1 ratio', { s: 15, f: ACC, w: '700' });
-    b += T(24, 50, 'Bromine has two isotopes: ⁷⁹Br (50.7 %) and ⁸¹Br (49.3 %) — almost equal amounts.', { s: 13.5, f: MUTE });
     /* axes */
     b += L(88, 300, 700, 300, { w: 1.8 });
     b += L(88, 300, 88, 96, { w: 1.8 });
@@ -1305,7 +1251,6 @@
     b += R(510, 214, 20, 86, { f: INK, s: null, fo: 0.45 });
     b += R(572, 268, 20, 32, { f: INK, s: null, fo: 0.35 });
     b += T(520, 322, 'fragments', { a: 'middle', s: 11.5, f: MUTE });
-    b += T(209, 138 + 0, '', {});
     /* annotation */
     b += P('M209 112 L209 104 L281 104 L281 112', { s: ACC, w: 1.4 });
     b += A('M281 104 l 14 0', 'ms-acc', { c: ACC });
@@ -1316,19 +1261,15 @@
     b += T(40, 404, '⁷⁹Br  →  M      (≈ 50 %)', { s: 13, w: '600' });
     b += T(40, 424, '⁸¹Br  →  M+2   (≈ 50 %)', { s: 13, w: '600' });
     b += T(40, 446, 'Ratio M : M+2 ≈ 1 : 1', { s: 13, f: ACC, w: '700' });
-    b += T(40, 464, 'The gap of 2 units is the isotope mass difference.', { s: 11.5, f: MUTE });
     /* chlorine */
     b += R(376, 356, 326, 118, { so: 0.28 });
     b += T(392, 380, 'Two Cl atoms', { s: 13, w: '700', f: ACC });
     b += T(392, 402, '³⁵Cl : ³⁷Cl  →  M : M+2 : M+4 ≈ 9 : 6 : 1', { s: 12.5, w: '600' });
     b += T(392, 424, 'One Cl atom instead gives M : M+2 ≈ 3 : 1', { s: 12.5, w: '600' });
     b += T(392, 446, '(³⁵Cl 75 %, ³⁷Cl 25 %)', { s: 12, f: MUTE });
-    b += T(392, 464, 'Br in a molecule gives two equal peaks.', { s: 11.5, f: MUTE });
     b += L(24, 490, 716, 490, { w: 1, o: 0.25 });
-    b += T(24, 510, 'Use the pattern to count halogens: 1 Br → 1 : 1; 1 Cl → 3 : 1; 2 Cl → 9 : 6 : 1 (an apparent 3 : 1 doublet).', { s: 13 });
-    b += T(24, 530, 'The M+2 peak of a bromo compound is not “a small isotope peak” — it is as tall as M, which is a favourite exam observation.', { s: 13, f: MUTE });
-    b += T(24, 550, 'Worked check: C₂H₅Br gives M = 108 (C₂H₅⁷⁹Br⁺) and M+2 = 110 (C₂H₅⁸¹Br⁺) — two peaks of equal height.', { s: 12.5, f: MUTE });
-    window.OCHEM.svg['ms-bromine-pattern'] = wrap('ms-bromine-pattern', 740, 562,
+    b += T(24, 510, 'Worked check: C₂H₅Br gives M = 108 (C₂H₅⁷⁹Br⁺) and M+2 = 110 (C₂H₅⁸¹Br⁺) — two peaks of equal height.', { s: 13 });
+    window.OCHEM.svg['ms-bromine-pattern'] = wrap('ms-bromine-pattern', 740, 526,
       'Mass spectrum isotope pattern: a bromine-containing compound shows M and M plus 2 peaks of equal height because bromine is about 50:50 79Br and 81Br, while chlorine gives a 3:1 M to M plus 2 pattern.', b);
   })();
 
@@ -1338,7 +1279,6 @@
   (function () {
     var b = '';
     b += T(24, 28, 'Classifying alcohols — primary, secondary and tertiary', { s: 15, f: ACC, w: '700' });
-    b += T(24, 50, 'Look at the carbon that carries the –OH group and count the R groups bonded directly to it.', { s: 13.5, f: MUTE });
 
     var CW = 224, CY = 66, CH = 320;
     var cards = [
@@ -1355,7 +1295,6 @@
       b += T(c.x + CW / 2, 296, c.count, { a: 'middle', s: 13.5, w: '700', f: ACC });
       b += T(c.x + CW / 2, 314, 'to the carbinol carbon', { a: 'middle', s: 11.5, f: MUTE });
       b += T(c.x + CW / 2, 344, c.formula, { a: 'middle', s: 18, w: '600' });
-      b += T(c.x + CW / 2, 367, 'R = alkyl group', { a: 'middle', s: 11.5, f: MUTE });
     });
 
     /* Primary — R–C(H)₂–OH: one R group on the carbinol carbon */
@@ -1401,13 +1340,12 @@
   (function () {
     var b = '';
     b += T(24, 28, 'Classifying amines — primary, secondary, tertiary and quaternary', { s: 15, f: ACC, w: '700' });
-    b += T(24, 50, 'Count the R groups bonded directly to the nitrogen atom; hydrogens and lone pairs are not counted.', { s: 13.5, f: MUTE });
 
     var CW = 167, CY = 66, CH = 320;
     var cards = [
-      { x: 18,  title: 'PRIMARY (1°)',   count: '1 R group attached',  formula: 'RNH₂',  note: 'R = alkyl group' },
-      { x: 197, title: 'SECONDARY (2°)', count: '2 R groups attached', formula: 'R₂NH',  note: 'R = alkyl group' },
-      { x: 376, title: 'TERTIARY (3°)',  count: '3 R groups attached', formula: 'R₃N',   note: 'R = alkyl group' },
+      { x: 18,  title: 'PRIMARY (1°)',   count: '1 R group attached',  formula: 'RNH₂',  note: '' },
+      { x: 197, title: 'SECONDARY (2°)', count: '2 R groups attached', formula: 'R₂NH',  note: '' },
+      { x: 376, title: 'TERTIARY (3°)',  count: '3 R groups attached', formula: 'R₃N',   note: '' },
       { x: 555, title: 'QUATERNARY (4°)', count: '4 R groups attached', formula: 'R₄N⁺', note: 'quaternary ammonium ion' }
     ];
 
@@ -1419,7 +1357,7 @@
       b += T(c.x + CW / 2, 296, c.count, { a: 'middle', s: 12.5, w: '700', f: ACC });
       b += T(c.x + CW / 2, 314, 'to the nitrogen atom', { a: 'middle', s: 11.5, f: MUTE });
       b += T(c.x + CW / 2, 344, c.formula, { a: 'middle', s: 18, w: '600' });
-      b += T(c.x + CW / 2, 367, c.note, { a: 'middle', s: 11.5, f: MUTE });
+      if (c.note) b += T(c.x + CW / 2, 367, c.note, { a: 'middle', s: 11.5, f: MUTE });
     });
 
     /* Primary — R–NH₂: one R group on N, with a lone pair (blue dots) */
@@ -1461,10 +1399,105 @@
 
     b += L(24, 402, 716, 402, { w: 1, o: 0.25 });
     b += T(24, 424, 'R = an alkyl group. Count only the R groups attached directly to N — not the hydrogens or the lone pair (blue).', { s: 13 });
-    b += T(24, 444, 'The first three classes have a lone pair on N; the quaternary ion has four R groups and no lone pair.', { s: 12.5, f: MUTE });
 
-    window.OCHEM.svg['amine-classification'] = wrap('amine-classification', 740, 460,
+    window.OCHEM.svg['amine-classification'] = wrap('amine-classification', 740, 440,
       'Classification of amines by the number of R groups bonded to nitrogen: primary amine RNH2 (one R), secondary amine R2NH (two R), tertiary amine R3N (three R), and the quaternary ammonium ion R4N+ (four R). Lone pairs are shown in blue.', b);
+  })();
+
+  /* =====================================================================
+   * 26. formula-ethane-displayed / formula-ethane-structural /
+   *     formula-ethane-3d — the three formula views used by the tab insert
+   *     in section 1.2 (Formulas of organic molecules).
+   *     All three share a 600 × 380 viewBox so the tab panels are the same
+   *     height and switching tabs never shifts the page.
+   * ===================================================================== */
+
+  /* ---- 26a. displayed formula: every atom, every bond, flat ---- */
+  (function () {
+    var b = '';
+    b += T(24, 30, 'Displayed formula — ethane, C₂H₆', { s: 14.5, f: ACC, w: '700' });
+    b += T(24, 52, 'Every atom and every covalent bond is drawn — the drawing is flat.', { s: 12.5, f: MUTE });
+    var c1 = lab(240, 198, 'C', { a: 'middle', s: 30, w: '600' });
+    var c2 = lab(360, 198, 'C', { a: 'middle', s: 30, w: '600' });
+    var hL = lab(144, 197, 'H', { a: 'middle', s: 26, w: '600' });
+    var hR = lab(456, 197, 'H', { a: 'middle', s: 26, w: '600' });
+    var hT1 = lab(240, 126, 'H', { a: 'middle', s: 26, w: '600' });
+    var hT2 = lab(360, 126, 'H', { a: 'middle', s: 26, w: '600' });
+    var hB1 = lab(240, 270, 'H', { a: 'middle', s: 26, w: '600' });
+    var hB2 = lab(360, 270, 'H', { a: 'middle', s: 26, w: '600' });
+    b += c1.svg + c2.svg + hL.svg + hR.svg + hT1.svg + hT2.svg + hB1.svg + hB2.svg;
+    b += bond(c1, c2, { w: 2.8 });
+    b += bond(c1, hL, { w: 2.6 }) + bond(c2, hR, { w: 2.6 });
+    b += bond(c1, hT1, { w: 2.6 }) + bond(c2, hT2, { w: 2.6 });
+    b += bond(c1, hB1, { w: 2.6 }) + bond(c2, hB2, { w: 2.6 });
+    b += T(300, 336, '7 covalent bonds drawn: 6 × C–H and 1 × C–C', { a: 'middle', s: 13, f: MUTE });
+    window.OCHEM.svg['formula-ethane-displayed'] = wrap('formula-ethane-displayed', 600, 380,
+      'Displayed formula of ethane: every atom and every covalent bond is drawn as a flat line — two carbon atoms joined by a single bond, each bonded to three hydrogen atoms.', b);
+  })();
+
+  /* ---- 26b. structural formula: order of atoms only, no individual bonds ---- */
+  (function () {
+    var b = '';
+    b += T(24, 30, 'Structural formula — ethane, C₂H₆', { s: 14.5, f: ACC, w: '700' });
+    b += T(24, 52, 'The order in which the atoms are joined, without drawing every bond.', { s: 12.5, f: MUTE });
+    var formula = 'CH₃CH₃';
+    var size = 76;
+    var wAll = tw(formula, size, '600');
+    var wGrp = tw('CH₃', size, '600');
+    var x0 = 300 - wAll / 2;
+    b += T(300, 196, formula, { a: 'middle', s: size, w: '600' });
+    function bracket(xa, xb, y) {
+      var s = L(r1(xa), r1(y), r1(xb), r1(y), { s: ACC, w: 1.6 });
+      s += L(r1(xa), r1(y), r1(xa), r1(y + 8), { s: ACC, w: 1.6 });
+      s += L(r1(xb), r1(y), r1(xb), r1(y + 8), { s: ACC, w: 1.6 });
+      return s;
+    }
+    b += bracket(x0 + 4, x0 + wGrp - 4, 220);
+    b += bracket(x0 + wAll - wGrp + 4, x0 + wAll - 4, 220);
+    b += T(300 - wAll / 2 + wGrp / 2, 246, 'one CH₃ group', { a: 'middle', s: 12.5, f: ACC, w: '700' });
+    b += T(300 + wAll / 2 - wGrp / 2, 246, 'one CH₃ group', { a: 'middle', s: 12.5, f: ACC, w: '700' });
+    b += T(300, 296, 'Two CH₃ groups written side by side: the C–C bond is between the two carbon atoms.', { a: 'middle', s: 13 });
+    window.OCHEM.svg['formula-ethane-structural'] = wrap('formula-ethane-structural', 600, 380,
+      'Structural formula of ethane, CH3CH3: the two CH3 groups are written side by side to show the order in which the atoms are joined, without drawing the individual bonds.', b);
+  })();
+
+  /* ---- 26c. 3D displayed formula: wedge and dashed bonds (staggered ethane) ---- */
+  (function () {
+    var b = '';
+    b += T(24, 30, '3D displayed formula — ethane, C₂H₆', { s: 14.5, f: ACC, w: '700' });
+    b += T(24, 52, 'Every atom and bond in 3D: each carbon is tetrahedral with bond angles of 109.5°.', { s: 12.5, f: MUTE });
+    /* C–C lies in the plane of the page. Left carbon: one H in the plane
+       (up-left), one solid wedge (down), one dashed wedge (down-left).
+       Right carbon is staggered: plain H down-right, wedge up-right, dash up. */
+    var c1 = lab(240, 179, 'C', { a: 'middle', s: 30, w: '600' });
+    var c2 = lab(360, 179, 'C', { a: 'middle', s: 30, w: '600' });
+    var ha = lab(184, 120, 'H', { a: 'middle', s: 26, w: '600' });   /* plain, up-left */
+    var hb = lab(232, 250, 'H', { a: 'middle', s: 26, w: '600' });   /* wedge, down */
+    var hc = lab(176, 222, 'H', { a: 'middle', s: 26, w: '600' });   /* dashed, down-left */
+    var hd = lab(428, 116, 'H', { a: 'middle', s: 26, w: '600' });   /* wedge, up-right */
+    var he = lab(416, 236, 'H', { a: 'middle', s: 26, w: '600' });   /* plain, down-right */
+    var hf = lab(366, 110, 'H', { a: 'middle', s: 26, w: '600' });   /* dashed, up */
+    b += c1.svg + c2.svg + ha.svg + hb.svg + hc.svg + hd.svg + he.svg + hf.svg;
+    b += bond(c1, c2, { w: 2.8 });
+    b += bond(c1, ha, { w: 2.6 }) + bond(c2, he, { w: 2.6 });
+    var p;
+    p = trim(c1, hb.ax, hb.ay); b += wedgeTo(r1(p.x), r1(p.y), hb, 6);
+    p = trim(c1, hc.ax, hc.ay); b += hashTo(r1(p.x), r1(p.y), hc, 6);
+    p = trim(c2, hd.ax, hd.ay); b += wedgeTo(r1(p.x), r1(p.y), hd, 6);
+    p = trim(c2, hf.ax, hf.ay); b += hashTo(r1(p.x), r1(p.y), hf, 6);
+    /* key */
+    b += L(24, 278, 576, 278, { w: 1, o: 0.25 });
+    b += wedge(48, 302, 100, 302, 8);
+    b += T(118, 306, 'Solid wedge', { s: 13, w: '700', f: ACC });
+    b += T(118 + tw('Solid wedge', 13, '700') + 6, 306, '= bond pointing out of the page, towards you', { s: 13 });
+    b += hashWedge(48, 330, 100, 330, 8);
+    b += T(118, 334, 'Dashed wedge', { s: 13, w: '700', f: ACC });
+    b += T(118 + tw('Dashed wedge', 13, '700') + 6, 334, '= bond pointing into the page, away from you', { s: 13 });
+    b += L(48, 358, 100, 358, { w: 2.6 });
+    b += T(118, 362, 'Plain line', { s: 13, w: '700', f: ACC });
+    b += T(118 + tw('Plain line', 13, '700') + 6, 362, '= bond lying in the plane of the page', { s: 13 });
+    window.OCHEM.svg['formula-ethane-3d'] = wrap('formula-ethane-3d', 600, 380,
+      '3D displayed formula of ethane: the C-C bond lies in the plane of the page; solid wedges show C-H bonds pointing towards the viewer and dashed wedges show C-H bonds pointing away, giving the tetrahedral shape at each carbon.', b);
   })();
 
   /* aliases kept for chapter authors who use the shorter names */

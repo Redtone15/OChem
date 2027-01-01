@@ -14,64 +14,9 @@
     title: "Carbonyl Compounds: Aldehydes and Ketones",
     overviews: [
 `
-<p class="note"><strong>Topic 17.1 coverage.</strong> This chapter covers every learning outcome for aldehydes and ketones: preparation by oxidation of alcohols <em>and</em> distillation (17.1.1), reduction with NaBH<sub>4</sub> or LiAlH<sub>4</sub> and addition of HCN/KCN with heat (17.1.2), the nucleophilic addition mechanism (17.1.3), the 2,4-DNPH test (17.1.4), Fehling&rsquo;s, Tollens&rsquo; and ease of oxidation to tell aldehydes from ketones (17.1.5), and the iodoform test for a CH<sub>3</sub>CO&ndash; group (17.1.6).</p>
 
 <p>Both aldehydes and ketones contain the <span class="term">carbonyl group</span>, a carbon&ndash;oxygen double bond, <span class="chem">C<sup>&delta;+</sup>=O<sup>&delta;&minus;</sup></span>. The oxygen is more electronegative than carbon, so the bond is strongly polar and the carbonyl carbon is electron-deficient &mdash; it is the site of attack by nucleophiles.</p>
 
-<table class="data">
-  <caption>Table 8.1 &middot; Aldehydes versus ketones</caption>
-  <thead>
-    <tr><th scope="col">Feature</th><th scope="col">Aldehyde</th><th scope="col">Ketone</th></tr>
-  </thead>
-  <tbody>
-    <tr><th scope="row">Group on the carbonyl carbon</th><td>One hydrogen atom and one alkyl (or aryl) group: <span class="chem">R&ndash;CHO</span></td><td>Two alkyl (or aryl) groups: <span class="chem">R&ndash;CO&ndash;R</span></td></tr>
-    <tr><th scope="row">General formula</th><td><span class="chem">C<sub>n</sub>H<sub>2n</sub>O</span> (saturated aldehydes and ketones are isomers)</td><td><span class="chem">C<sub>n</sub>H<sub>2n</sub>O</span> (same general formula as aldehydes)</td></tr>
-    <tr><th scope="row">Position of the carbonyl</th><td>Always at the end of the chain &mdash; the carbonyl carbon is C1</td><td>Inside the chain &mdash; the carbonyl carbon is in the middle of the chain</td></tr>
-    <tr><th scope="row">Suffix</th><td><span class="chem">-al</span></td><td><span class="chem">-one</span></td></tr>
-    <tr><th scope="row">Examples</th><td>Methanal <span class="chem">HCHO</span>, ethanal <span class="chem">CH<sub>3</sub>CHO</span>, propanal <span class="chem">CH<sub>3</sub>CH<sub>2</sub>CHO</span></td><td>Propanone <span class="chem">CH<sub>3</sub>COCH<sub>3</sub></span>, butanone <span class="chem">CH<sub>3</sub>COCH<sub>2</sub>CH<sub>3</sub></span>, pentan-2-one</td></tr>
-    <tr><th scope="row">Ease of oxidation</th><td>Easily oxidised to a carboxylic acid</td><td>Resistant to mild oxidising agents (strong oxidation can cleave the molecule)</td></tr>
-  </tbody>
-</table>
-`,
-`
-<p>No single test identifies a carbonyl compound on its own. The four tests below are used together: 2,4-DNPH confirms a carbonyl group is present, Fehling&rsquo;s and Tollens&rsquo; reagents distinguish an aldehyde from a ketone, and the iodoform test detects a particular structural feature (CH<sub>3</sub>CO&ndash;). The comparison table is the one to learn by heart.</p>
-
-<table class="data">
-  <caption>Table 8.2 &middot; Carbonyl tests compared: 2,4-DNPH, Fehling&rsquo;s, Tollens&rsquo; and iodoform</caption>
-  <thead>
-    <tr><th scope="col">Test</th><th scope="col">Reagent</th><th scope="col">Conditions</th><th scope="col">Positive result / observation</th><th scope="col">What it shows</th></tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th scope="row">2,4-DNPH test</th>
-      <td>2,4-dinitrophenylhydrazine dissolved in dilute sulfuric acid (Brady&rsquo;s reagent)</td>
-      <td>Room temperature; add a few drops and shake</td>
-      <td>Orange (orange-red) <strong>precipitate</strong> (a yellow-orange solid derivative)</td>
-      <td>Confirms a <strong>carbonyl group</strong> in an aldehyde or ketone. No precipitate with alcohols, carboxylic acids, esters or ethers. The solid can be recrystallised and its melting point used to identify the specific carbonyl compound.</td>
-    </tr>
-    <tr>
-      <th scope="row">Fehling&rsquo;s test</th>
-      <td>Fehling&rsquo;s solution: aqueous copper(II) sulfate mixed with alkaline potassium sodium tartrate (a complex of Cu<sup>2+</sup>)</td>
-      <td>Warm the mixture (water bath)</td>
-      <td>Blue solution &rarr; a <strong>red-brown (brick-red) precipitate of Cu<sub>2</sub>O</strong></td>
-      <td><strong>Aldehyde positive</strong>; the aldehyde is oxidised to a carboxylate ion and Cu<sup>2+</sup> is reduced to Cu<sup>+</sup> (Cu<sub>2</sub>O). Ketones give <strong>no reaction</strong> (the solution stays blue). Fehling&rsquo;s does not react with aromatic aldehydes such as benzaldehyde.</td>
-    </tr>
-    <tr>
-      <th scope="row">Tollens&rsquo; test</th>
-      <td>Tollens&rsquo; reagent: ammoniacal silver nitrate, [Ag(NH<sub>3</sub>)<sub>2</sub>]<sup>+</sup>, freshly prepared</td>
-      <td>Warm in a clean water bath; use a clean test tube</td>
-      <td>A <strong>silver mirror</strong> or grey-black precipitate of silver metal</td>
-      <td><strong>Aldehyde positive</strong>; Ag<sup>+</sup> is reduced to Ag and the aldehyde is oxidised to a carboxylate ion. Ketones give <strong>no reaction</strong> (no silver mirror).</td>
-    </tr>
-    <tr>
-      <th scope="row">Iodoform test</th>
-      <td>Aqueous iodine in aqueous sodium hydroxide: I<sub>2</sub>(aq) + NaOH(aq) (alkaline iodine solution)</td>
-      <td>Warm gently</td>
-      <td>A <strong>yellow precipitate of triiodomethane</strong>, CHI<sub>3</sub> (iodoform), with a characteristic antiseptic smell</td>
-      <td>Presence of a <strong>CH<sub>3</sub>CO&ndash; group</strong> (ethanal or a methyl ketone such as propanone), or of a CH<sub>3</sub>CH(OH)&ndash; group (ethanol, secondary alcohols with that group). Does <em>not</em> distinguish aldehyde from ketone by itself.</td>
-    </tr>
-  </tbody>
-</table>
 `
     ],
     sections: [
@@ -94,7 +39,6 @@
   <li>The electron-deficient carbonyl carbon is the site of attack by <strong>nucleophiles</strong>, which is why aldehydes and ketones undergo nucleophilic addition (for example with HCN, NaBH<sub>4</sub> or LiAlH<sub>4</sub>).</li>
 </ul>
 
-<div class="note"><p><strong>Exam point.</strong> Aldehydes and ketones have the same functional group; the difference is what is attached to the carbonyl carbon &mdash; one H and one alkyl group in an aldehyde, two alkyl groups in a ketone. Propanal and propanone are functional-group isomers, both <span class="chem">C<sub>3</sub>H<sub>6</sub>O</span>.</p></div>
 `
       },
 
@@ -114,8 +58,6 @@
 </table>
 
 <ul>
-  <li><strong>Aldehydes:</strong> find the longest carbon chain that contains the carbonyl carbon. That chain includes C1; no number is needed because the <span class="chem">&ndash;CHO</span> carbon is always C1. Ethanal has two carbons; propanal has three; 2-methylpropanal has a branched chain.</li>
-  <li><strong>Ketones:</strong> the suffix is <span class="chem">&ndash;one</span>. Number the chain from the end nearer the carbonyl carbon. Propanone is symmetrical; pentan-2-one and pentan-3-one are position isomers. For a five-carbon ketone the carbonyl position must be stated because the chain is long enough for two different positions.</li>
   <li>In cyclic ketones the carbonyl carbon is numbered C1; the cyclo prefix comes before the stem (e.g. cyclohexanone).</li>
 </ul>
 `
@@ -129,9 +71,8 @@
 
 <p class="eq">boiling point: alkane &lt; carbonyl compound &lt; alcohol</p>
 
-<p>Small aldehydes and ketones are freely soluble in water because they form hydrogen bonds with water molecules through the lone pairs on the carbonyl oxygen. Solubility falls as the hydrocarbon chain lengthens: the non-polar part grows, the energy gained from hydrogen bonding stays roughly the same, and dispersion forces between the organic molecules compete with solute&ndash;water attractions. Methanal, ethanal, propanal and propanone are all miscible with water in all proportions.</p>
+<p>Small aldehydes and ketones are freely soluble in water because they form hydrogen bonds with water molecules through the lone pairs on the carbonyl oxygen. Solubility falls as the hydrocarbon chain lengthens. Methanal, ethanal, propanal and propanone are all miscible with water in all proportions.</p>
 
-<div class="tip"><p><strong>Exam tip.</strong> A molecule with the formula <span class="chem">C<sub>3</sub>H<sub>6</sub>O</span> could be propanal (an aldehyde) or propanone (a ketone): they are <em>functional-group isomers</em>. You cannot tell them apart from the formula alone; use the tests in this chapter.</p></div>
 `
       },
 
@@ -177,7 +118,6 @@
   <li><strong>Observation:</strong> purple manganate(VII) decolourises; the product depends on the groups on each alkene carbon: a carbon with one H gives an aldehyde, a carbon with two H gives methanoic acid/CO<sub>2</sub>, a carbon with no H gives a ketone.</li>
 </ul>
 
-<div class="tip"><p><strong>Exam tip.</strong> <em>Distillation</em> = aldehyde from a primary alcohol. <em>Reflux</em> = carboxylic acid from a primary alcohol; ketone from a secondary alcohol. Always name the oxidising agent <em>and</em> state acidified.</p></div>
 `
       },
 
@@ -239,7 +179,7 @@ Propanone + HCN: &nbsp; CH<sub>3</sub>COCH<sub>3</sub> + HCN &rarr; (CH<sub>3</s
   <li><strong>Protonation.</strong> A hydrogen ion (from HCN or the dilute acid) protonates the negatively charged oxygen to give the &ndash;OH group of the hydroxynitrile. The overall reaction is addition of HCN across C=O.</li>
 </ol>
 
-<h4>Points examiners reward</h4>
+<h4>Marking points</h4>
 <ul>
   <li>Draw <strong>curly arrows</strong>: one from the CN<sup>&minus;</sup> lone pair to the carbonyl carbon; one from the C=O &pi; bond to the oxygen.</li>
   <li>Label the intermediate with its negative charge on oxygen and the lone pair; show the second arrow from O<sup>&minus;</sup> to H<sup>+</sup>.</li>
@@ -247,7 +187,6 @@ Propanone + HCN: &nbsp; CH<sub>3</sub>COCH<sub>3</sub> + HCN &rarr; (CH<sub>3</s
   <li>Ketones react more slowly than aldehydes: two alkyl groups sterically hinder the approaching CN<sup>&minus;</sup> and their positive inductive effect makes the carbonyl carbon less electron-deficient.</li>
 </ul>
 
-<div class="tip"><p><strong>Nucleophile vs electrophile.</strong> CN<sup>&minus;</sup> is the nucleophile (lone pair donor); the polar C=O carbon is the electrophile (electron-pair acceptor). The mechanism is nucleophilic <em>addition</em>, not substitution: nothing leaves the carbonyl carbon.</p></div>
 
 `
       },
@@ -256,7 +195,7 @@ Propanone + HCN: &nbsp; CH<sub>3</sub>COCH<sub>3</sub> + HCN &rarr; (CH<sub>3</s
         id: "test-24-dnph",
         title: "2,4-DNPH test",
         html: `
-<p>2,4-dinitrophenylhydrazine reacts with the carbonyl group in a condensation reaction: the C=O oxygen is replaced by =N&ndash;NH&ndash;C<sub>6</sub>H<sub>3</sub>(NO<sub>2</sub>)<sub>2</sub>, and water is eliminated. The product is a hydrazone, which is a solid with a sharp melting point. Filter the orange precipitate, recrystallise it from an alcohol and measure its melting point; compare it with data for known aldehydes and ketones. You cannot identify an unknown carbonyl just by the colour of the precipitate &mdash; the melting point of the derivative does the job.</p>
+<p>2,4-dinitrophenylhydrazine reacts with the carbonyl group in a condensation reaction: the C=O oxygen is replaced by =N&ndash;NH&ndash;C<sub>6</sub>H<sub>3</sub>(NO<sub>2</sub>)<sub>2</sub>, and water is eliminated. The product is a hydrazone, which is a solid with a sharp melting point. Filter the orange precipitate, recrystallise it from an alcohol and measure its melting point; compare it with data for known aldehydes and ketones. The melting point of the derivative identifies the carbonyl compound.</p>
 <p class="eq">R<sub>2</sub>C=O + H<sub>2</sub>N&ndash;NH&ndash;C<sub>6</sub>H<sub>3</sub>(NO<sub>2</sub>)<sub>2</sub> &rarr; R<sub>2</sub>C=N&ndash;NH&ndash;C<sub>6</sub>H<sub>3</sub>(NO<sub>2</sub>)<sub>2</sub> + H<sub>2</sub>O</p>
 `
       },
@@ -319,15 +258,13 @@ CH<sub>3</sub>COCH<sub>3</sub> + 3I<sub>2</sub> + 4NaOH &rarr; CHI<sub>3</sub>(s
     <tr><th scope="row">Propanone (CH<sub>3</sub>COCH<sub>3</sub>)</th><td>Orange precipitate</td><td>No reaction (stays blue)</td><td>No reaction</td><td>Yellow precipitate</td></tr>
     <tr><th scope="row">Ethanal (CH<sub>3</sub>CHO)</th><td>Orange precipitate</td><td>Red-brown precipitate</td><td>Silver mirror</td><td>Yellow precipitate</td></tr>
     <tr><th scope="row">Propan-2-ol (CH<sub>3</sub>CH(OH)CH<sub>3</sub>)</th><td>No precipitate</td><td>No reaction with Fehling&rsquo;s or Tollens&rsquo; (neither test oxidises an alcohol directly)</td><td>No reaction</td><td>Yellow precipitate (oxidised to propanone first)</td></tr>
-    <tr><th scope="row">Propanal vs propanone: one-line answer</th><td colspan="4">Propanal gives a red-brown precipitate with Fehling&rsquo;s and a silver mirror with Tollens&rsquo;, because it is easily oxidised; propanone gives no reaction with either because a ketone cannot be oxidised under these mild conditions. Propanone is the only one of the pair that gives a yellow precipitate with alkaline iodine.</td></tr>
   </tbody>
 </table>
 
-<h4>Talking point: why is an aldehyde easier to oxidise than a ketone?</h4>
+<h4>Why an aldehyde is easier to oxidise than a ketone</h4>
 <p>An aldehyde has a hydrogen atom attached to the carbonyl carbon. Oxidation inserts an oxygen atom (as &ndash;OH) and removes that hydrogen, giving a carboxylic acid, RCOOH. A ketone has two carbon groups on the carbonyl carbon and no hydrogen to remove; it cannot be oxidised to a carboxylic acid without breaking a carbon&ndash;carbon bond.</p>
 <p class="eq">CH<sub>3</sub>CHO + [O] &rarr; CH<sub>3</sub>COOH &nbsp;&nbsp;(orange Cr<sub>2</sub>O<sub>7</sub><sup>2&minus;</sup> &rarr; green Cr<sup>3+</sup>)</p>
 
-<div class="note"><p><strong>Quick identification summary.</strong> Orange precipitate with 2,4-DNPH = carbonyl. Red-brown precipitate with Fehling&rsquo;s or a silver mirror with Tollens&rsquo; = aldehyde. Yellow precipitate with alkaline iodine = CH<sub>3</sub>CO&ndash; or CH<sub>3</sub>CH(OH)&ndash;. Always quote the reagent, the condition (especially &ldquo;warm&rdquo;) and what is seen.</p></div>
 
 `
       }

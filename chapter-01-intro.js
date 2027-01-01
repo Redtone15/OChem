@@ -80,13 +80,52 @@
 </tbody>
 </table>
 
-<h4>Displayed formula of ethane</h4>
-<pre class="formula">    H   H
-    |   |
-H - C - C - H
-    |   |
-    H   H</pre>
-<p>All seven covalent bonds are drawn: six C–H bonds and one C–C bond. In a skeletal formula the same molecule is simply a single line segment, because the two ends represent the two carbon atoms and their hydrogen atoms are understood.</p>
+<h4>Compare the three ways of drawing ethane</h4>
+<p>Switch between the tabs to see the same molecule, ethane (C<sub>2</sub>H<sub>6</sub>), written in each way. Only the <strong>3D displayed formula</strong> shows the shape in space.</p>
+
+<div class="formula-tabs" data-formula-tabs>
+  <div class="formula-tablist" role="tablist" aria-label="Ethane written as a displayed, structural or 3D displayed formula">
+    <button class="formula-tab" type="button" role="tab" id="formula-tab-displayed" aria-controls="formula-panel-displayed" aria-selected="true" tabindex="0" data-formula-tab="displayed">Displayed formula</button>
+    <button class="formula-tab" type="button" role="tab" id="formula-tab-structural" aria-controls="formula-panel-structural" aria-selected="false" tabindex="-1" data-formula-tab="structural">Structural formula</button>
+    <button class="formula-tab" type="button" role="tab" id="formula-tab-3d" aria-controls="formula-panel-3d" aria-selected="false" tabindex="-1" data-formula-tab="3d">3D displayed formula</button>
+  </div>
+
+  <div class="formula-panel" id="formula-panel-displayed" role="tabpanel" aria-labelledby="formula-tab-displayed" data-formula-panel="displayed">
+    <div class="formula-stage">{{svg:formula-ethane-displayed}}</div>
+    <div class="formula-info">
+      <p><strong class="formula-info-lead">Displayed formula.</strong> Every atom and every covalent bond is drawn. All the bonds are plain lines, so the drawing is flat: it shows what is bonded to what, but not the shape in space.</p>
+      <ul class="formula-points">
+        <li><strong>Shows:</strong> every atom and every bond — here 6 × C–H and 1 × C–C.</li>
+        <li><strong>Use it for:</strong> counting atoms and bonds, and drawing reaction mechanisms.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="formula-panel" id="formula-panel-structural" role="tabpanel" aria-labelledby="formula-tab-structural" data-formula-panel="structural" hidden>
+    <div class="formula-stage">{{svg:formula-ethane-structural}}</div>
+    <div class="formula-info">
+      <p><strong class="formula-info-lead">Structural formula.</strong> Shows the order in which the atoms are joined, without drawing every bond. Each CH<sub>3</sub> group is written as one unit, so the individual C–H bonds are not drawn; writing the two groups side by side shows the C–C link.</p>
+      <ul class="formula-points">
+        <li><strong>Shows:</strong> the carbon skeleton and the groups attached to it.</li>
+        <li><strong>Use it for:</strong> naming compounds, spotting isomers and writing equations.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="formula-panel" id="formula-panel-3d" role="tabpanel" aria-labelledby="formula-tab-3d" data-formula-panel="3d" hidden>
+    <div class="formula-stage">{{svg:formula-ethane-3d}}</div>
+    <div class="formula-info">
+      <p><strong class="formula-info-lead">3D displayed formula.</strong> A displayed formula that also shows the shape in space. Each carbon is tetrahedral (109.5°): a solid wedge points towards you, a dashed wedge points away from you, and a plain line lies in the plane of the page.</p>
+      <ul class="formula-points">
+        <li><strong>Shows:</strong> every atom and bond, plus the 3D arrangement around each carbon.</li>
+        <li><strong>Use it for:</strong> optical isomerism and any question that asks for the shape in space.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<h4>Skeletal formula of ethane</h4>
+<p>In a skeletal formula, ethane is simply a single line segment: the two ends represent the two carbon atoms, and their hydrogen atoms are understood.</p>
 
 <h4>Reading a skeletal formula</h4>
 <ul>
@@ -124,7 +163,7 @@ H - C - C - H
 <li>They can usually be made by similar methods.</li>
 </ul>
 
-<p>Chemical properties are governed by the functional group; physical properties change gradually as the hydrocarbon chain gets longer. For example, as the chain length increases, the molecules have more electrons and a larger surface area, so London dispersion forces between molecules become stronger and the boiling point rises. Branched isomers have lower boiling points than straight-chain isomers because their molecules cannot pack as closely.</p>
+<p>Chemical properties are governed by the functional group; physical properties change gradually as the chain gets longer. Branched isomers have lower boiling points than straight-chain isomers because their molecules cannot pack as closely.</p>
 
 <h4>The functional groups you must know</h4>
 <table class="data">
@@ -156,7 +195,6 @@ H - C - C - H
 <h4>Physical properties and chain length</h4>
 <ul>
 <li>Hydrocarbons are non-polar and insoluble in water; they dissolve in organic solvents.</li>
-<li>Boiling points increase with chain length because London dispersion forces become stronger as the number of electrons and the surface area increase.</li>
 <li>Alkanes and alkenes with short chains are gases at room temperature; longer chains are liquids and then solids.</li>
 <li>Small alcohols are completely miscible with water because they form hydrogen bonds with water; solubility falls as the hydrocarbon part gets longer.</li>
 </ul>

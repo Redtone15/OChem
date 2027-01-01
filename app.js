@@ -324,6 +324,175 @@
   }
 
   /* ------------------------------------------------------------------------
+     Worked examples: each section's worked examples are pulled out of the
+     flow into one collapsible group, "Worked Examples: <topic>", with each
+     example collapsed inside it. The global switch (landing page / top bar)
+     shows or hides every group; it starts off.
+     ------------------------------------------------------------------------ */
+
+  var WE_KEY = 'ochem-show-worked-examples';
+
+  function titleCaseFirst(text) {
+    var value = textOf(text).replace(/\s+/g, ' ').trim();
+    if (!value) return '';
+    return value.charAt(0).toUpperCase() + value.slice(1);
+  }
+
+  function cleanTopicTitle(title) {
+    var raw = textOf(title).replace(/\s+/g, ' ').trim();
+    var value = raw.replace(/\s*[:—–-]?\s*worked\s+examples?\s*$/i, '').trim();
+    return value || raw || 'this topic';
+  }
+
+  function workedExampleItemTitle(rawTitle) {
+    var value = textOf(rawTitle).replace(/\s+/g, ' ').trim();
+    value = value.replace(/^worked\s+examples?\b/i, '');
+    value = value.replace(/^\s*\d+\s*/, '');
+    value = value.replace(/^[\s:—–-]+/, '').trim();
+    value = value.replace(/^with\s+/i, '').trim();
+    return titleCaseFirst(value);
+  }
+
+  function setupWorkedExamples() {
+    var sections = chaptersRoot.querySelectorAll('.section');
+    for (var s = 0; s < sections.length; s++) {
+      var sectionEl = sections[s];
+      var body = sectionEl.querySelector('.section-body');
+      if (!body) continue;
+      var sectionTitleEl = sectionEl.querySelector('.section-title');
+      var sectionTitle = sectionTitleEl ? sectionTitleEl.textContent.replace(/\s+/g, ' ').trim() : '';
+      var children = Array.prototype.slice.call(body.children);
+      var blocks = [];
+
+      for (var i = 0; i < children.length; i++) {
+        var el = children[i];
+        var isH4 = el.tagName === 'H4' && el.classList.contains('worked-example');
+        var isInline = el.tagName === 'P' && !!el.querySelector('strong.worked-example-label');
+        if (!isH4 && !isInline) continue;
+
+        var nodes = [];
+        var j = i + 1;
+        var headingTopic = '';
+
+        if (isH4) {
+          var next = children[j];
+          if (next && (next.tagName === 'UL' || next.tagName === 'OL')) {
+            nodes.push(next);
+            j++;
+          } else {
+            while (j < children.length) {
+              var cand = children[j];
+              if (cand.tagName === 'P' || (cand.tagName === 'DIV' && (cand.classList.contains('eq') || cand.classList.contains('formula')))) {
+                nodes.push(cand);
+                j++;
+              } else {
+                break;
+              }
+            }
+          }
+        } else {
+          for (var h = i - 1; h >= 0; h--) {
+            if (/^H[3-6]$/.test(children[h].tagName)) {
+              headingTopic = children[h].textContent.replace(/\s+/g, ' ').trim();
+              break;
+            }
+          }
+          nodes.push(el);
+          var j2 = i + 1;
+          while (j2 < children.length && children[j2].tagName === 'DIV' && children[j2].classList.contains('eq')) {
+            nodes.push(children[j2]);
+            j2++;
+          }
+          j = j2;
+        }
+
+        var rawTitle = isH4 ? el.textContent : headingTopic;
+        var itemTitle = workedExampleItemTitle(rawTitle);
+        if (!itemTitle) {
+          itemTitle = (nodes[0] && (nodes[0].tagName === 'UL' || nodes[0].tagName === 'OL'))
+            ? 'Practice examples'
+            : 'Step-by-step example';
+        }
+        blocks.push({
+          marker: el,
+          inline: isInline,
+          headingTopic: headingTopic,
+          title: itemTitle,
+          nodes: nodes
+        });
+        i = j - 1;
+      }
+
+      if (!blocks.length) continue;
+
+      var allInline = true;
+      for (var b = 0; b < blocks.length; b++) {
+        if (!blocks[b].inline) { allInline = false; break; }
+      }
+      var topic = allInline && blocks[0].headingTopic
+        ? cleanTopicTitle(blocks[0].headingTopic)
+        : cleanTopicTitle(sectionTitle);
+
+      var group = document.createElement('details');
+      group.className = 'we-group';
+      var groupSummary = document.createElement('summary');
+      groupSummary.className = 'we-group-summary';
+      groupSummary.innerHTML = '<span class="we-group-title">Worked Examples: ' + escapeHtml(topic) + '</span>' +
+        '<span class="we-chevron" aria-hidden="true">' + CHEVRON_SVG + '</span>';
+      group.appendChild(groupSummary);
+
+      var groupBody = document.createElement('div');
+      groupBody.className = 'we-group-body';
+      group.appendChild(groupBody);
+
+      /* Put the group where the first worked example sat, before its nodes
+         are moved into the collapsed items. */
+      body.insertBefore(group, blocks[0].marker);
+
+      for (var k = 0; k < blocks.length; k++) {
+        var block = blocks[k];
+        var item = document.createElement('details');
+        item.className = 'we-item';
+
+        var itemSummary = document.createElement('summary');
+        itemSummary.className = 'we-item-summary';
+        itemSummary.innerHTML = '<span class="we-item-text"><span class="we-kicker">Worked example</span>' +
+          '<span class="we-item-title">' + escapeHtml(block.title) + '</span></span>' +
+          '<span class="we-chevron" aria-hidden="true">' + CHEVRON_SVG + '</span>';
+        item.appendChild(itemSummary);
+
+        var itemBody = document.createElement('div');
+        itemBody.className = 'we-item-body';
+
+        if (block.inline) {
+          var label = block.marker.querySelector('strong.worked-example-label');
+          if (label && label.parentNode) label.parentNode.removeChild(label);
+          var first = block.marker.firstChild;
+          while (first && first.nodeType === 3 && !first.nodeValue.replace(/^[\s:—–-]+/, '')) {
+            var after = first.nextSibling;
+            block.marker.removeChild(first);
+            first = after;
+          }
+          if (block.marker.firstChild && block.marker.firstChild.nodeType === 3) {
+            block.marker.firstChild.nodeValue = block.marker.firstChild.nodeValue.replace(/^[\s:—–-]+/, '');
+          }
+        }
+
+        for (var n = 0; n < block.nodes.length; n++) {
+          itemBody.appendChild(block.nodes[n]);
+        }
+        item.appendChild(itemBody);
+        groupBody.appendChild(item);
+      }
+
+      for (var r = 0; r < blocks.length; r++) {
+        var marker = blocks[r].marker;
+        if (marker.parentNode === body) body.removeChild(marker);
+      }
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      Sidebar table of contents
        chapter -> (category -> topics)   for substance chapters
        chapter -> topics                 for direct chapters
@@ -403,6 +572,7 @@
 
   if (chapters.length) {
     chaptersRoot.innerHTML = buildContent();
+    setupWorkedExamples();
     wrapTables(chaptersRoot);
     for (var ci = 0; ci < chapters.length; ci++) {
       chapterEls.push(document.getElementById('chapter-' + ci));
@@ -498,9 +668,10 @@
   var drawerOpen = false;
 
   /* ------------------------------------------------------------------------
-     Desktop sidebar collapse (>= 861px). The sidebar slides out on its own
-     and the reading column takes the width. The choice is remembered.
-     The expand button sits in the top-left corner and fades out on click.
+     Desktop sidebar collapse (>= 861px). The sidebar slides out and the
+     reading column glides into the centre via a transform transition.
+     The choice is remembered. The expand button sits in the top-left corner
+     and fades out on click.
      ------------------------------------------------------------------------ */
 
   var SIDEBAR_KEY = 'ochem-sidebar-collapsed';
@@ -528,8 +699,8 @@
     if (persist) {
       try { window.localStorage.setItem(SIDEBAR_KEY, sidebarCollapsed ? '1' : '0'); } catch (error) { /* storage unavailable */ }
     }
-    /* The reading column reflows in one step (no width transition), so one
-       deferred measurement is enough; a trailing timer would only repeat it. */
+    /* The reading column's max-width changes in one layout pass at the start
+       of the toggle; one deferred measurement is enough. */
     scheduleMeasure();
   }
 
@@ -793,6 +964,7 @@
       var chapter = chapterEls[i];
       tops.push(chapter ? chapter.getBoundingClientRect().top + y : Infinity);
     }
+    updateLandingPassed();
   }
 
   function computeActiveIndex() {
@@ -903,6 +1075,7 @@
   }
 
   function handleScroll() {
+    updateLandingPassed();
     if (spySuspended) {
       /* A programmatic smooth scroll is in flight: keep the clicked chapter
          and category open, and resume once scrolling has settled. */
@@ -1168,18 +1341,28 @@
         var sectionEl = sectionEls[c] && sectionEls[c][s];
         if (!sectionEl) continue;
         var body = sectionEl.querySelector('.section-body');
+        var bodyText = body ? body.textContent : '';
+        if (body && !showWorkedExamples) {
+          var clone = body.cloneNode(true);
+          var cloneGroups = clone.querySelectorAll('.we-group');
+          for (var cg = 0; cg < cloneGroups.length; cg++) {
+            if (cloneGroups[cg].parentNode) cloneGroups[cg].parentNode.removeChild(cloneGroups[cg]);
+          }
+          bodyText = clone.textContent;
+        }
         searchIndex.push({
           kind: 'section',
           chapterIndex: c,
           sectionIndex: s,
           title: section.title,
           groupTitle: chapter.direct ? '' : section.groupTitle,
-          text: (section.title + ' ' + (body ? body.textContent : '')).replace(/\s+/g, ' ').trim(),
+          text: (section.title + ' ' + bodyText).replace(/\s+/g, ' ').trim(),
           el: sectionEl
         });
         if (body) {
           var blocks = body.querySelectorAll('p, li, h4, h5, td, th, caption, figcaption, div.eq');
           for (var b = 0; b < blocks.length; b++) {
+            if (!showWorkedExamples && blocks[b].closest && blocks[b].closest('.we-group')) continue;
             var text = blocks[b].textContent.replace(/\s+/g, ' ').trim();
             if (text.length < 25) continue;
             searchIndex.push({
@@ -1298,6 +1481,26 @@
     }
   }
 
+  /* If el sits inside a hidden formula tab panel, switch to that tab. */
+  function revealTabFor(el) {
+    if (!el || !el.closest) return;
+    var panel = el.closest('[role="tabpanel"][hidden]');
+    if (!panel) return;
+    var host = panel.closest('[data-formula-tabs]');
+    if (!host) return;
+    var btn = host.querySelector('[role="tab"][aria-controls="' + panel.id + '"]');
+    if (btn) btn.click();
+  }
+
+  /* Open any collapsed worked-example group/item that contains el. */
+  function openAncestorDetails(el) {
+    var node = el;
+    while (node && node !== document.body) {
+      if (node.tagName === 'DETAILS') node.open = true;
+      node = node.parentElement;
+    }
+  }
+
   function activateSearchHit(hitIndex) {
     var hits = searchResults && searchResults._hits;
     if (!hits || !hits[hitIndex]) return;
@@ -1307,6 +1510,11 @@
     closeSearch(false);
     var targetEl = item.el;
     if (!targetEl) return;
+
+    /* A hit inside a hidden formula tab: switch to that tab first so the
+       highlight is visible and the element has a real position to scroll to. */
+    openAncestorDetails(targetEl);
+    revealTabFor(targetEl);
 
     var old = document.querySelectorAll('mark.search-hit');
     for (var o = 0; o < old.length; o++) {
@@ -1322,6 +1530,7 @@
     var marked = null;
     while ((node = walker.nextNode())) {
       if (!node.nodeValue || !regex.test(node.nodeValue)) continue;
+      revealTabFor(node.parentElement);
       var m = regex.exec(node.nodeValue);
       var span = document.createElement('mark');
       span.className = 'search-hit';
@@ -1440,7 +1649,123 @@
     }
   });
 
+  /* ------------------------------------------------------------------------
+     Worked examples visibility switch
+       - On the landing page it sits under the chapter cards, before chapter 1.
+       - Once the landing page has scrolled past it appears in the top bar,
+         immediately left of the search button.
+       - Off by default, so no worked examples are shown.
+     ------------------------------------------------------------------------ */
+
+  var landingEl = document.getElementById('landing');
+  var siteHeaderEl = document.querySelector('.site-header');
+  var workedToggles = Array.prototype.slice.call(document.querySelectorAll('.worked-toggle'));
+  var showWorkedExamples = false;
+  var searchInitialised = false;
+
+  function readWorkedState() {
+    try {
+      return window.localStorage.getItem(WE_KEY) === '1';
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function syncWorkedToggleUI() {
+    for (var i = 0; i < workedToggles.length; i++) {
+      workedToggles[i].setAttribute('aria-checked', showWorkedExamples ? 'true' : 'false');
+    }
+  }
+
+  function setShowWorkedExamples(on, persist) {
+    showWorkedExamples = !!on;
+    root.classList.toggle('show-worked-examples', showWorkedExamples);
+    syncWorkedToggleUI();
+    if (persist) {
+      try { window.localStorage.setItem(WE_KEY, showWorkedExamples ? '1' : '0'); } catch (error) { /* storage unavailable */ }
+    }
+    if (searchInitialised) buildSearchIndex();
+    scheduleMeasure();
+  }
+
+  for (var wt = 0; wt < workedToggles.length; wt++) {
+    workedToggles[wt].addEventListener('click', function () {
+      setShowWorkedExamples(!showWorkedExamples, true);
+    });
+  }
+
+  function updateLandingPassed() {
+    if (!landingEl) return;
+    var headerHeight = siteHeaderEl ? siteHeaderEl.offsetHeight : 0;
+    var passed = landingEl.getBoundingClientRect().bottom <= headerHeight + 1;
+    root.classList.toggle('landing-passed', passed);
+  }
+
+  if (chaptersRoot) {
+    chaptersRoot.addEventListener('toggle', function () { scheduleMeasure(); }, true);
+  }
+
+  showWorkedExamples = readWorkedState();
+  root.classList.toggle('show-worked-examples', showWorkedExamples);
+  syncWorkedToggleUI();
+  updateLandingPassed();
+
   buildSearchIndex();
+  searchInitialised = true;
+
+  /* ------------------------------------------------------------------------
+     Formula tabs (section 1.2): role="tablist" widgets inside chapter HTML.
+     Click, or use the arrow keys / Home / End, to switch the visible panel.
+     ------------------------------------------------------------------------ */
+
+  function setupFormulaTabs() {
+    var widgets = chaptersRoot.querySelectorAll('[data-formula-tabs]');
+    for (var w = 0; w < widgets.length; w++) {
+      (function (widget) {
+        var tabs = Array.prototype.slice.call(widget.querySelectorAll('[role="tab"]'));
+        var panels = Array.prototype.slice.call(widget.querySelectorAll('[role="tabpanel"]'));
+        if (!tabs.length) return;
+
+        function select(index, moveFocus) {
+          for (var i = 0; i < tabs.length; i++) {
+            var on = i === index;
+            tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+            tabs[i].tabIndex = on ? 0 : -1;
+            if (panels[i]) {
+              if (on) panels[i].removeAttribute('hidden');
+              else panels[i].setAttribute('hidden', '');
+            }
+          }
+          if (moveFocus && tabs[index]) focusWithoutScroll(tabs[index]);
+          scheduleMeasure();
+        }
+
+        widget.addEventListener('click', function (event) {
+          var btn = event.target && event.target.closest ? event.target.closest('[role="tab"]') : null;
+          if (!btn || !widget.contains(btn)) return;
+          var index = tabs.indexOf(btn);
+          if (index >= 0) select(index, false);
+        });
+
+        widget.addEventListener('keydown', function (event) {
+          var btn = event.target && event.target.closest ? event.target.closest('[role="tab"]') : null;
+          if (!btn || !widget.contains(btn)) return;
+          var index = tabs.indexOf(btn);
+          if (index < 0) return;
+          var next = -1;
+          if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length;
+          else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + tabs.length) % tabs.length;
+          else if (event.key === 'Home') next = 0;
+          else if (event.key === 'End') next = tabs.length - 1;
+          if (next < 0) return;
+          event.preventDefault();
+          select(next, true);
+        });
+      })(widgets[w]);
+    }
+  }
+
+  setupFormulaTabs();
 
   /* ------------------------------------------------------------------------
      Initial state, observers and resize handling

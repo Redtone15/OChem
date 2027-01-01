@@ -14,77 +14,8 @@
     title: "Halogenoalkanes",
     overviews: [
 `
-<p class="note"><strong>Topic 15.1 coverage.</strong> This chapter covers every AS learning outcome for halogenoalkanes: the three routes by which they are made (15.1.1), classifying them as primary, secondary or tertiary (15.1.2), nucleophilic substitution with NaOH(aq), KCN in ethanol, ammonia in ethanol and aqueous silver nitrate in ethanol (15.1.3), elimination with NaOH in ethanol (15.1.4), the S<sub>N</sub>1 and S<sub>N</sub>2 mechanisms and the inductive effect of alkyl groups (15.1.5), the mechanism used by primary, secondary and tertiary halogenoalkanes (15.1.6), and their relative reactivities in terms of C&ndash;X bond strengths (15.1.7).</p>
 
 <p>A <span class="term">halogenoalkane</span> is an alkane in which one or more hydrogen atoms have been replaced by a halogen atom: <span class="chem">R&ndash;X</span>, where X is F, Cl, Br or I. The functional group is the carbon&ndash;halogen bond, <span class="chem">C&ndash;X</span>. The general formula of a saturated monohalogenoalkane is <span class="chem">C<sub>n</sub>H<sub>2n+1</sub>X</span>.</p>
-`,
-`
-<p>Halogenoalkanes can be made from alkanes, from alkenes, or from alcohols. Each route is summarised in the table below and then explained in detail. The reaction type, reagents, conditions and observation are given for every one.</p>
-
-<table class="data">
-  <caption>Table 5.2 &middot; Halogenoalkanes: preparation routes, reagents, conditions and observations</caption>
-  <thead>
-    <tr><th scope="col">Route (starting compound)</th><th scope="col">Example reaction</th><th scope="col">Reagents</th><th scope="col">Conditions</th><th scope="col">Observation</th><th scope="col">Reaction type</th></tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th scope="row">Alkane</th>
-      <td><span class="chem">C<sub>2</sub>H<sub>6</sub> + Cl<sub>2</sub> &rarr; C<sub>2</sub>H<sub>5</sub>Cl + HCl</span></td>
-      <td>Chlorine, Cl<sub>2</sub>, or bromine, Br<sub>2</sub></td>
-      <td>Ultraviolet light at room temperature</td>
-      <td>Greenish-yellow colour of chlorine fades; white mist of HCl; oily droplets of the halogenoalkane; mixture of products</td>
-      <td>Free-radical substitution</td>
-    </tr>
-    <tr>
-      <th scope="row">Alkene + halogen</th>
-      <td><span class="chem">CH<sub>2</sub>=CH<sub>2</sub> + Br<sub>2</sub> &rarr; CH<sub>2</sub>BrCH<sub>2</sub>Br</span></td>
-      <td>Bromine in an inert solvent (or bromine water); the alkene</td>
-      <td>Room temperature; dark; no catalyst</td>
-      <td>Orange-brown colour of bromine is discharged rapidly; colourless oily liquid</td>
-      <td>Electrophilic addition</td>
-    </tr>
-    <tr>
-      <th scope="row">Alkene + hydrogen halide</th>
-      <td><span class="chem">CH<sub>2</sub>=CH<sub>2</sub> + HBr &rarr; CH<sub>3</sub>CH<sub>2</sub>Br</span></td>
-      <td>Hydrogen halide gas, HX(g), e.g. HBr(g); the alkene</td>
-      <td>Room temperature</td>
-      <td>Colourless gas is absorbed; colourless liquid halogenoalkane forms; white fumes with moist air</td>
-      <td>Electrophilic addition</td>
-    </tr>
-    <tr>
-      <th scope="row">Alcohol + HX</th>
-      <td><span class="chem">CH<sub>3</sub>CH<sub>2</sub>OH + HBr &rarr; CH<sub>3</sub>CH<sub>2</sub>Br + H<sub>2</sub>O</span></td>
-      <td>Concentrated hydrogen halide, e.g. concentrated HBr or HCl; or NaBr/KBr with concentrated H<sub>2</sub>SO<sub>4</sub> to generate HX in situ</td>
-      <td>Heat under reflux (or heat with concentrated H<sub>2</sub>SO<sub>4</sub>/H<sub>3</sub>PO<sub>4</sub> + KBr/KCl)</td>
-      <td>Steamy fumes of HX; the oily halogenoalkane separates as a layer after distillation</td>
-      <td>Nucleophilic substitution of the alcohol</td>
-    </tr>
-    <tr>
-      <th scope="row">Alcohol + PCl<sub>3</sub></th>
-      <td><span class="chem">3CH<sub>3</sub>CH<sub>2</sub>OH + PCl<sub>3</sub> &rarr; 3CH<sub>3</sub>CH<sub>2</sub>Cl + H<sub>3</sub>PO<sub>3</sub></span></td>
-      <td>Phosphorus(III) chloride, PCl<sub>3</sub>; the alcohol</td>
-      <td>Heat</td>
-      <td>Steamy fumes of HCl; a colourless liquid chloroalkane is formed</td>
-      <td>Nucleophilic substitution</td>
-    </tr>
-    <tr>
-      <th scope="row">Alcohol + PCl<sub>5</sub></th>
-      <td><span class="chem">CH<sub>3</sub>CH<sub>2</sub>OH + PCl<sub>5</sub> &rarr; CH<sub>3</sub>CH<sub>2</sub>Cl + POCl<sub>3</sub> + HCl</span></td>
-      <td>Phosphorus(V) chloride, PCl<sub>5</sub>; the alcohol</td>
-      <td>Room temperature</td>
-      <td>Vigorous reaction; steamy fumes of HCl; colourless liquid chloroalkane</td>
-      <td>Nucleophilic substitution</td>
-    </tr>
-    <tr>
-      <th scope="row">Alcohol + SOCl<sub>2</sub></th>
-      <td><span class="chem">CH<sub>3</sub>CH<sub>2</sub>OH + SOCl<sub>2</sub> &rarr; CH<sub>3</sub>CH<sub>2</sub>Cl + SO<sub>2</sub> + HCl</span></td>
-      <td>Thionyl chloride, SOCl<sub>2</sub>; the alcohol</td>
-      <td>Room temperature</td>
-      <td>Fumes of HCl and SO<sub>2</sub>; SO<sub>2</sub> turns acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> green; a pure liquid chloroalkane remains</td>
-      <td>Nucleophilic substitution</td>
-    </tr>
-  </tbody>
-</table>
 `
     ],
     sections: [
@@ -154,7 +85,7 @@
 </table>
 <p>Reactivity therefore <strong>increases down the group</strong>: iodo &gt; bromo &gt; chloro &gt; fluoro. The C&ndash;F bond is the strongest and the C&ndash;I bond the weakest, so the iodide releases its halide ion most easily in a nucleophilic substitution. The polarity of the bond is greatest for C&ndash;F, but bond strength outweighs polarity: the ease of breaking the C&ndash;X bond controls the rate.</p>
 
-<div class="tip"><p><strong>Exam tip.</strong> &ldquo;Reactivity increases down the group&rdquo; must always be justified by the <strong>decrease in C&ndash;X bond enthalpy</strong> (longer, weaker bonds). Mentioning that iodine is more polarisable or that the molecule has more electrons answers a question about boiling points &mdash; not about reactivity.</p></div>
+<div class="tip"><p><strong>Exam tip.</strong> Justify &ldquo;reactivity increases down the group&rdquo; by the <strong>decrease in C&ndash;X bond enthalpy</strong> (longer, weaker bonds) &mdash; not by polarity or the number of electrons.</p></div>
 `
       },
 
@@ -191,7 +122,7 @@ CH<sub>3</sub>CH=CH<sub>2</sub> + HBr &rarr; CH<sub>3</sub>CHBrCH<sub>3</sub> (m
         id: "halogenoalkane-from-alcohol",
         title: "From an alcohol: substitution of the OH group",
         html: `
-<p>An alcohol reacts with a hydrogen halide or with a halogenating agent; the &ndash;OH group is replaced by a halogen atom. The common methods are collected in Table 5.2; the equations and observations are:</p>
+<p>An alcohol reacts with a hydrogen halide or with a halogenating agent; the &ndash;OH group is replaced by a halogen atom. The equations and observations are:</p>
 <div class="eq">CH<sub>3</sub>CH<sub>2</sub>OH + HBr &rarr; CH<sub>3</sub>CH<sub>2</sub>Br + H<sub>2</sub>O</div>
 <ul>
   <li><strong>Reagents:</strong> concentrated hydrobromic acid (HBr) or hydrogen bromide gas; or KCl/KBr plus concentrated sulfuric acid, which produces HCl/HBr in situ; or PCl<sub>3</sub>, PCl<sub>5</sub> or SOCl<sub>2</sub>.</li>
@@ -271,7 +202,7 @@ Ag<sup>+</sup> + Br<sup>&minus;</sup> &rarr; AgBr(s)</div>
 </ul>
 
 <table class="data">
-  <caption>Table 5.3 &middot; The silver nitrate test: halogen, precipitate and rate</caption>
+  <caption>Table 5.2 &middot; The silver nitrate test: halogen, precipitate and rate</caption>
   <thead>
     <tr><th scope="col">Halogen in the compound</th><th scope="col">Halide ion released</th><th scope="col">Silver halide precipitate</th><th scope="col">Colour</th><th scope="col">Rate of precipitate formation</th></tr>
   </thead>
@@ -285,7 +216,6 @@ Ag<sup>+</sup> + Br<sup>&minus;</sup> &rarr; AgBr(s)</div>
 
 <div class="warn"><p><strong>Why not add NaOH first?</strong> The reaction must be carried out in neutral solution because hydroxide ions react with silver ions to give a brown precipitate of silver oxide, Ag<sub>2</sub>O, which would mask the silver halide. After a separate alkaline hydrolysis, the mixture would have to be <em>acidified with dilute nitric acid</em> before AgNO<sub>3</sub> is added.</p></div>
 
-<div class="note"><p><strong>Summary of the nucleophiles.</strong> OH<sup>&minus;</sup> (from NaOH(aq)) gives an alcohol; CN<sup>&minus;</sup> (from KCN in ethanol) gives a nitrile; NH<sub>3</sub> (in ethanol, excess) gives a primary amine; water gives an alcohol slowly. The same halogenoalkane can be converted into any of these products simply by changing the nucleophile.</p></div>
 `
       },
 
@@ -347,16 +277,9 @@ Ag<sup>+</sup> + Br<sup>&minus;</sup> &rarr; AgBr(s)</div>
         id: "sn1-sn2-comparison",
         title: "SN1 versus SN2: which and why",
         html: `
-<h4>Why not the other way round?</h4>
-<ul>
-  <li><strong>Primary halogenoalkanes do not go by S<sub>N</sub>1:</strong> the primary carbocation that would form is very unstable (only one alkyl group providing the inductive effect), so the slow step is too difficult.</li>
-  <li><strong>Tertiary halogenoalkanes hardly go by S<sub>N</sub>2:</strong> three bulky alkyl groups <strong>sterically hinder</strong> the approach of the nucleophile from the back side, and the carbon is shielded. The S<sub>N</sub>1 route through the stable tertiary carbocation is easier.</li>
-  <li><strong>Secondary halogenoalkanes</strong> react by a <strong>mixture of S<sub>N</sub>1 and S<sub>N</sub>2</strong>, depending on the structure of the compound and the reaction conditions (for example the solvent and whether the nucleophile is strong).</li>
-</ul>
-
 <h4>S<sub>N</sub>1 versus S<sub>N</sub>2 compared</h4>
 <table class="data">
-  <caption>Table 5.4 &middot; S<sub>N</sub>1 and S<sub>N</sub>2 mechanisms compared</caption>
+  <caption>Table 5.3 &middot; S<sub>N</sub>1 and S<sub>N</sub>2 mechanisms compared</caption>
   <thead>
     <tr><th scope="col">Feature</th><th scope="col">S<sub>N</sub>1</th><th scope="col">S<sub>N</sub>2</th></tr>
   </thead>
@@ -411,7 +334,7 @@ Ag<sup>+</sup> + Br<sup>&minus;</sup> &rarr; AgBr(s)</div>
 
 <h4>Substitution or elimination? The solvent decides</h4>
 <table class="data">
-  <caption>Table 5.5 &middot; The solvent decides: aqueous NaOH gives substitution, ethanolic NaOH gives elimination</caption>
+  <caption>Table 5.4 &middot; The solvent decides: aqueous NaOH gives substitution, ethanolic NaOH gives elimination</caption>
   <thead>
     <tr><th scope="col">Reagent</th><th scope="col">Conditions</th><th scope="col">Role of OH<sup>&minus;</sup></th><th scope="col">Reaction</th><th scope="col">Product and observation</th></tr>
   </thead>
@@ -441,51 +364,9 @@ Ag<sup>+</sup> + Br<sup>&minus;</sup> &rarr; AgBr(s)</div>
 
 <p><strong>2. The class of halogenoalkane:</strong> for a given halogen, the rate of hydrolysis increases primary &lt; secondary &lt; tertiary. This is because the mechanism changes: primary halogenoalkanes react by S<sub>N</sub>2 (requires the nucleophile to attack), while tertiary halogenoalkanes react by S<sub>N</sub>1 through a stable carbocation. The tertiary carbocation is stabilised by the positive inductive effect of three alkyl groups, so its formation is fast.</p>
 
-<table class="data">
-  <caption>Table 5.6 &middot; Relative rate of hydrolysis of halogenoalkanes in ethanol/water and silver nitrate</caption>
-  <thead>
-    <tr><th scope="col">Comparison</th><th scope="col">Order of rate</th><th scope="col">Explanation</th></tr>
-  </thead>
-  <tbody>
-    <tr><th scope="row">Different halogens (same class, e.g. primary)</th><td>I &gt; Br &gt; Cl &gt; F</td><td>C&ndash;I is the weakest bond (228 kJ mol<sup>&minus;1</sup>), C&ndash;F the strongest (467 kJ mol<sup>&minus;1</sup>)</td></tr>
-    <tr><th scope="row">Different classes (same halogen)</th><td>tertiary &gt; secondary &gt; primary</td><td>S<sub>N</sub>1 through a stabilised 3&deg; carbocation is faster than S<sub>N</sub>2; the positive inductive effect of more alkyl groups stabilises the carbocation</td></tr>
-  </tbody>
-</table>
 `
       },
 
-      {
-        id: "halogenoalkane-testing",
-        title: "The silver nitrate test and other tests",
-        html: `
-<h4>Identifying a halogenoalkane: the silver nitrate test</h4>
-<p>Warm the compound with <strong>aqueous silver nitrate in ethanol</strong> in a water bath. A haloalkane gives a precipitate of a silver halide:</p>
-<table class="data">
-  <caption>Table 5.7 &middot; Silver nitrate test results for the halogens</caption>
-  <thead>
-    <tr><th scope="col">Halogenoalkane</th><th scope="col">Precipitate</th><th scope="col">Colour</th><th scope="col">Speed</th></tr>
-  </thead>
-  <tbody>
-    <tr><th scope="row">Chloroalkane</th><td>AgCl</td><td>White</td><td>Slowest; may need warming</td></tr>
-    <tr><th scope="row">Bromoalkane</th><td>AgBr</td><td>Cream / pale yellow</td><td>Moderate</td></tr>
-    <tr><th scope="row">Iodoalkane</th><td>AgI</td><td>Yellow</td><td>Fastest</td></tr>
-    <tr><th scope="row">Fluoroalkane</th><td>None</td><td>No precipitate</td><td>No reaction</td></tr>
-  </tbody>
-</table>
-<p>The hydrolysis that releases the halide ion is: <span class="chem">R&ndash;X + H<sub>2</sub>O &rarr; R&ndash;OH + HX</span>; the hydrogen halide then reacts with silver nitrate: <span class="chem">Ag<sup>+</sup> + X<sup>&minus;</sup> &rarr; AgX(s)</span>. Ethanol is used as the solvent because it dissolves both the halogenoalkane and the aqueous silver nitrate. The water in the reagent supplies the nucleophile.</p>
-
-<div class="note"><p><strong>Why not add sodium hydroxide first?</strong> Hydroxide ions react with silver ions to form a brown precipitate of silver oxide (Ag<sub>2</sub>O), which would hide the colour of the silver halide. If an alkaline hydrolysis has been carried out separately, the mixture must be acidified with dilute nitric acid before silver nitrate is added (to neutralise the OH<sup>&minus;</sup> and dissolve any Ag<sub>2</sub>O).</p></div>
-
-<h4>Other tests that help to identify a halogenoalkane</h4>
-<ul>
-  <li><strong>Combustion / flame or ammonia:</strong> not reliable for distinguishing halogens &mdash; the silver nitrate test is the standard method.</li>
-  <li><strong>Action with aqueous NaOH, then acidify with dilute HNO<sub>3</sub>, then AgNO<sub>3</sub>(aq):</strong> precipitates AgCl (white), AgBr (cream) or AgI (yellow). This is the method when the halogen has to be released from the molecule by alkaline hydrolysis first.</li>
-  <li><strong>Reaction with ethanolic NaOH and heat:</strong> an alkene is given off that decolourises bromine water &mdash; this shows the compound has a halogen atom on a carbon chain and not an aromatic ring (the aryl halides do not react in this way, which is covered at A Level).</li>
-</ul>
-
-<div class="tip"><p><strong>Exam tip.</strong> If a question asks you to identify the halogen from the silver nitrate test, give the <strong>colour</strong> of the precipitate and the <strong>rate</strong> relative to the others. &ldquo;A yellow precipitate is formed&rdquo; identifies iodine; &ldquo;a white precipitate forms slowly&rdquo; identifies chlorine.</p></div>
-`
-      },
 
       {
         id: "halogenoalkane-summary",
@@ -493,7 +374,7 @@ Ag<sup>+</sup> + Br<sup>&minus;</sup> &rarr; AgBr(s)</div>
         html: `
 
 <table class="data">
-  <caption>Table 5.8 &middot; All the halogenoalkane reactions for 9701</caption>
+  <caption>Table 5.5 &middot; All the halogenoalkane reactions for 9701</caption>
   <thead>
     <tr><th scope="col">Reaction</th><th scope="col">Reagents</th><th scope="col">Conditions</th><th scope="col">Observation</th><th scope="col">Product</th></tr>
   </thead>

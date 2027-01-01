@@ -14,27 +14,8 @@
     title: "Alcohols",
     overviews: [
 `
-<p class="note"><strong>Topic 16.1 coverage.</strong> This chapter covers the whole alcohols topic: how alcohols are made (16.1.1), their reactions &mdash; combustion, substitution to halogenoalkanes, reaction with sodium, oxidation, dehydration and esterification (16.1.2), the classification of alcohols and their distinguishing reactions (16.1.3), the iodoform test for the CH<sub>3</sub>CH(OH)&ndash; group (16.1.4), and the acidity of alcohols compared with water (16.1.5).</p>
 
 <p>An <span class="term">alcohol</span> contains a hydroxyl group, <span class="chem">&ndash;OH</span>, bonded to a saturated carbon atom. Saturated monohydric alcohols have the general formula <span class="chem">C<sub>n</sub>H<sub>2n+1</sub>OH</span>. The O&ndash;H bond is strongly polar (<span class="chem">O<sup>&delta;&minus;</sup>&ndash;H<sup>&delta;+</sup></span>), and it is this bond that gives alcohols their hydrogen bonding and their weak acidity.</p>
-`,
-`
-<p>Six AS routes lead to alcohols. Three add an OH group to a carbon framework that is already there (hydration of an alkene, formation of a diol, hydrolysis of a halogenoalkane); three reduce or hydrolyse a functional group that already contains the carbon skeleton (reduction of a carbonyl compound, reduction of a carboxylic acid, hydrolysis of an ester). Learn the reagents and conditions for each one, because exam questions ask for the route as well as the product.</p>
-
-<table class="data">
-  <caption>Table 6.1 &middot; Making alcohols: six AS routes</caption>
-  <thead>
-    <tr><th scope="col">Route</th><th scope="col">Reagents</th><th scope="col">Conditions</th><th scope="col">Observation</th><th scope="col">Example</th></tr>
-  </thead>
-  <tbody>
-    <tr><th scope="row">Hydration of an alkene</th><td>Alkene and steam, with concentrated H<sub>3</sub>PO<sub>4</sub> as catalyst</td><td>About 300&nbsp;&deg;C and 60&ndash;70&nbsp;atm</td><td>The gases react; on cooling a liquid mixture of ethanol and water condenses, and ethanol is separated by fractional distillation</td><td><span class="chem">CH<sub>2</sub>=CH<sub>2</sub> + H<sub>2</sub>O(g) &rarr; CH<sub>3</sub>CH<sub>2</sub>OH</span></td></tr>
-    <tr><th scope="row">Oxidation of an alkene to a diol</th><td>Alkene and cold, dilute, acidified KMnO<sub>4</sub></td><td>Cold (0&ndash;5&nbsp;&deg;C), shake</td><td>Purple manganate(VII) is decolourised; a colourless diol is formed</td><td><span class="chem">CH<sub>2</sub>=CH<sub>2</sub> + [O] + H<sub>2</sub>O &rarr; HOCH<sub>2</sub>CH<sub>2</sub>OH</span></td></tr>
-    <tr><th scope="row">Hydrolysis of a halogenoalkane</th><td>Halogenoalkane and aqueous NaOH (or KOH)</td><td>Heat under reflux</td><td>The two-layer mixture becomes one aqueous layer; on distillation the alcohol is collected</td><td><span class="chem">CH<sub>3</sub>CH<sub>2</sub>Br + NaOH &rarr; CH<sub>3</sub>CH<sub>2</sub>OH + NaBr</span></td></tr>
-    <tr><th scope="row">Reduction of an aldehyde or ketone</th><td>NaBH<sub>4</sub> in aqueous ethanol, or LiAlH<sub>4</sub> in dry ether</td><td>Warm (NaBH<sub>4</sub>); room temperature then add water or dilute acid (LiAlH<sub>4</sub>)</td><td>No colour change; the alcohol is isolated after work-up</td><td><span class="chem">CH<sub>3</sub>CHO + 2[H] &rarr; CH<sub>3</sub>CH<sub>2</sub>OH</span></td></tr>
-    <tr><th scope="row">Reduction of a carboxylic acid</th><td>LiAlH<sub>4</sub> in dry ether</td><td>Room temperature in dry apparatus, then add dilute acid</td><td>Effervescence on adding the dilute acid; a primary alcohol is isolated after work-up</td><td><span class="chem">CH<sub>3</sub>COOH + 4[H] &rarr; CH<sub>3</sub>CH<sub>2</sub>OH + H<sub>2</sub>O</span></td></tr>
-    <tr><th scope="row">Hydrolysis of an ester</th><td>Ester and dilute NaOH(aq) (or dilute H<sub>2</sub>SO<sub>4</sub>)</td><td>Heat under reflux</td><td>The oily ester layer disappears; the alcohol is obtained on distillation</td><td><span class="chem">CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> + NaOH &rarr; CH<sub>3</sub>COONa + C<sub>2</sub>H<sub>5</sub>OH</span></td></tr>
-  </tbody>
-</table>
 `
     ],
     sections: [
@@ -78,7 +59,7 @@
         title: "Physical properties of alcohols",
         html: `
 <p>The OH group makes alcohol molecules hydrogen-bond with each other. The O&ndash;H bond is polar: the oxygen is <span class="chem">&delta;&minus;</span> and the hydrogen <span class="chem">&delta;+</span>, so the hydrogen of one molecule is attracted to the lone pair on the oxygen of another. Breaking these hydrogen bonds requires a lot of energy, so alcohols have much higher boiling points than alkanes of similar relative molecular mass (ethanol, <em>M</em><sub>r</sub> = 46, boils at 78&nbsp;&deg;C; ethane, <em>M</em><sub>r</sub> = 30, boils at &minus;89&nbsp;&deg;C) and higher boiling points than isomeric ethers, which cannot hydrogen-bond with each other (dimethyl ether boils at &minus;24&nbsp;&deg;C). Boiling points rise with chain length as the dispersion forces increase.</p>
-<p>Alcohols also form hydrogen bonds with water, through the lone pairs on the OH oxygen acting as acceptors and the O&ndash;H hydrogen acting as a donor. Methanol, ethanol and propan-1-ol mix with water in all proportions; as the alkyl chain grows the non-polar hydrocarbon part becomes more important and the solubility falls (butan-1-ol is only moderately soluble). Alcohols with longer chains behave more like alkanes: they are less soluble in water and their boiling points are dominated by dispersion forces.</p>
+<p>Alcohols also form hydrogen bonds with water, through the lone pairs on the OH oxygen acting as acceptors and the O&ndash;H hydrogen acting as a donor. Methanol, ethanol and propan-1-ol mix with water in all proportions; as the alkyl chain grows the non-polar hydrocarbon part becomes more important and the solubility falls (butan-1-ol is only moderately soluble).</p>
 `
       },
 
@@ -137,7 +118,6 @@
   <li><strong>Observation:</strong> the two-layer mixture becomes a single aqueous layer; on distillation the alcohol is collected. The hydroxide ion is the nucleophile.</li>
   <li><strong>Type:</strong> nucleophilic substitution. A primary halogenoalkane reacts by the S<sub>N</sub>2 route.</li>
 </ul>
-<p>The solvent matters: <strong>aqueous</strong> NaOH gives substitution (the alcohol), while <strong>ethanolic</strong> NaOH gives elimination (the alkene). Always state which one you mean.</p>
 `
       },
 
@@ -182,7 +162,7 @@
 
 <div class="note"><p><strong>Additional route: fermentation.</strong> Glucose from plants is converted to ethanol by yeast:</p>
 <p class="eq">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> &rarr; 2C<sub>2</sub>H<sub>5</sub>OH + 2CO<sub>2</sub></p>
-<p><strong>Conditions:</strong> yeast, a warm temperature of about 30&ndash;40&nbsp;&deg;C, and the absence of air (anaerobic). <strong>Observation:</strong> the mixture effervesces as carbon dioxide escapes and becomes cloudy; the ethanol is separated from the dilute aqueous mixture by fractional distillation. Fermentation is not one of the six routes listed in 16.1, but it is a common context for questions on ethanol production.</p></div>
+<p><strong>Conditions:</strong> yeast, a warm temperature of about 30&ndash;40&nbsp;&deg;C, and the absence of air (anaerobic). <strong>Observation:</strong> the mixture effervesces as carbon dioxide escapes and becomes cloudy; the ethanol is separated from the dilute aqueous mixture by fractional distillation.</p></div>
 
 <div class="tip"><p><strong>Exam tip.</strong> Match the reagent to the starting material. For an alkene use steam with H<sub>3</sub>PO<sub>4</sub>; for a halogenoalkane use NaOH(aq) and heat under reflux; for a carbonyl compound use NaBH<sub>4</sub> or LiAlH<sub>4</sub>; for a carboxylic acid use LiAlH<sub>4</sub> in dry ether only. &ldquo;Reduce with hydrogen and nickel&rdquo; is not the AS answer for a carbonyl compound.</p></div>
 `
@@ -208,18 +188,6 @@
 </ul>
 <p>In both cases the alcohol is oxidised, so the colour change of the reagent is the visible sign that oxidation has taken place. The conditions &mdash; warm, then either distil or reflux &mdash; decide which product is obtained from a primary alcohol.</p>
 
-<table class="data">
-  <caption>Table 6.2 &middot; Oxidation of primary, secondary and tertiary alcohols compared</caption>
-  <thead>
-    <tr><th scope="col">Type of alcohol</th><th scope="col">Example</th><th scope="col">Product on oxidation</th><th scope="col">Reagents and conditions</th><th scope="col">Observation</th></tr>
-  </thead>
-  <tbody>
-    <tr><th scope="row">Primary alcohol, limited oxidation</th><td>Ethanol, <span class="chem">CH<sub>3</sub>CH<sub>2</sub>OH</span></td><td>Ethanal, <span class="chem">CH<sub>3</sub>CHO</span> (an aldehyde)</td><td>Acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>, warm gently, and <strong>distil the product as it forms</strong></td><td>Orange &rarr; green; a colourless, volatile liquid with a sharp, fruity smell distils over</td></tr>
-    <tr><th scope="row">Primary alcohol, excess oxidant</th><td>Ethanol, <span class="chem">CH<sub>3</sub>CH<sub>2</sub>OH</span></td><td>Ethanoic acid, <span class="chem">CH<sub>3</sub>COOH</span> (a carboxylic acid)</td><td>Acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> in excess, <strong>heat under reflux</strong></td><td>Orange &rarr; green; the sharp, vinegar-like smell of the acid</td></tr>
-    <tr><th scope="row">Secondary alcohol</th><td>Propan-2-ol, <span class="chem">CH<sub>3</sub>CH(OH)CH<sub>3</sub></span></td><td>Propanone, <span class="chem">CH<sub>3</sub>COCH<sub>3</sub></span> (a ketone)</td><td>Acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>, <strong>heat under reflux</strong></td><td>Orange &rarr; green; a colourless liquid with a sweet smell</td></tr>
-    <tr><th scope="row">Tertiary alcohol</th><td>2-methylpropan-2-ol, <span class="chem">(CH<sub>3</sub>)<sub>3</sub>COH</span></td><td><strong>No reaction</strong></td><td>Acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>, warm</td><td>The orange colour remains; no green colour appears</td></tr>
-  </tbody>
-</table>
 
 <h4>Equations</h4>
 <p class="eq">Primary, first step: &nbsp; CH<sub>3</sub>CH<sub>2</sub>OH + [O] &rarr; CH<sub>3</sub>CHO + H<sub>2</sub>O<br>
@@ -230,7 +198,7 @@ Secondary: &nbsp; CH<sub>3</sub>CH(OH)CH<sub>3</sub> + [O] &rarr; CH<sub>3</sub>
 
 <figure class="diagram">
   {{svg:alcohol-oxidation}}
-  <figcaption>Oxidation of alcohols with acidified dichromate. A primary alcohol gives an aldehyde when the product is distilled off as it forms, and a carboxylic acid when the mixture is heated under reflux with excess oxidant. A secondary alcohol gives a ketone; a tertiary alcohol has no hydrogen on the carbinol carbon and is not oxidised. The orange dichromate ion is reduced to green Cr<sup>3+</sup>.</figcaption>
+  <figcaption>Oxidation with acidified dichromate: a primary alcohol gives an aldehyde on distillation or a carboxylic acid under reflux; a secondary alcohol gives a ketone; a tertiary alcohol does not react.</figcaption>
 </figure>
 
 <h4>Distillation or reflux?</h4>
@@ -238,7 +206,6 @@ Secondary: &nbsp; CH<sub>3</sub>CH(OH)CH<sub>3</sub> + [O] &rarr; CH<sub>3</sub>
   <li><strong>Distillation</strong> removes the product from the reaction mixture as soon as it is formed. It is used to stop the oxidation of a primary alcohol at the <strong>aldehyde</strong> stage. Ethanal boils at 21&nbsp;&deg;C, far below the boiling point of ethanol (78&nbsp;&deg;C) and of the aqueous oxidising mixture, so it leaves the flask first and is not oxidised further.</li>
   <li><strong>Reflux</strong> boils the mixture, condenses the vapour and returns it to the flask, so the reaction is kept hot for a long time. It is used when the aldehyde is to be oxidised on to the <strong>carboxylic acid</strong>, and for the oxidation of a secondary alcohol to a <strong>ketone</strong>.</li>
 </ul>
-<p>If a primary alcohol is refluxed with the oxidising mixture, the aldehyde is not removed and is oxidised on to the acid; you cannot stop at the aldehyde under reflux.</p>
 
 <h4>Using oxidation to distinguish the three classes</h4>
 <p>Warm each alcohol with a little acidified potassium dichromate(VI):</p>
@@ -250,7 +217,6 @@ Secondary: &nbsp; CH<sub>3</sub>CH(OH)CH<sub>3</sub> + [O] &rarr; CH<sub>3</sub>
 
 <div class="warn"><p><strong>Common mistakes.</strong> (1) Refluxing a primary alcohol with acidified dichromate and calling the product an aldehyde &mdash; under reflux the product is the carboxylic acid. (2) Saying a tertiary alcohol gives a ketone &mdash; it has no H on the carbinol carbon and gives no reaction. (3) Writing &ldquo;dichromate turns green&rdquo; without stating the starting colour (orange) and the change. (4) Using acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> without saying &ldquo;acidified&rdquo; &mdash; the condition is a marking point.</p></div>
 
-<div class="tip"><p><strong>Exam tip.</strong> A safe answer for the distinguishing test is: &ldquo;Warm with acidified potassium dichromate(VI). The primary and secondary alcohols turn the solution from orange to green; the tertiary alcohol leaves it orange.&rdquo; If the question asks you to identify a primary alcohol, add the distillation step and name the aldehyde.</p></div>
 
 `
       },
@@ -284,12 +250,11 @@ Propan-2-ol: &nbsp; CH<sub>3</sub>CH(OH)CH<sub>3</sub> + 4I<sub>2</sub> + 6NaOH 
 
 <figure class="diagram">
   {{svg:iodoform}}
-  <figcaption>The iodoform test. Warming an alcohol that contains the CH<sub>3</sub>CH(OH)&ndash; group with iodine in aqueous sodium hydroxide gives a yellow precipitate of triiodomethane, CHI<sub>3</sub>. The alcohol is oxidised to a methyl carbonyl compound first; ethanal and methyl ketones also respond.</figcaption>
+  <figcaption>The iodoform test: an alcohol containing the CH<sub>3</sub>CH(OH)&ndash; group gives a yellow precipitate of CHI<sub>3</sub> with alkaline iodine.</figcaption>
 </figure>
 
 <div class="warn"><p><strong>Common mistakes.</strong> (1) Calling the test positive for &ldquo;all alcohols&rdquo; &mdash; methanol, propan-1-ol and tertiary alcohols are negative. (2) Forgetting that the test is positive for the CH<sub>3</sub>CO&ndash; group of ethanal and methyl ketones as well, so a positive result does not by itself prove that the compound is an alcohol. (3) Describing the precipitate as &ldquo;yellow&rdquo; without naming triiodomethane (CHI<sub>3</sub>). (4) Forgetting to say that the mixture is warmed.</p></div>
 
-<div class="tip"><p><strong>Exam tip.</strong> The syllabus wording is &ldquo;reaction with alkaline I<sub>2</sub>(aq) to form a yellow precipitate of tri-iodomethane and an ion RCO<sub>2</sub><sup>&minus;</sup>&rdquo;. Quote the reagent as iodine in aqueous sodium hydroxide, the condition &ldquo;warm&rdquo;, and the observation &ldquo;yellow precipitate with an antiseptic smell&rdquo;.</p></div>
 
 `
       },
@@ -400,7 +365,6 @@ Propan-2-ol: &nbsp; CH<sub>3</sub>CH(OH)CH<sub>3</sub> + 4I<sub>2</sub> + 6NaOH 
   <li>In a limited supply of oxygen the combustion is incomplete and carbon monoxide (poisonous) or carbon (soot) is formed.</li>
 </ul>
 
-<div class="tip"><p><strong>Exam tip.</strong> When choosing a reagent to convert an alcohol into a halogenoalkane, the safest syllabus answers are &ldquo;HBr, heat under reflux&rdquo; or &ldquo;PCl<sub>5</sub>, room temperature&rdquo; or &ldquo;SOCl<sub>2</sub>, room temperature&rdquo;. Always name the organic product and state what is seen. For the dehydration, quote the catalyst (concentrated H<sub>2</sub>SO<sub>4</sub>, or Al<sub>2</sub>O<sub>3</sub>) and a temperature.</p></div>
 `
       },
 
@@ -437,7 +401,6 @@ Propan-2-ol: &nbsp; CH<sub>3</sub>CH(OH)CH<sub>3</sub> + 4I<sub>2</sub> + 6NaOH 
 <h4>Uses of esters</h4>
 <p>Esters are volatile, pleasant-smelling liquids. They are used as flavourings and fragrances, as solvents (ethyl ethanoate is a common solvent for paints and nail varnish), and as plasticisers. Fats and vegetable oils are esters of the triol propane-1,2,3-triol with long-chain carboxylic acids. The reverse reaction, hydrolysis of an ester, is described with the carboxylic acids and derivatives in the next chapter.</p>
 
-<div class="tip"><p><strong>Exam tip.</strong> Write the equation with an equilibrium arrow (&hArr;) and put &ldquo;concentrated H<sub>2</sub>SO<sub>4</sub>&rdquo; above the arrow with &ldquo;heat&rdquo;. The acid is a catalyst, not a reactant, so it must not appear in the balanced equation. Forgetting the water molecule on the right-hand side is a common error.</p></div>
 
 <div class="warn"><p><strong>Common mistakes.</strong> (1) Calling the concentrated sulfuric acid a reactant &mdash; it is a catalyst (and a dehydrating agent). (2) Using dilute acid instead of concentrated acid: the reaction would not go and the ester would hydrolyse back. (3) Naming the ester the wrong way round: the first part of the name comes from the <em>alcohol</em>, not the acid.</p></div>
 
@@ -449,10 +412,10 @@ Propan-2-ol: &nbsp; CH<sub>3</sub>CH(OH)CH<sub>3</sub> + 4I<sub>2</sub> + 6NaOH 
         title: "Reaction summary and exam traps",
         html: `
 
-<p>Every AS reaction of an alcohol in one table. Learn the reagents and conditions together with the observation, because the conditions carry as many marks as the products.</p>
+<p>Every AS reaction of an alcohol in one table.</p>
 
 <table class="data">
-  <caption>Table 6.3 &middot; Reactions of alcohols at a glance</caption>
+  <caption>Table 6.2 &middot; Reactions of alcohols at a glance</caption>
   <thead>
     <tr><th scope="col">Reaction</th><th scope="col">Reagents and conditions</th><th scope="col">Product</th><th scope="col">Observation</th></tr>
   </thead>
@@ -472,7 +435,7 @@ Propan-2-ol: &nbsp; CH<sub>3</sub>CH(OH)CH<sub>3</sub> + 4I<sub>2</sub> + 6NaOH 
   </tbody>
 </table>
 
-<h4>The contrasts examiners test</h4>
+<h4>Key contrasts</h4>
 <ul>
   <li><strong>Aqueous or ethanolic NaOH?</strong> Aqueous NaOH with a halogenoalkane gives the <em>alcohol</em> (substitution); ethanolic NaOH gives the <em>alkene</em> (elimination).</li>
   <li><strong>Distil or reflux?</strong> Distilling a primary alcohol oxidation gives the <em>aldehyde</em>; refluxing with excess oxidant gives the <em>carboxylic acid</em>. A secondary alcohol gives a <em>ketone</em> under reflux; a tertiary alcohol does not react.</li>
@@ -488,7 +451,6 @@ Propan-2-ol: &nbsp; CH<sub>3</sub>CH(OH)CH<sub>3</sub> + 4I<sub>2</sub> + 6NaOH 
 <div class="tip"><p><strong>Question 2.</strong> Name the organic product, the reagent and the condition for (a) ethanol heated under reflux with excess acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>; (b) ethanol heated with concentrated H<sub>2</sub>SO<sub>4</sub> at 170&nbsp;&deg;C; (c) propan-2-ol warmed with acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>.</p>
 <p><strong>Answer.</strong> (a) Ethanoic acid; acidified potassium dichromate(VI), heat under reflux. (b) Ethene; concentrated sulfuric acid catalyst, about 170&nbsp;&deg;C (elimination). (c) Propanone; acidified potassium dichromate(VI), warm &mdash; the orange solution turns green.</p></div>
 
-<div class="warn"><p><strong>Common mistakes to avoid in the exam.</strong> (1) Naming an aldehyde as the product of a primary alcohol oxidation carried out under reflux. (2) Saying &ldquo;tertiary alcohols are oxidised to ketones&rdquo;. (3) Forgetting &ldquo;acidified&rdquo; before K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> or KMnO<sub>4</sub>. (4) Writing the esterification without water, or including H<sub>2</sub>SO<sub>4</sub> as a reactant. (5) Quoting &ldquo;NaOH&rdquo; for halogenoalkane hydrolysis without saying &ldquo;aqueous&rdquo;. (6) Saying the iodoform test is positive for every alcohol &mdash; only CH<sub>3</sub>CH(OH)&ndash; alcohols (and the related methyl carbonyl compounds) respond.</p></div>
 
 `
       }

@@ -13,13 +13,6 @@
     number: "S",
     supplement: true,
     title: "Nitriles, Hydroxynitriles and Amines",
-    overviews: [
-`
-<p class="note"><strong>Topics 19.1 and 19.2 coverage.</strong> This chapter covers every AS learning outcome for nitrogen compounds: making primary amines from halogenoalkanes and ammonia (19.1.1), making nitriles from halogenoalkanes and cyanide ions (19.2.1), making hydroxynitriles from aldehydes and ketones (19.2.2), and the hydrolysis of nitriles to carboxylic acids by dilute acid or dilute alkali followed by acidification (19.2.3).</p>
-
-<p>A <span class="term">nitrile</span> contains the <span class="chem">&ndash;C&equiv;N</span> group: a carbon atom triply bonded to nitrogen and singly bonded to the rest of the molecule. Because the nitrogen is more electronegative than carbon, the <span class="chem">C&equiv;N</span> bond is strongly polar, <span class="chem">C<sup>&delta;+</sup>&equiv;N<sup>&delta;&minus;</sup></span>. The nitrile carbon is electron-deficient, so it is attacked by nucleophiles such as water and hydroxide &mdash; that is why nitriles can be hydrolysed. The three atoms in the <span class="chem">R&ndash;C&equiv;N</span> unit lie in a straight line: the group is linear at the nitrile carbon.</p>
-`
-    ],
     sections: [
       {
         id: "nitrile-group",
@@ -36,7 +29,6 @@
   <li><strong>Hydroxynitriles</strong> (cyanohydrins) have both <span class="chem">&ndash;OH</span> and <span class="chem">&ndash;CN</span> on the same carbon, <span class="chem">R<sub>2</sub>C(OH)CN</span>. They are made by nucleophilic addition of HCN to an aldehyde or ketone.</li>
 </ul>
 
-<div class="note"><p><strong>Exam point.</strong> The nitrile carbon is part of the carbon chain: it is counted as one of the carbons and becomes C1 when the compound is named. The triple bond also makes the <span class="chem">&ndash;C&equiv;N</span> group linear and gives it its polarity.</p></div>
 `
       },
 
@@ -63,7 +55,7 @@
 
 <p>Small nitriles such as ethanenitrile mix with water in all proportions, because the lone pairs on the nitrile nitrogen can form hydrogen bonds with water molecules. As the alkyl chain lengthens the solubility falls, for the same reason as in the alcohol and carbonyl homologous series.</p>
 
-<div class="tip"><p><strong>Exam tip.</strong> A saturated acyclic nitrile fits the general formula <span class="chem">C<sub>n</sub>H<sub>2n&minus;1</sub>N</span>, so you can use a molecular formula to rule a nitrile in or out. <span class="chem">C<sub>3</sub>H<sub>5</sub>N</span> fits (2n &minus; 1 = 5) and is propanenitrile; <span class="chem">C<sub>3</sub>H<sub>7</sub>N</span> does not fit any nitrile, because 2n &minus; 1 would have to be 7 &mdash; that formula belongs to the amine propylamine. Count the nitrile carbon as part of the chain every time.</p></div>
+<div class="tip"><p><strong>Exam tip.</strong> A saturated acyclic nitrile fits <span class="chem">C<sub>n</sub>H<sub>2n&minus;1</sub>N</span>: <span class="chem">C<sub>3</sub>H<sub>5</sub>N</span> is propanenitrile, while <span class="chem">C<sub>3</sub>H<sub>7</sub>N</span> is an amine. Count the nitrile carbon as part of the chain every time.</p></div>
 `
       },
 
@@ -85,12 +77,9 @@
 </table>
 
 <ul>
-  <li><strong>Suffix <span class="chem">&ndash;amine</span>:</strong> added to the stem for the number of carbons in the chain: methanamine, ethanamine, propan-1-amine.</li>
   <li><strong>Position:</strong> number the chain to give the carbon carrying the <span class="chem">&ndash;NH<sub>2</sub></span> group the lowest possible number. Methanamine and ethanamine need no number because the group can only be on C1; propan-2-amine needs the locant 2.</li>
-  <li><strong>Common names:</strong> amines are also named as <em>alkyl</em>amines &mdash; methylamine, ethylamine, propylamine. Both styles are used in 9701: ethylamine and ethanamine name the same compound, <span class="chem">CH<sub>3</sub>CH<sub>2</sub>NH<sub>2</sub></span>.</li>
 </ul>
 
-<div class="tip"><p><strong>Exam tip.</strong> Match the ending to the family: <span class="chem">&ndash;amine</span> for an amine (<span class="chem">&ndash;NH<sub>2</sub></span>), <span class="chem">&ndash;nitrile</span> for a nitrile (<span class="chem">&ndash;C&equiv;N</span>) and <span class="chem">&ndash;ol</span> for an alcohol (<span class="chem">&ndash;OH</span>). A primary amine has the formula <span class="chem">R&ndash;NH<sub>2</sub></span>: two hydrogen atoms on the nitrogen.</p></div>
 `
       },
 
@@ -110,10 +99,10 @@
   <li><strong>Type of reaction:</strong> nucleophilic substitution. For a primary halogenoalkane it goes by the <span class="term">S<sub>N</sub>2</span> route, as described in the halogenoalkane chapter: the cyanide carbon attacks the <span class="chem">&delta;+</span> carbon from the side opposite the halogen while the C&ndash;Br bond breaks, so the configuration at that carbon inverts.</li>
 </ul>
 
-<h4>Two marking points worth learning by heart</h4>
+<h4>Two key points</h4>
 <ul>
   <li><strong>Why ethanol as the solvent?</strong> It dissolves both the ionic cyanide and the organic halogenoalkane. If water were used, the water and hydroxide ions would compete as nucleophiles and some alcohol would form by hydrolysis instead.</li>
-  <li><strong>Why cyanide rather than hydroxide?</strong> The point of this reaction is the carbon. The cyanide ion bonds <em>through its carbon atom</em>, so the <span class="chem">&ndash;CN</span> group is grafted onto the chain: the product has <strong>one more carbon</strong> than the halogenoalkane. This is the classic AS chain-extension step.</li>
+  <li><strong>Why cyanide rather than hydroxide?</strong> The point of this reaction is the carbon. The cyanide ion bonds <em>through its carbon atom</em>, so the <span class="chem">&ndash;CN</span> group is grafted onto the chain: the product has <strong>one more carbon</strong> than the halogenoalkane.</li>
 </ul>
 
 <p>Bromoethane (two carbons) gives propanenitrile (three carbons); 1-bromopropane gives butanenitrile. Compare this with the hydrolysis of the same halogenoalkane, which gives an alcohol with the <em>same</em> number of carbons. Note also that cyanide is a base as well as a nucleophile, so tertiary halogenoalkanes give elimination (an alkene) rather than substitution; primary halogenoalkanes are the best substrates for the nitrile route.</p>
@@ -145,13 +134,12 @@ CH<sub>3</sub>COCH<sub>3</sub> + HCN &rarr; (CH<sub>3</sub>)<sub>2</sub>C(OH)CN 
 <h4>Why the conditions matter</h4>
 <p>Hydrogen cyanide is a very weak acid, so a solution of HCN contains only a trace of cyanide ions. Adding a little cyanide salt provides enough <span class="chem">CN<sup>&minus;</sup></span> to attack the carbonyl, and the <span class="chem">H<sup>+</sup></span> needed for the second step comes from the HCN itself. The catalyst is regenerated: that is why the salt is described as a catalyst rather than a reagent, and why the mixture must not be strongly acidified (that would destroy the <span class="chem">CN<sup>&minus;</sup></span> and release poisonous HCN gas).</p>
 
-<h4>Two reasons this reaction is examined</h4>
+<h4>Chain extension and chirality</h4>
 <ul>
   <li><strong>Chain extension.</strong> As with the halogenoalkane route, the nitrile carbon is a new carbon: ethanal (two carbons) gives 2-hydroxypropanenitrile (three carbons). The hydroxynitrile can then be hydrolysed or reduced, so the carbonyl compound has gained a carbon overall.</li>
   <li><strong>Optical activity (extension).</strong> If the product carbon carries four different groups &mdash; H, OH, CN and one alkyl group, as in <span class="chem">CH<sub>3</sub>CH(OH)CN</span> from ethanal, or CH<sub>3</sub>, C<sub>2</sub>H<sub>5</sub>, OH and CN from butanone &mdash; the product is chiral. The planar carbonyl group is attacked equally from both faces, so a <strong>racemic mixture</strong> forms. Propanone is the exception: its product carbon carries two identical CH<sub>3</sub> groups and is not chiral. At AS, stating that the product is chiral and forms as a racemic mixture is enough.</li>
 </ul>
 
-<p>Ketones react more slowly than aldehydes in this addition: two alkyl groups block the approach of the cyanide ion sterically and push electron density onto the carbonyl carbon, making it less <span class="chem">&delta;+</span>.</p>
 
 <div class="tip"><p><strong>Exam tip.</strong> The conditions are quoted as &ldquo;HCN with a little KCN as catalyst, heat&rdquo;. Write the nucleophilic addition mechanism with curly arrows if it is asked: arrow from the <span class="chem">CN<sup>&minus;</sup></span> lone pair to the carbonyl carbon, arrow from the <span class="chem">C=O</span> &pi; bond onto the oxygen, then arrow from <span class="chem">O<sup>&minus;</sup></span> to <span class="chem">H<sup>+</sup></span>.</p></div>
 
@@ -246,7 +234,7 @@ CH<sub>3</sub>COCH<sub>3</sub> + HCN &rarr; (CH<sub>3</sub>)<sub>2</sub>C(OH)CN 
         title: "Reaction summary and synthetic routes",
         html: `
 
-<p>Every AS reaction of nitriles and amines in one table. Learn the reagents and conditions together, because the conditions carry as many marks as the reagents.</p>
+<p>Every AS reaction of nitriles and amines in one table.</p>
 
 <table class="data">
   <caption>Table S.1 &middot; Nitrogen compounds: all AS reactions</caption>
@@ -264,7 +252,7 @@ CH<sub>3</sub>COCH<sub>3</sub> + HCN &rarr; (CH<sub>3</sub>)<sub>2</sub>C(OH)CN 
 </table>
 
 <h4>Using nitriles in synthesis</h4>
-<p>Nitrile chemistry is examined through short synthetic routes (Topic 21.1). The two ideas that examiners test again and again are <strong>chain extension</strong> and <strong>the fate of the nitrile carbon</strong>:</p>
+<p>Nitrile chemistry is examined through short synthetic routes (Topic 21.1). The two key ideas are <strong>chain extension</strong> and <strong>the fate of the nitrile carbon</strong>:</p>
 <ol>
   <li><strong>Adding a carbon.</strong> Substitution with cyanide, or addition of HCN to a carbonyl, puts one extra carbon into the molecule &mdash; the carbon of the <span class="chem">&ndash;CN</span> group itself.</li>
   <li><strong>Converting the nitrile.</strong> The <span class="chem">&ndash;CN</span> group can be hydrolysed to <span class="chem">&ndash;COOH</span> (keeping that extra carbon) or, at A Level, reduced to <span class="chem">&ndash;CH<sub>2</sub>NH<sub>2</sub></span>.</li>
@@ -276,7 +264,7 @@ CH<sub>3</sub>COCH<sub>3</sub> + HCN &rarr; (CH<sub>3</sub>)<sub>2</sub>C(OH)CN 
   <li>1-Bromopropane + KCN in ethanol, heat under reflux &rarr; butanenitrile <span class="chem">CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CN</span>. <em>Substitution with cyanide: one extra carbon.</em></li>
   <li>Butanenitrile + dilute <span class="chem">H<sub>2</sub>SO<sub>4</sub></span>, heat under reflux &rarr; butanoic acid <span class="chem">CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>COOH</span> (plus <span class="chem">NH<sub>4</sub><sup>+</sup></span>). <em>Acid hydrolysis of the nitrile.</em></li>
 </ol>
-<p>Three carbons went in, four come out: the fourth carbon of butanoic acid is the cyanide carbon. In an exam, quote the reagent and the condition for every step, and name each reaction type if the question asks for it.</p>
+<p>Three carbons went in, four come out: the fourth carbon of butanoic acid is the cyanide carbon.</p>
 
 <div class="warn"><p><strong>Common mistakes.</strong> (1) Using aqueous instead of ethanolic KCN or NH<sub>3</sub> &mdash; the solvent is a marking point in both reactions. (2) Writing the amine equation without the ammonium salt: two NH<sub>3</sub> molecules are needed. (3) Forgetting &ldquo;then acidify&rdquo; in the alkaline hydrolysis of a nitrile. (4) Counting the nitrile carbon as an extra carbon on top of the chain instead of as part of the chain &mdash; <span class="chem">CH<sub>3</sub>CH<sub>2</sub>CN</span> is propanenitrile, not &ldquo;ethanenitrile with an extra carbon&rdquo;. (5) Saying the HCN reaction is substitution &mdash; it is nucleophilic addition, and nothing leaves.</p></div>
 
@@ -307,7 +295,6 @@ CH<sub>3</sub>COCH<sub>3</sub> + HCN &rarr; (CH<sub>3</sub>)<sub>2</sub>C(OH)CN 
   <li><strong>Litmus test:</strong> a primary amine turns damp red litmus blue; a nitrile does not.</li>
 </ul>
 
-<div class="tip"><p><strong>Link to synthesis.</strong> Cyanide substitution lengthens the chain by one carbon, and nitrile hydrolysis keeps that carbon: R&ndash;Br &rarr; R&ndash;CN &rarr; R&ndash;COOH. Counting the nitrile carbon as C1 of the product is the key to naming the acid correctly.</p></div>
 
 `
       }

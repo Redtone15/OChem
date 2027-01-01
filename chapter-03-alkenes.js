@@ -76,7 +76,7 @@
   <li><strong>cis and trans:</strong> when each carbon of the C=C carries two different groups, put <em>cis-</em> or <em>trans-</em> in front of the name: cis-but-2-ene and trans-but-2-ene.</li>
 </ul>
 
-<div class="tip"><p><strong>From name to structure.</strong> Decode the name in three steps: the <strong>stem</strong> gives the length of the chain, <span class="chem">&ndash;ene</span> gives the C=C, and the <strong>number</strong> before <span class="chem">&ndash;ene</span> tells you which carbon the double bond starts at. For hex-2-ene, draw a six-carbon chain and place the double bond between C2 and C3.</p></div>
+<div class="tip"><p><strong>From name to structure.</strong> The <strong>stem</strong> gives the chain length, <span class="chem">&ndash;ene</span> gives the C=C, and the <strong>number</strong> before <span class="chem">&ndash;ene</span> tells you which carbon the double bond starts at.</p></div>
 `
       },
 
@@ -100,7 +100,6 @@
 <li>cis and trans isomers have different shapes and therefore different physical properties (see the next section).</li>
 </ul>
 
-<div class="note"><p><strong>Key contrast.</strong> Alkanes are saturated (only single bonds) and do not decolourise bromine water in the dark. Alkenes are unsaturated (contain a C=C bond) and decolourise bromine water rapidly in the dark.</p></div>
 `
       },
 
@@ -137,10 +136,10 @@
 </figure>
 
 <h4>Cyclic compounds</h4>
-<p>Rings also restrict rotation. For example, 1,2-dimethylcyclopropane has cis and trans isomers: in the cis isomer the two methyl groups are on the same side of the ring, and in the trans isomer they are on opposite sides. You should be able to recognise cis–trans isomerism in cyclic compounds from a displayed or skeletal formula.</p>
+<p>Rings also restrict rotation. For example, 1,2-dimethylcyclopropane has cis and trans isomers: in the cis isomer the two methyl groups are on the same side of the ring, and in the trans isomer they are on opposite sides.</p>
 
 <h4>Physical properties of cis and trans isomers</h4>
-<p>The trans isomer is usually more symmetrical and packs more closely in the solid, so it often has a higher melting point. The cis isomer is often polar and may have a higher boiling point. For example, cis-but-2-ene boils at about 3.7 °C and trans-but-2-ene at about 0.9 °C. The two isomers also have different shapes and different interactions with biological molecules.</p>
+<p>The trans isomer is usually more symmetrical and packs more closely in the solid, so it often has a higher melting point. The cis isomer is often polar and may have a higher boiling point. For example, cis-but-2-ene boils at about 3.7 °C and trans-but-2-ene at about 0.9 °C.</p>
 
 <div class="tip"><p><strong>Exam technique.</strong> To decide whether an alkene shows cis–trans isomerism, locate the C=C, then check each double-bonded carbon separately. If either carbon carries two identical groups, answer "no". Otherwise draw the cis and trans arrangements.</p></div>
 `
@@ -159,7 +158,7 @@
 <strong>Observation:</strong> a colourless gas is evolved; it decolourises bromine water (it is ethene).</p>
 <p>The hydroxide ion acts as a <strong>base</strong>: it removes a hydrogen atom from the carbon next to the carbon bearing the halogen, the C–Br bond breaks and a C=C bond forms. The reaction is an <strong>elimination</strong> of hydrogen bromide (dehydrohalogenation).</p>
 
-<div class="warn"><p><strong>Solvent matters!</strong> With <em>ethanolic</em> NaOH, elimination dominates and an alkene is formed. With <em>aqueous</em> NaOH, nucleophilic substitution dominates and an alcohol is formed. Always quote the solvent in your answer.</p></div>
+<div class="warn"><p><strong>Solvent matters.</strong> With <em>ethanolic</em> NaOH, elimination dominates and an alkene is formed. With <em>aqueous</em> NaOH, nucleophilic substitution dominates and an alcohol is formed. Always quote the solvent in your answer.</p></div>
 `
       },
 
@@ -184,16 +183,6 @@
 <strong>Conditions:</strong> heat with an Al<sub>2</sub>O<sub>3</sub> catalyst (catalytic cracking), or high temperature and pressure.<br>
 <strong>Observation:</strong> a mixture of gases and liquids is formed; the gaseous alkene decolourises bromine water.</p>
 
-<table class="data">
-<caption>Preparing alkenes — summary of reagents, conditions and observations</caption>
-<thead><tr><th>Route</th><th>Reagents</th><th>Conditions</th><th>Observation</th><th>Example product</th></tr></thead>
-<tbody>
-<tr><th scope="row">Elimination of HX</th><td>Halogenoalkane + NaOH in ethanol</td><td>Heat (reflux)</td><td>Colourless gas evolved; decolourises bromine water</td><td>CH<sub>3</sub>CH<sub>2</sub>Br → CH<sub>2</sub>=CH<sub>2</sub></td></tr>
-<tr><th scope="row">Dehydration of an alcohol</th><td>Alcohol + concentrated H<sub>2</sub>SO<sub>4</sub> (or Al<sub>2</sub>O<sub>3</sub>)</td><td>Heat (170 °C with H<sub>2</sub>SO<sub>4</sub>; 300 °C with Al<sub>2</sub>O<sub>3</sub>)</td><td>Colourless gas evolved; decolourises bromine water</td><td>CH<sub>3</sub>CH<sub>2</sub>OH → CH<sub>2</sub>=CH<sub>2</sub></td></tr>
-<tr><th scope="row">Cracking</th><td>Longer-chain alkane + Al<sub>2</sub>O<sub>3</sub></td><td>Heat; or high temperature and pressure</td><td>Gas evolved; decolourises bromine water</td><td>C<sub>10</sub>H<sub>22</sub> → C<sub>5</sub>H<sub>12</sub> + C<sub>5</sub>H<sub>10</sub></td></tr>
-</tbody>
-</table>
-
 <div class="note"><p><strong>Distinguish the reactions.</strong> Both the halogenoalkane and the alcohol route are <em>eliminations</em>: a small molecule (HX or H<sub>2</sub>O) is removed from one reactant. Cracking breaks a long carbon chain into two smaller molecules.</p></div>
 `
       },
@@ -203,7 +192,7 @@
         title: "Addition of hydrogen (hydrogenation)",
         html: `
 <div class="eq">CH<sub>2</sub>=CH<sub>2</sub> + H<sub>2</sub> → CH<sub>3</sub>CH<sub>3</sub></div>
-<p>This reaction is the basis of the industrial hardening of unsaturated vegetable oils to make margarine: the double bonds in the oil are partly hydrogenated, making the product more solid.</p>
+<p>Industrially, the reaction is used to harden unsaturated vegetable oils.</p>
 `
       },
 
@@ -236,7 +225,7 @@
 <div class="eq">CH<sub>2</sub>=CH<sub>2</sub> + Br<sub>2</sub> → CH<sub>2</sub>BrCH<sub>2</sub>Br</div>
 <p>The product is 1,2-dibromoethane. The reaction happens rapidly at room temperature in the dark, and it is the basis of the bromine water test for a C=C bond.</p>
 
-<div class="note"><p><strong>All four reactions are additions.</strong> The π bond is lost and two new σ bonds are formed; no other product is produced. For ethene there is only one possible product. For an unsymmetrical alkene such as propene, one product is major and the other is minor.</p></div>
+<div class="note"><p><strong>All four reactions are additions.</strong> The π bond is lost and two new σ bonds are formed; no other product is produced.</p></div>
 `
       },
 
@@ -283,10 +272,9 @@
 <li>Point the arrow at the atom that is being attacked: Hδ+ in HBr, or the positively charged carbon of the carbocation.</li>
 <li>Show the heterolytic breaking of the H–Br bond: an arrow from the bond to Br.</li>
 <li>Show the charge on the carbocation intermediate and on the bromide ion.</li>
-<li>Do not forget the lone pair and the negative charge on the halide ion.</li>
 </ul>
 
-<div class="tip"><p><strong>Marks are for the mechanism, not just the product.</strong> In an exam, draw the carbocation (or bromonium ion) intermediate, label the curly arrows, and state which species is the electrophile and which is the nucleophile.</p></div>
+<div class="tip"><p><strong>Exam tip.</strong> Draw the carbocation (or bromonium ion) intermediate, label the curly arrows, and state which species is the electrophile and which is the nucleophile.</p></div>
 `
       },
 
@@ -299,7 +287,7 @@
 
 <div class="note"><p><strong>Markovnikov's rule.</strong> In the electrophilic addition of HX to an unsymmetrical alkene, the hydrogen atom adds to the carbon atom that is already bonded to more hydrogen atoms. The halogen adds to the other carbon atom.</p></div>
 
-<p>Another way to say it: "the rich get richer". For propene, CH<sub>3</sub>CH=CH<sub>2</sub>, the hydrogen adds to C1 (the end carbon with two H atoms) to give 2-bromopropane as the major product.</p>
+<p>For propene, CH<sub>3</sub>CH=CH<sub>2</sub>, the hydrogen adds to C1 (the end carbon with two H atoms) to give 2-bromopropane as the major product.</p>
 
 <h4>The reason: carbocation stability</h4>
 <p>The reaction goes through a carbocation intermediate. The more stable the carbocation, the lower the activation energy needed to form it, and the more likely that pathway is. The order of stability is:</p>
@@ -330,7 +318,6 @@
 </tbody>
 </table>
 
-<p>Because the secondary carbocation is more stable, the pathway leading to 2-bromopropane has a lower activation energy, so 2-bromopropane is the major product.</p>
 
 <h4>Further examples</h4>
 <ul>
@@ -386,7 +373,6 @@
 <p>Oxidative cleavage is used to locate the C=C in an unknown alkene: identify the products, then join the carbonyl carbon atoms back together with a C=C bond.</p>
 <p><strong class="worked-example-label">Worked example:</strong> an alkene of molecular formula C<sub>5</sub>H<sub>10</sub> gives ethanoic acid and propanone on hot concentrated oxidation. The two fragments are CH<sub>3</sub>COOH and (CH<sub>3</sub>)<sub>2</sub>C=O. Joining the carbonyl carbons gives (CH<sub>3</sub>)<sub>2</sub>C=CHCH<sub>3</sub>, which is <strong>2-methylbut-2-ene</strong>.</p>
 
-<div class="note"><p><strong>Remember the difference.</strong> Cold dilute KMnO<sub>4</sub> → diol (the C–C bond stays intact). Hot concentrated KMnO<sub>4</sub> → cleavage products (ketone, carboxylic acid or CO<sub>2</sub>).</p></div>
 
 `
       },
@@ -406,9 +392,6 @@
 <p><strong>Reagents:</strong> bromine water, Br<sub>2</sub>(aq), and the alkene.<br>
 <strong>Conditions:</strong> room temperature, no catalyst or UV light needed; shake.<br>
 <strong>Observation:</strong> the orange-brown colour is discharged rapidly; the product is colourless.</p>
-
-<h4>Why it works</h4>
-<p>The reaction is electrophilic addition of bromine across the C=C bond, giving a dibromoalkane. The π bond is broken, so the unsaturated molecule loses the orange-brown bromine. Alkanes have no π bond and cannot react this way in the dark.</p>
 
 <h4>Bromine water versus acidified KMnO<sub>4</sub></h4>
 <table class="data">
@@ -444,7 +427,6 @@
 
 <p>Poly(ethene) is used for bags, bottles and plastic film. Poly(propene) is used for ropes, containers and carpets. The full rules for drawing repeat units and identifying monomers are given in <strong>Chapter 4: Polymerisation</strong>.</p>
 
-<div class="note"><p><strong>Link the topics.</strong> The C=C bond that makes an alkene react with bromine and with HBr is the same bond that opens during addition polymerisation. Addition polymerisation is therefore another addition reaction of alkenes.</p></div>
 
 `
       },

@@ -12,15 +12,6 @@
     id: "carboxylic-acids",
     number: 7,
     title: "Carboxylic Acids and Esters",
-    overviews: [
-`
-<p class="note"><strong>Topics 18.1 and 18.2 coverage.</strong> This chapter covers the whole AS carboxylic acids and esters topic: how carboxylic acids are produced &mdash; oxidation of primary alcohols and aldehydes (18.1.1a), hydrolysis of nitriles (18.1.1b) and hydrolysis of esters (18.1.1c); their reactions with reactive metals, alkalis, carbonates, alcohols and LiAlH<sub>4</sub> (18.1.2); esterification with alcohols and concentrated H<sub>2</sub>SO<sub>4</sub> as catalyst (18.2.1); and the hydrolysis of esters by dilute acid and by dilute alkali with heat (18.2.2).</p>
-
-<p>A <span class="term">carboxylic acid</span> contains the carboxyl group, <span class="chem">&ndash;COOH</span>: a carbonyl group (<span class="chem">C=O</span>) with a hydroxyl group (<span class="chem">&ndash;OH</span>) attached to the <em>same</em> carbon atom. The two groups act together, not separately &mdash; a carboxylic acid is not simply &ldquo;an alcohol plus a carbonyl compound&rdquo;. The carboxyl carbon is the carbon of the C=O group, and it is numbered C1 of the chain.</p>
-
-<p>Saturated monocarboxylic acids have the general formula <span class="chem">C<sub>n</sub>H<sub>2n+1</sub>COOH</span> (or <span class="chem">C<sub>n</sub>H<sub>2n</sub>O<sub>2</sub></span> counting the carboxyl carbon as part of the n). The carboxyl group is strongly polar: the oxygen of the C=O is <span class="chem">&delta;&minus;</span>, the carboxyl carbon is <span class="chem">&delta;+</span>, and the O&ndash;H hydrogen is strongly <span class="chem">&delta;+</span>. This polarity is the key to both the physical properties and the acidity.</p>
-`
-    ],
     sections: [
       {
         id: "carboxyl-group",
@@ -47,7 +38,7 @@
 <div class="note"><p><strong>Naming rule.</strong> The suffix is <span class="chem">&ndash;oic acid</span>: change the <span class="chem">&ndash;ane</span> ending of the alkane to <span class="chem">&ndash;oic acid</span> (ethane &rarr; ethanoic acid). The carboxyl carbon is always C1, so the <span class="chem">&ndash;COOH</span> group itself needs no position number.</p></div>
 <ul>
   <li><strong>Stem + <span class="chem">&ndash;oic acid</span>:</strong> count the carbons <em>including the carboxyl carbon</em>: methanoic acid, <span class="chem">HCOOH</span>; ethanoic acid, <span class="chem">CH<sub>3</sub>COOH</span>; propanoic acid, <span class="chem">CH<sub>3</sub>CH<sub>2</sub>COOH</span>; butanoic acid, <span class="chem">CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>COOH</span>.</li>
-  <li><strong>Numbering:</strong> the carboxyl carbon is always C1, so no position number is needed for the <span class="chem">&ndash;COOH</span> group itself. Number substituents from that end: 2-methylpropanoic acid is <span class="chem">(CH<sub>3</sub>)<sub>2</sub>CHCOOH</span>.</li>
+  <li><strong>Numbering:</strong> number substituents from the carboxyl end: 2-methylpropanoic acid is <span class="chem">(CH<sub>3</sub>)<sub>2</sub>CHCOOH</span>.</li>
   <li><strong>Two carboxyl groups:</strong> a dioic acid &mdash; ethanedioic acid, <span class="chem">HOOC&ndash;COOH</span>; propane-1,3-dioic acid, <span class="chem">HOOC&ndash;CH<sub>2</sub>&ndash;COOH</span>. The two ends are numbered from the carboxyl carbons.</li>
   <li><strong>Common names</strong> you may see: formic acid (methanoic), acetic acid (ethanoic), propionic acid (propanoic), butyric acid (butanoic). In exams, use the systematic names.</li>
 </ul>
@@ -90,7 +81,6 @@
 <p class="eq">2 RCOOH &hArr; (RCOOH)<sub>2</sub> &nbsp;&nbsp;(a dimer joined by two O&ndash;H&hellip;O hydrogen bonds)</p>
 <p>This double hydrogen bonding makes carboxylic acids boil at higher temperatures than alcohols of similar relative molecular mass (ethanoic acid, <em>M</em><sub>r</sub> = 60, boils at 118&nbsp;&deg;C; propan-1-ol, <em>M</em><sub>r</sub> = 60, boils at 97&nbsp;&deg;C) and much higher than the corresponding alkanes. Boiling points increase with chain length as the dispersion forces grow.</p>
 <p>The first four carboxylic acids (methanoic, ethanoic, propanoic and butanoic) are miscible with water in all proportions, because the &ndash;COOH group forms strong hydrogen bonds with water. Solubility falls as the hydrocarbon chain lengthens: from about five carbons the non-polar part dominates and the acids are only slightly soluble (pentanoic acid is still fairly soluble, but hexanoic acid and above are sparingly soluble).</p>
-<p>Pure ethanoic acid freezes at 16.6&nbsp;&deg;C, so on a cold day it can be seen as colourless ice-like crystals &mdash; which is why its old name is &ldquo;glacial acetic acid&rdquo;. It has a sharp, vinegar-like smell; dilute ethanoic acid is the acid in vinegar.</p>
 `
       },
 
@@ -154,17 +144,6 @@
   <li><strong>Type:</strong> hydrolysis (the reverse of esterification). The alcohol is released at the same time and can be distilled off.</li>
 </ul>
 
-<table class="data">
-  <caption>Table 7.1 &middot; Three routes to carboxylic acids compared</caption>
-  <thead>
-    <tr><th scope="col">Route</th><th scope="col">Starting compound</th><th scope="col">Reagents and conditions</th><th scope="col">Observation</th><th scope="col">Carbon count</th></tr>
-  </thead>
-  <tbody>
-    <tr><th scope="row">Oxidation</th><td>Primary alcohol or aldehyde</td><td>Acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> or KMnO<sub>4</sub> in excess; heat under reflux</td><td>Orange &rarr; green (dichromate) or purple &rarr; colourless (manganate); vinegar smell</td><td>Unchanged</td></tr>
-    <tr><th scope="row">Nitrile hydrolysis</th><td>Nitrile (made from a halogenoalkane + KCN in ethanol, heat under reflux)</td><td>Dilute acid, heat under reflux; or dilute NaOH, heat under reflux, then acidify</td><td>No colour change; NH<sub>3</sub> evolved in alkali; vinegar smell after acidification</td><td>Same as the nitrile (one more than the original halogenoalkane)</td></tr>
-    <tr><th scope="row">Ester hydrolysis</th><td>Ester</td><td>Dilute acid, heat under reflux (reversible); or dilute NaOH, heat under reflux, then acidify</td><td>Oily ester layer disappears; alcohol is released</td><td>Same as the acid part of the ester</td></tr>
-  </tbody>
-</table>
 
 <div class="tip"><p><strong>Exam tip.</strong> For the oxidation route always write &ldquo;acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>, heat under reflux&rdquo; and state the colour change. For the nitrile or ester route in alkali, the words &ldquo;then acidify&rdquo; are essential: the product before acidification is the carboxylate salt, not the acid.</p></div>
 `
@@ -174,7 +153,7 @@
         id: "acid-with-metals",
         title: "Reaction with reactive metals",
         html: `
-<p>The &ndash;COOH group is a proton donor. In each of the reactions below a carboxylate salt is formed; the acid is neutralised. The reactions are easy to observe because a gas is evolved (metals and carbonates) or because the acid dissolves in the alkali.</p>
+<p>The &ndash;COOH group is a proton donor. In each of the reactions below a carboxylate salt is formed; the acid is neutralised. A gas is evolved with metals and carbonates, and the acid dissolves in alkali.</p>
 
 <h4>(a) With a reactive metal</h4>
 <p class="eq">2CH<sub>3</sub>COOH + Mg &rarr; (CH<sub>3</sub>COO)<sub>2</sub>Mg + H<sub>2</sub><br>2CH<sub>3</sub>COOH + Zn &rarr; (CH<sub>3</sub>COO)<sub>2</sub>Zn + H<sub>2</sub></p>
@@ -229,7 +208,7 @@
         title: "Acid, alcohol or carbonyl? Comparing reactivity",
         html: `
 <table class="data">
-  <caption>Table 7.2 &middot; Distinguishing a carboxylic acid from an alcohol and a carbonyl compound</caption>
+  <caption>Table 7.1 &middot; Distinguishing a carboxylic acid from an alcohol and a carbonyl compound</caption>
   <thead>
     <tr><th scope="col">Test</th><th scope="col">Carboxylic acid</th><th scope="col">Alcohol</th><th scope="col">Aldehyde / ketone</th></tr>
   </thead>
@@ -264,12 +243,8 @@
   <li><strong>Type:</strong> condensation / esterification. The reaction is reversible: it reaches an equilibrium, so the yield is less than 100 %.</li>
 </ul>
 
-<h4>Naming the ester</h4>
-<p>The ester takes its name from the two reactants: the alcohol gives the alkyl prefix and the acid gives the <span class="chem">&ndash;oate</span> ending (ethanoic acid &rarr; ethanoate). Ethanol + ethanoic acid therefore gives <strong>ethyl ethanoate</strong>, <span class="chem">CH<sub>3</sub>COOCH<sub>2</sub>CH<sub>3</sub></span>. The full rules and worked examples are in <em>Naming esters</em> under Properties.</p>
-
 <h4>Where the atoms go</h4>
 <p>In the condensation the acid loses its &ndash;OH group and the alcohol loses the H of its &ndash;OH group; together they form water. The oxygen atom that remains in the ester, linking the carbonyl carbon to the alkyl group, is the oxygen of the <em>alcohol</em>. The carbonyl oxygen of the ester comes from the acid. This can be shown with an isotopically labelled alcohol (e.g. CH<sub>3</sub>CH<sub>2</sub><sup>18</sup>OH): the <sup>18</sup>O is found in the ester.</p>
-<p>Mechanism outline: the lone pair on the alcohol oxygen attacks the <span class="chem">&delta;+</span> carbonyl carbon of the acid, giving a tetrahedral intermediate. Proton transfers and the loss of water (the acid&rsquo;s OH and the alcohol&rsquo;s H) then give the ester. The concentrated sulfuric acid protonates the carbonyl oxygen, making the carbonyl carbon more electrophilic, and it also acts as a dehydrating agent.</p>
 
 <figure class="diagram">
   {{svg:esterification}}
@@ -287,7 +262,6 @@
 <h4>Uses of esters</h4>
 <p>Esters are volatile, pleasant-smelling liquids. They are used as flavourings and fragrances (ethyl ethanoate smells of pear drops; other esters smell of banana, pineapple or rum), as solvents (ethyl ethanoate dissolves paints, glues and nail varnish), and as plasticisers that make polymers such as PVC more flexible. Fats and vegetable oils are esters of the triol propane-1,2,3-triol with long-chain carboxylic acids.</p>
 
-<div class="tip"><p><strong>Exam tip.</strong> Write the equation with an equilibrium arrow (&hArr;). Put &ldquo;concentrated H<sub>2</sub>SO<sub>4</sub>&rdquo; above the arrow and &ldquo;heat&rdquo; below it. The acid is a catalyst and must not appear in the balanced equation; the water molecule must. If the question asks for the observation, say &ldquo;sweet, fruity smell&rdquo; and &ldquo;oily layer on pouring into water&rdquo;.</p></div>
 
 <div class="warn"><p><strong>Common mistakes.</strong> (1) Calling concentrated sulfuric acid a reactant. (2) Using dilute acid &mdash; the reaction is too slow and the ester would hydrolyse back. (3) Naming the ester the wrong way round: the first part comes from the alcohol. (4) Forgetting that the reaction is reversible and writing a single arrow.</p></div>
 
@@ -299,7 +273,7 @@
         title: "Hydrolysis of esters: acid versus alkali",
         html: `
 
-<p>Hydrolysis is the reverse of esterification: a molecule of water splits the ester back into a carboxylic acid and an alcohol. The two sets of conditions give different products, and this contrast is a favourite exam question.</p>
+<p>Hydrolysis is the reverse of esterification: a molecule of water splits the ester back into a carboxylic acid and an alcohol. The two sets of conditions give different products.</p>
 
 <h4>(a) Acid hydrolysis</h4>
 <p class="eq">CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> + H<sub>2</sub>O &hArr; CH<sub>3</sub>COOH + C<sub>2</sub>H<sub>5</sub>OH</p>
@@ -330,24 +304,9 @@
 <p>In acid solution the carboxylic acid produced is not deprotonated (the solution is already acidic), so the reaction stays reversible. In alkaline solution the carboxylic acid is deprotonated at once to the carboxylate ion, which does not react back with the alcohol; the equilibrium is pulled to the right and the hydrolysis is complete. To obtain the free carboxylic acid from the alkaline hydrolysis you must add a dilute acid afterwards:</p>
 <p class="eq">CH<sub>3</sub>COO<sup>&minus;</sup> + H<sup>+</sup> &rarr; CH<sub>3</sub>COOH</p>
 
-<table class="data">
-  <caption>Table 7.3 &middot; Acid hydrolysis versus alkaline hydrolysis of an ester</caption>
-  <thead>
-    <tr><th scope="col">Feature</th><th scope="col">Acid hydrolysis</th><th scope="col">Alkaline hydrolysis</th></tr>
-  </thead>
-  <tbody>
-    <tr><th scope="row">Reagent</th><td>Dilute H<sub>2</sub>SO<sub>4</sub> or dilute HCl</td><td>Dilute NaOH(aq) or KOH(aq)</td></tr>
-    <tr><th scope="row">Conditions</th><td>Heat under reflux</td><td>Heat under reflux</td></tr>
-    <tr><th scope="row">Products</th><td>Carboxylic acid + alcohol</td><td>Carboxylate salt + alcohol</td></tr>
-    <tr><th scope="row">Reversibility</th><td>Reversible (equilibrium)</td><td>Irreversible (goes to completion)</td></tr>
-    <tr><th scope="row">To obtain the free acid</th><td>Already present</td><td>Acidify the product mixture with dilute acid</td></tr>
-    <tr><th scope="row">Fate of the alcohol part</th><td>The alcohol is released unchanged (the C&ndash;O bond is not broken)</td><td>The alcohol is released unchanged</td></tr>
-  </tbody>
-</table>
 
 <div class="warn"><p><strong>Common mistakes.</strong> (1) Saying alkaline hydrolysis gives the carboxylic acid directly &mdash; it gives the <em>salt</em>; acidification is needed to release the acid. (2) Calling both hydrolyses reversible &mdash; the alkaline one is effectively irreversible. (3) Using dilute acid for the alkaline route &mdash; use dilute <em>aqueous sodium hydroxide</em>. (4) Forgetting the heat under reflux. (5) Writing the ester as though the C&ndash;O bond next to the alkyl group breaks &mdash; the acyl C&ndash;O bond breaks and the alcohol is released with its oxygen intact.</p></div>
 
-<div class="tip"><p><strong>Exam tip.</strong> A neat one-line comparison: &ldquo;Acid hydrolysis gives the carboxylic acid and the alcohol and is reversible; alkaline hydrolysis gives the carboxylate salt and the alcohol and is irreversible because the acid is neutralised as it forms.&rdquo; If asked how to get the free acid from the alkaline product, say &ldquo;add dilute acid (acidify) after reflux&rdquo;.</p></div>
 
 `
       },
@@ -385,21 +344,6 @@
   <li>Reduction with LiAlH<sub>4</sub> takes the acid back to the primary alcohol; NaBH<sub>4</sub> takes an aldehyde back to the primary alcohol but cannot reduce the acid.</li>
 </ul>
 
-<table class="data">
-  <caption>Table 7.4 &middot; Carboxylic acids and esters: reactions at a glance</caption>
-  <thead>
-    <tr><th scope="col">Reaction</th><th scope="col">Reagents and conditions</th><th scope="col">Products</th><th scope="col">Observation</th></tr>
-  </thead>
-  <tbody>
-    <tr><th scope="row">With a reactive metal</th><td>Mg, Zn or Ca; room temperature</td><td>Metal carboxylate + H<sub>2</sub></td><td>Effervescence; gas pops with a lighted splint</td></tr>
-    <tr><th scope="row">With an alkali</th><td>NaOH(aq); room temperature</td><td>Sodium carboxylate + H<sub>2</sub>O</td><td>No gas; solution warms; salt on evaporation</td></tr>
-    <tr><th scope="row">With a carbonate</th><td>Na<sub>2</sub>CO<sub>3</sub>(aq) or NaHCO<sub>3</sub>(aq); room temperature</td><td>Carboxylate + H<sub>2</sub>O + CO<sub>2</sub></td><td>Effervescence; limewater turns milky</td></tr>
-    <tr><th scope="row">Esterification</th><td>An alcohol and concentrated H<sub>2</sub>SO<sub>4</sub> catalyst; heat under reflux</td><td>Ester + H<sub>2</sub>O</td><td>Sweet fruity smell; oily layer on pouring into water</td></tr>
-    <tr><th scope="row">Reduction</th><td>LiAlH<sub>4</sub> in dry ether; room temperature, then dilute acid</td><td>Primary alcohol</td><td>Effervescence on work-up; alcohol isolated</td></tr>
-    <tr><th scope="row">Ester hydrolysis, acid</th><td>Dilute H<sub>2</sub>SO<sub>4</sub>; heat under reflux</td><td>Carboxylic acid + alcohol</td><td>Oily layer disappears; reversible</td></tr>
-    <tr><th scope="row">Ester hydrolysis, alkali</th><td>Dilute NaOH(aq); heat under reflux; then acidify</td><td>Carboxylate salt + alcohol (free acid after acidification)</td><td>Oily layer disappears; irreversible</td></tr>
-  </tbody>
-</table>
 
 <h4>Worked synthesis: from ethanol to ethyl ethanoate (two steps)</h4>
 <ol>
@@ -417,7 +361,6 @@
         title: "Summary, exam traps and quick-check questions",
         html: `
 
-<p>Use this final section to check that you can link the reactions together. The recurring exam themes are: the reagents and conditions for each conversion, the difference between distillation and reflux, the difference between acid and alkaline hydrolysis, and the carbon count through each route.</p>
 
 <h4>The reaction web for a carboxylic acid</h4>
 <ul>
@@ -428,7 +371,7 @@
 </ul>
 <p>An ester, in turn, can be hydrolysed by dilute acid (reversible: acid + alcohol) or by dilute alkali with heat (irreversible: carboxylate salt + alcohol; acidify afterwards for the acid).</p>
 
-<h4>Ten traps that cost marks</h4>
+<h4>Key points</h4>
 <ol>
   <li><strong>Distil or reflux.</strong> Oxidation of a primary alcohol: distil for the aldehyde, reflux for the acid. A secondary alcohol oxidises to a ketone under reflux; a tertiary alcohol does not oxidise.</li>
   <li><strong>&ldquo;Acidified&rdquo; is a marking point.</strong> Always write acidified K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> (or acidified KMnO<sub>4</sub>), not just the formula.</li>
@@ -454,29 +397,10 @@
 <div class="tip"><p><strong>Quick check 4.</strong> Why is ethanoic acid a stronger acid than ethanol, even though both contain an O&ndash;H bond?</p>
 <p><strong>Answer.</strong> When ethanoic acid loses H<sup>+</sup>, the negative charge of the carboxylate ion is delocalised over both oxygen atoms, which stabilises the ion. When ethanol loses H<sup>+</sup>, the charge is localised on one oxygen and is destabilised by the electron-donating ethyl group. A more stable conjugate base means a stronger acid.</p></div>
 
-<div class="warn"><p><strong>Final common mistakes.</strong> Saying a carboxylic acid gives a silver mirror or a red precipitate with Fehling&rsquo;s (it does not &mdash; those are aldehyde tests); confusing the products of acid and alkaline hydrolysis; forgetting &ldquo;then acidify&rdquo;; omitting the water in an esterification equation; writing &ldquo;LiAlH<sub>4</sub> in water&rdquo; (it reacts violently with water &mdash; use dry ether); and saying a tertiary alcohol can be oxidised to a ketone.</p></div>
 
 `
       },
 
-      {
-        id: "acid-tests",
-        title: "Tests for a carboxylic acid",
-        html: `
-<p>A carboxylic acid is recognised by its <strong>acidic reactions</strong>, not by a single colour test. The carbonate test is the most useful because alcohols, aldehydes, ketones and esters do not give it.</p>
-
-<table class="data">
-<caption>Tests for the &ndash;COOH group</caption>
-<thead><tr><th scope="col">Test</th><th scope="col">Method</th><th scope="col">Positive result</th><th scope="col">What it shows</th></tr></thead>
-<tbody>
-<tr><th scope="row">Blue litmus</th><td>Dip litmus paper into the sample or its solution</td><td>Blue litmus turns red</td><td>Confirms an acidic compound, but is not specific to carboxylic acids</td></tr>
-<tr><th scope="row">Sodium carbonate or sodium hydrogencarbonate</th><td>Add Na<sub>2</sub>CO<sub>3</sub>(aq) or NaHCO<sub>3</sub>(aq)</td><td>Effervescence; the gas turns limewater milky (CO<sub>2</sub>)</td><td><strong>Confirms a carboxylic acid.</strong> Alcohols, aldehydes, ketones and esters do not react</td></tr>
-<tr><th scope="row">Reactive metal</th><td>Add Mg, Zn or Na</td><td>Effervescence; the gas pops with a lighted splint (H<sub>2</sub>)</td><td>Confirms an acidic O&ndash;H, but alcohols also react, so it does not distinguish them</td></tr>
-<tr><th scope="row">Esterification</th><td>Warm with an alcohol and concentrated H<sub>2</sub>SO<sub>4</sub> catalyst</td><td>Sweet, fruity smell</td><td>Confirms the acid reacts with an alcohol to form an ester</td></tr>
-</tbody>
-</table>
-`
-      },
 
       {
         id: "acid-test-interpretation",
