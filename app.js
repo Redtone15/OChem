@@ -657,7 +657,10 @@
       var card = target.closest('.landing-card');
       if (!card || !landingIndex.contains(card)) return;
       var index = Number(card.getAttribute('data-chapter-index'));
-      if (!isNaN(index)) goToChapter(index);
+      if (!isNaN(index)) {
+        event.preventDefault();
+        expandChapterFromCard(index);
+      }
     });
   }
 
@@ -829,8 +832,10 @@
   });
 
   /* ------------------------------------------------------------------------
-     Sidebar accordion: one chapter open at a time, one category open at a
-     time inside it. Direct chapters (intro, IR & MS) show topics immediately.
+     Sidebar accordion: one chapter open at a time. Its subchapters
+     (Properties / Production / Reaction / Determination) start collapsed and
+     only open when the reader clicks one. Direct chapters (intro, IR & MS)
+     show topics immediately.
      ------------------------------------------------------------------------ */
 
   var expandedChapter = -2;
@@ -909,18 +914,16 @@
       setPanelOpen(groupPanelAt(tc, tg), toggle, false);
     }
     expandedChapter = chapterIndex;
-    if (chapterIndex < 0) {
-      expandedGroup = -1;
-      return;
+    /* Subchapters (Properties / Production / Reaction / Determination) stay
+       collapsed whenever a chapter opens: the sidebar lists their headings
+       only, and the reader can expand one by clicking it. */
+    for (var cg = 0; cg < tocGroupToggles.length; cg++) {
+      var groupToggle = tocGroupToggles[cg];
+      if (Number(groupToggle.getAttribute('data-chapter-index')) !== chapterIndex) continue;
+      var cgi = Number(groupToggle.getAttribute('data-group-index'));
+      setPanelOpen(groupPanelAt(chapterIndex, cgi), groupToggle, false);
     }
-    var chapter = chapters[chapterIndex];
-    if (!chapter || chapter.direct) {
-      expandedGroup = -1;
-      return;
-    }
-    var g = typeof groupIndex === 'number' ? groupIndex : 0;
-    if (g >= chapter.groups.length) g = chapter.groups.length - 1;
-    setGroupOpen(chapterIndex, g);
+    expandedGroup = -1;
   }
 
   /* ------------------------------------------------------------------------
@@ -1039,10 +1042,10 @@
       groupIndex = ref && typeof ref.groupIndex === 'number' ? ref.groupIndex : 0;
     }
 
+    /* Scrolling only switches the open chapter. Subchapters are left exactly
+       as the reader set them: they never auto-expand on scroll. */
     if (expandedChapter !== index) {
       setChapterOpen(index, groupIndex);
-    } else if (!chapter.direct && groupIndex >= 0 && expandedGroup !== groupIndex) {
-      setGroupOpen(index, groupIndex);
     }
   }
 
@@ -1095,22 +1098,275 @@
      Sidebar navigation
      ------------------------------------------------------------------------ */
 
-  var scrollAnimFrame = 0;
+  /* ------------------------------------------------------------------------
+     Programmatic scrolling.
 
-  function cancelScrollAnim() {
+     Every jump is a rAF-driven cubic Hermite curve. If another jump starts
+     while one is still in flight, the current velocity is carried straight
+     into the new curve, so rapid chapter/topic clicks bend the motion toward
+     the new target instead of stopping dead and restarting. Each curve
+     arrives with zero velocity (soft brake).
+
+     When the carried velocity points away from the new target it is allowed
+     to bleed off only within a small on-screen cushion; beyond that the page
+     first eases to rest with a short brake, then starts the jump from zero —
+     still smooth, never a hard cut. The same ease-out releases the motion
+     when the reader takes over with wheel/touch/keys, unless the page has
+     already moved under them, in which case the script yields at once
+     without fighting.
+     ------------------------------------------------------------------------ */
+
+  var scrollAnimFrame = 0;
+  var scrollAnim = null;
+
+  var SCROLL_MIN_DURATION = 260;
+  var SCROLL_MAX_DURATION = 1700;
+  var SCROLL_LEAD_MAX = 2.2;     // max normalized launch speed toward target
+  var SCROLL_TRAIL_MAX = 1.5;    // max normalized drift away from target
+
+  function readScrollY() {
+    return window.scrollY || window.pageYOffset || 0;
+  }
+
+  function maxScrollY() {
+    var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    return Math.max(0, Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - vh);
+  }
+
+  function clampScrollTarget(target) {
+    return Math.max(0, Math.min(maxScrollY(), target));
+  }
+
+  function scrollCushion() {
+    var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    return Math.max(100, Math.min(220, vh * 0.22));
+  }
+
+  /* Cubic Hermite from 0 to 1 over u in [0, 1], taking off with slope m0 and
+     landing with slope 0. For -1 < m0 < 3 it stays close to [0, 1]; a
+     negative m0 only dips briefly in the opposite direction (turnaround). */
+  function hermiteValue(u, m0) {
+    var inv = 1 - u;
+    return m0 * u * inv * inv + u * u * (3 - 2 * u);
+  }
+
+  function hermiteSlope(u, m0) {
+    var inv = 1 - u;
+    return m0 * inv * (1 - 3 * u) + 6 * u * inv;
+  }
+
+  /* Fraction of the distance the curve drifts backwards for a launch slope
+     of -a. Used to keep the turnaround cushion on screen. */
+  function turnaroundDip(a) {
+    if (a <= 0) return 0;
+    var u = a / (6 + 3 * a);
+    var inv = 1 - u;
+    return a * u * inv * inv - u * u * (3 - 2 * u);
+  }
+
+  function maxTurnaroundSlope(distance) {
+    var allowed = scrollCushion() / Math.max(1, distance);
+    if (allowed <= 0) return 0;
+    if (turnaroundDip(4) <= allowed) return 4;
+    var lo = 0;
+    var hi = 4;
+    for (var i = 0; i < 16; i++) {
+      var mid = (lo + hi) / 2;
+      if (turnaroundDip(mid) <= allowed) lo = mid; else hi = mid;
+    }
+    return lo;
+  }
+
+  function baseScrollDuration(distance) {
+    return Math.min(SCROLL_MAX_DURATION, Math.max(SCROLL_MIN_DURATION, Math.pow(distance, 0.55) * 7));
+  }
+
+  function stopScrollFrame() {
     if (scrollAnimFrame) {
       window.cancelAnimationFrame(scrollAnimFrame);
       scrollAnimFrame = 0;
     }
   }
 
-  function stopScrollAnimOnUserInput() {
-    if (!scrollAnimFrame) return;
-    cancelScrollAnim();
+  function cancelScrollAnim() {
+    stopScrollFrame();
+    scrollAnim = null;
+  }
+
+  function finishUserRelease() {
     spySuspended = false;
-    window.clearTimeout(spyUnlockTimer);
-    spyUnlockTimer = 0;
+    if (spyUnlockTimer) {
+      window.clearTimeout(spyUnlockTimer);
+      spyUnlockTimer = 0;
+    }
     syncActiveFromScroll();
+  }
+
+  function scheduleScrollTick() {
+    if (!scrollAnim) return;
+    if (!scrollAnimFrame) scrollAnimFrame = window.requestAnimationFrame(scrollTick);
+  }
+
+  function scrollTick(now) {
+    scrollAnimFrame = 0;
+    var anim = scrollAnim;
+    if (!anim) return;
+
+    /* Someone else moved the page (scrollbar drag, native wheel/touch
+       scrolling): hand control back instead of tugging against them. */
+    var actual = readScrollY();
+    if (Math.abs(actual - anim.lastWritten) > 3) {
+      scrollAnim = null;
+      if (spySuspended) finishUserRelease();
+      return;
+    }
+
+    if (!anim.lastFrameTime) anim.lastFrameTime = now;
+    /* After a dropped frame slow the clock down rather than skipping ahead:
+       the curve stays continuous and never snaps onto the target. */
+    var dt = Math.min(50, now - anim.lastFrameTime);
+    anim.lastFrameTime = now;
+    anim.elapsed += dt;
+    var u = Math.min(1, anim.elapsed / anim.duration);
+
+    if (anim.kind === 'jump') {
+      if (u >= 1) {
+        window.scrollTo({ top: anim.target, behavior: 'instant' });
+        scrollAnim = null;
+        return;
+      }
+      var pos = clampScrollTarget(anim.from + anim.delta * hermiteValue(u, anim.m0));
+      anim.velocity = anim.delta * hermiteSlope(u, anim.m0) / anim.duration;
+      anim.lastWritten = pos;
+      window.scrollTo({ top: pos, behavior: 'instant' });
+      scheduleScrollTick();
+      return;
+    }
+
+    /* 'brake' and 'coast' share the same ease-out: velocity(u) = v0(1-u)^2. */
+    if (u >= 1) {
+      var rest = clampScrollTarget(anim.from + anim.velocity0 * anim.duration / 3);
+      window.scrollTo({ top: rest, behavior: 'instant' });
+      anim.lastWritten = rest;
+      scrollAnim = null;
+      if (anim.kind === 'brake') {
+        startScrollJump(rest, anim.targetAfter, 0);
+      } else if (anim.syncOnEnd) {
+        finishUserRelease();
+      }
+      return;
+    }
+
+    var inv = 1 - u;
+    var eased = clampScrollTarget(anim.from + anim.velocity0 * anim.duration * (u - u * u + u * u * u / 3));
+    anim.velocity = anim.velocity0 * inv * inv;
+    anim.lastWritten = eased;
+    window.scrollTo({ top: eased, behavior: 'instant' });
+    scheduleScrollTick();
+  }
+
+  function startScrollJump(from, target, carryVel) {
+    target = clampScrollTarget(target);
+    var delta = target - from;
+    var distance = Math.abs(delta);
+    if (distance < 0.5) {
+      window.scrollTo({ top: target, behavior: 'instant' });
+      scrollAnim = null;
+      return;
+    }
+
+    var duration = baseScrollDuration(distance);
+    var m0 = 0;
+
+    if (Math.abs(carryVel) > 0.01) {
+      m0 = carryVel * duration / delta;
+      if (m0 > SCROLL_LEAD_MAX) {
+        /* Already moving fast toward this target: keep the pace, shorten
+           the leg so the launch speed stays continuous. */
+        duration = Math.max(110, SCROLL_LEAD_MAX * delta / carryVel);
+        m0 = SCROLL_LEAD_MAX;
+      }
+    }
+
+    suspendSpy(duration + 400);
+    scrollAnim = {
+      kind: 'jump',
+      from: from,
+      target: target,
+      delta: delta,
+      duration: duration,
+      elapsed: 0,
+      lastFrameTime: 0,
+      m0: m0,
+      velocity: carryVel,
+      lastWritten: from
+    };
+    scheduleScrollTick();
+  }
+
+  function startScrollBrake(from, velocity, targetAfter) {
+    var speed = Math.abs(velocity);
+    var duration = Math.min(260, Math.max(55, 3 * scrollCushion() / Math.max(0.1, speed)));
+    var distanceAfter = Math.abs(targetAfter - from);
+    suspendSpy(duration + baseScrollDuration(distanceAfter) + 500);
+    scrollAnim = {
+      kind: 'brake',
+      from: from,
+      velocity0: velocity,
+      velocity: velocity,
+      duration: duration,
+      elapsed: 0,
+      lastFrameTime: 0,
+      targetAfter: targetAfter,
+      lastWritten: from
+    };
+    scheduleScrollTick();
+  }
+
+  /* Let the in-flight motion glide to rest instead of cutting it off. */
+  function releaseScrollAnim(syncOnEnd) {
+    var anim = scrollAnim;
+    if (!anim) {
+      if (syncOnEnd) finishUserRelease();
+      return;
+    }
+    stopScrollFrame();
+    scrollAnim = null;
+
+    var y = readScrollY();
+    var v = anim.velocity;
+    if (reduceMotion() || Math.abs(y - anim.lastWritten) > 3 || Math.abs(v) < 0.35) {
+      if (syncOnEnd) finishUserRelease();
+      return;
+    }
+
+    var speed = Math.abs(v);
+    var duration = Math.min(240, Math.max(110, speed * 26));
+    scrollAnim = {
+      kind: 'coast',
+      from: y,
+      velocity0: v,
+      velocity: v,
+      duration: duration,
+      elapsed: 0,
+      lastFrameTime: 0,
+      lastWritten: y,
+      syncOnEnd: !!syncOnEnd
+    };
+    scheduleScrollTick();
+  }
+
+  function stopScrollAnimOnUserInput() {
+    if (!scrollAnim) return;
+    /* A coast is already a release: another input means the reader is in
+       control, so stop at once and resync. */
+    if (scrollAnim.kind === 'coast') {
+      var sync = scrollAnim.syncOnEnd;
+      cancelScrollAnim();
+      if (sync) finishUserRelease();
+      return;
+    }
+    releaseScrollAnim(true);
   }
 
   window.addEventListener('wheel', stopScrollAnimOnUserInput, { passive: true });
@@ -1124,55 +1380,52 @@
   /* Animated scroll to an absolute document position. Shared by chapter/topic
      jumps (scrollToElement) and the header title's "back to top". */
   function scrollToPosition(target) {
-    cancelScrollAnim();
-    var y = window.scrollY || window.pageYOffset || 0;
-    var vh = window.innerHeight || document.documentElement.clientHeight || 0;
-    var maxY = Math.max(0, Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - vh);
-    target = Math.max(0, Math.min(maxY, target));
-    var distance = Math.abs(target - y);
-    if (distance < 2 || reduceMotion()) {
+    target = clampScrollTarget(target);
+    var y = readScrollY();
+
+    if (reduceMotion()) {
+      cancelScrollAnim();
       window.scrollTo({ top: target, behavior: 'instant' });
       return;
     }
-    /* Distance-scaled rAF motion: further targets travel at a higher average
-       speed (sub-linear duration). Velocity ramps up and down with smoothstep
-       curves (zero acceleration at both ends of each ramp), and the braking
-       ramp is generous enough to glide to a stop instead of snapping. The
-       per-frame cap prevents a dropped frame from catching up in one jump. */
-    var duration = Math.min(1700, Math.max(260, Math.pow(distance, 0.55) * 7));
-    var far = Math.min(1, Math.max(0, (distance - 400) / 8000));
-    var rampIn = 0.28 - 0.10 * far;   // 28% -> 18%
-    var rampOut = 0.42 - 0.08 * far;  // 42% -> 34%
-    var peakSpeed = 1 / (1 - (rampIn + rampOut) / 2);
-    suspendSpy(duration + 400);
-    var start = 0;
-    var lastProgress = 0;
-    function smoothstepIntegral(u) {
-      return u * u * u - 0.5 * u * u * u * u;
+
+    /* Already heading for this exact place: let the current curve finish. */
+    if (scrollAnim) {
+      var heading = scrollAnim.kind === 'jump' ? scrollAnim.target
+        : scrollAnim.kind === 'brake' ? scrollAnim.targetAfter
+        : null;
+      if (heading != null && Math.abs(heading - target) < 1.5) return;
     }
-    function step(now) {
-      if (!start) start = now;
-      var t = Math.min(1, (now - start) / duration);
-      var progress;
-      if (t < rampIn) {
-        progress = peakSpeed * rampIn * smoothstepIntegral(t / rampIn);
-      } else if (t <= 1 - rampOut) {
-        progress = peakSpeed * (rampIn / 2 + (t - rampIn));
-      } else {
-        var remaining = (1 - t) / rampOut;
-        progress = 1 - peakSpeed * rampOut * smoothstepIntegral(remaining);
-      }
-      if (t < 1 && progress - lastProgress > 0.08) progress = lastProgress + 0.08;
-      lastProgress = progress;
-      /* "instant" overrides the html scroll-behavior: smooth rule. */
-      window.scrollTo({ top: y + (target - y) * progress, behavior: 'instant' });
-      if (t < 1) {
-        scrollAnimFrame = window.requestAnimationFrame(step);
-      } else {
-        scrollAnimFrame = 0;
+
+    var distance = Math.abs(target - y);
+    if (distance < 2 && !scrollAnim) {
+      window.scrollTo({ top: target, behavior: 'instant' });
+      return;
+    }
+
+    /* Carry the in-flight velocity into the new leg; only trust it when the
+       page still sits where the animation put it. This is the cushion that
+       makes rapid jumps blend instead of stopping dead. */
+    var carryVel = 0;
+    if (scrollAnim && Math.abs(y - scrollAnim.lastWritten) <= 3) {
+      carryVel = scrollAnim.velocity;
+    }
+    cancelScrollAnim();
+
+    var delta = target - y;
+    if (Math.abs(delta) > 0.5 && Math.abs(carryVel) > 0.01) {
+      var tentative = carryVel * baseScrollDuration(Math.abs(delta)) / delta;
+      if (tentative < 0) {
+        var trailLimit = Math.min(SCROLL_TRAIL_MAX, maxTurnaroundSlope(Math.abs(delta)));
+        if (tentative < -trailLimit) {
+          /* Moving away too fast to curve back within the cushion: brake to
+             rest first, then jump from zero. No velocity jump, no hard cut. */
+          startScrollBrake(y, carryVel, target);
+          return;
+        }
       }
     }
-    scrollAnimFrame = window.requestAnimationFrame(step);
+    startScrollJump(y, target, carryVel);
   }
 
   function scrollToElement(el, block) {
@@ -1215,12 +1468,15 @@
     }
     var veil = ensureVeil();
     veilActive = true;
-    cancelScrollAnim();
+    /* Keep the current glide easing out under the darkening veil rather than
+       freezing it mid-flight before the jump. */
+    releaseScrollAnim(false);
     suspendSpy(900);
     veil.classList.add('is-active');
     window.clearTimeout(veilJumpTimer);
     window.clearTimeout(veilLiftTimer);
     veilJumpTimer = window.setTimeout(function () {
+      cancelScrollAnim();
       window.scrollTo({ top: 0, behavior: 'instant' });
       lastTopicPinnedChapter = -1;
       applyActive(-1);
@@ -1241,6 +1497,33 @@
       event.preventDefault();
       goToTop();
     });
+  }
+
+  /* Keep the opened chapter header inside the sidebar's own scroll view
+     without moving the main page. */
+  function revealChapterInSidebar(chapterIndex) {
+    var btn = chapterButtonAt(chapterIndex);
+    var scroller = sidebarEl ? sidebarEl.querySelector('.sidebar-inner') : null;
+    if (!btn || !scroller) return;
+    var box = scroller.getBoundingClientRect();
+    var row = btn.getBoundingClientRect();
+    if (row.top < box.top + 12) scroller.scrollTop += row.top - box.top - 12;
+    else if (row.bottom > box.bottom - 16) scroller.scrollTop += row.bottom - box.bottom + 16;
+  }
+
+  /* Chapter cards in the landing page expand the chapter in the sidebar
+     instead of jumping down the page. On mobile the contents drawer opens
+     with that chapter expanded. */
+  function expandChapterFromCard(chapterIndex) {
+    if (chapterIndex < 0 || chapterIndex >= chapters.length) return;
+    if (scrollAnim) stopScrollAnimOnUserInput();
+    if (isMobileViewport()) {
+      openDrawer();
+    } else if (sidebarCollapsed) {
+      setSidebarCollapsed(false, true);
+    }
+    setChapterOpen(chapterIndex, 0);
+    revealChapterInSidebar(chapterIndex);
   }
 
   function goToChapter(index) {

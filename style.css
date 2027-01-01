@@ -761,6 +761,14 @@ html[data-theme="dark"] .icon-moon {
   display: block;
 }
 
+/* The arrow is part of the chapter control, never a separate click target. */
+.toc-chapter .toc-chevron,
+.toc-group-toggle .toc-chevron,
+.toc-chapter .toc-chevron *,
+.toc-group-toggle .toc-chevron * {
+  pointer-events: none;
+}
+
 .toc-chapter[aria-expanded="true"] {
   background: var(--accent-soft);
   color: var(--accent-strong);
@@ -3587,5 +3595,75 @@ html.landing-passed .landing-worked {
   .worked-toggle,
   .landing-worked {
     display: none !important;
+  }
+}
+
+/* ==========================================================================
+   14. Top bar switch — when worked examples are enabled from the top bar,
+   the switch itself fades from black into a flowing red/blue gradient.
+   ========================================================================== */
+
+@keyframes worked-toggle-flow {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+.worked-toggle-header {
+  position: relative;
+  overflow: hidden;
+  background-color: #030303;
+  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.worked-toggle-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: linear-gradient(90deg,
+    #4a0a18 0%, #10377f 12%, #6b0c1f 25%, #0d3f96 37%, #4a0a18 50%,
+    #10377f 62%, #6b0c1f 75%, #0d3f96 87%, #4a0a18 100%);
+  background-size: 200% 100%;
+  background-position: 0% 50%;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.worked-toggle-header > * {
+  position: relative;
+  z-index: 1;
+}
+
+.worked-toggle-header[aria-checked="true"] {
+  border-color: rgba(255, 255, 255, 0.55);
+  background-color: #030303;
+  color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(255, 51, 77, 0.35), 0 0 18px rgba(59, 140, 255, 0.4), 0 0 24px rgba(255, 51, 77, 0.28);
+}
+
+.worked-toggle-header[aria-checked="true"]:hover {
+  border-color: #ffffff;
+  background-color: #030303;
+}
+
+.worked-toggle-header[aria-checked="true"]::before {
+  opacity: 1;
+  animation: worked-toggle-flow 6s linear infinite;
+}
+
+.worked-toggle-header[aria-checked="true"] .worked-toggle-track {
+  border-color: rgba(255, 255, 255, 0.8);
+  background: rgba(0, 0, 0, 0.4);
+  box-shadow: none;
+}
+
+.worked-toggle-header[aria-checked="true"] .worked-toggle-thumb {
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .worked-toggle-header[aria-checked="true"]::before {
+    animation: none;
   }
 }
